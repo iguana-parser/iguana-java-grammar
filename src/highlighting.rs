@@ -44,20 +44,20 @@ pub fn token_rules(token: Token, input: &Input, highlights: &mut Vec<Highlight<G
                 push(escape, Group::StringEscape);
             }
         }
-        "BooleanLiteral" | "NullLiteral" | "Else" | "NonSealed" | r#""_""# | r#""abstract""#
+        "BooleanLiteral" | "NullLiteral" | "NonSealed" | r#""_""# | r#""abstract""#
         | r#""assert""# | r#""boolean""# | r#""break""# | r#""byte""# | r#""case""#
         | r#""catch""# | r#""char""# | r#""class""# | r#""continue""# | r#""default""#
-        | r#""do""# | r#""double""# | r#""enum""# | r#""exports""# | r#""extends""#
-        | r#""final""# | r#""finally""# | r#""float""# | r#""for""# | r#""if""#
-        | r#""implements""# | r#""import""# | r#""instanceof""# | r#""int""# | r#""interface""#
-        | r#""long""# | r#""module""# | r#""native""# | r#""new""# | r#""open""# | r#""opens""#
-        | r#""package""# | r#""permits""# | r#""private""# | r#""protected""# | r#""provides""#
-        | r#""public""# | r#""record""# | r#""requires""# | r#""return""# | r#""sealed""#
-        | r#""short""# | r#""static""# | r#""strictfp""# | r#""super""# | r#""switch""#
-        | r#""synchronized""# | r#""this""# | r#""throw""# | r#""throws""# | r#""to""#
-        | r#""transient""# | r#""transitive""# | r#""try""# | r#""uses""# | r#""var""#
-        | r#""void""# | r#""volatile""# | r#""when""# | r#""while""# | r#""with""#
-        | r#""yield""# => push(span, Group::Keyword),
+        | r#""do""# | r#""double""# | r#""else""# | r#""enum""# | r#""exports""#
+        | r#""extends""# | r#""final""# | r#""finally""# | r#""float""# | r#""for""#
+        | r#""if""# | r#""implements""# | r#""import""# | r#""instanceof""# | r#""int""#
+        | r#""interface""# | r#""long""# | r#""module""# | r#""native""# | r#""new""#
+        | r#""open""# | r#""opens""# | r#""package""# | r#""permits""# | r#""private""#
+        | r#""protected""# | r#""provides""# | r#""public""# | r#""record""# | r#""requires""#
+        | r#""return""# | r#""sealed""# | r#""short""# | r#""static""# | r#""strictfp""#
+        | r#""super""# | r#""switch""# | r#""synchronized""# | r#""this""# | r#""throw""#
+        | r#""throws""# | r#""to""# | r#""transient""# | r#""transitive""# | r#""try""#
+        | r#""uses""# | r#""var""# | r#""void""# | r#""volatile""# | r#""when""# | r#""while""#
+        | r#""with""# | r#""yield""# => push(span, Group::Keyword),
         "AssignmentOperator" | r#""!""# | r#""!=""# | r#""%""# | r#""&""# | r#""&&""#
         | r#""(""# | r#"")""# | r#""*""# | r#""+""# | r#""++""# | r#"",""# | r#""-""#
         | r#""--""# | r#""->""# | r#"".""# | r#""...""# | r#""/""# | r#"":""# | r#""::""#

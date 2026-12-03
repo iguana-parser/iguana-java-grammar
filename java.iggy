@@ -383,8 +383,8 @@ Statement
   | "try" Block CatchClause* Finally                        #TryFinally
   | "try" ResourceSpecification Block CatchClause* Finally? #TryWithResourcesStmt
   | Identifier ":" Statement                                #Label
-  | "if" "(" Expression ")" Statement !>>> Else             #If
-  | "if" "(" Expression ")" Statement Else Statement        #IfElse
+  | "if" "(" Expression ")" Statement !>>> "else"           #If
+  | "if" "(" Expression ")" Statement "else" Statement      #IfElse
   | "while" "(" Expression ")" Statement                    #While
   | "for" "(" ForControl ")" Statement                      #For
 
@@ -956,9 +956,6 @@ JavaLetter = [A-Za-z$_\u{80}-\u{10FFFF}]
 
 @Regex
 JavaLetterOrDigit = [A-Za-z$_0-9\u{80}-\u{10FFFF}]
-
-@Regex
-Else = "else" !>> JavaLetterOrDigit
 
 // JLS §3.9 makes `non-sealed` one contextual keyword rather than `non`, `-`, and
 // `sealed`, and no letter or digit may immediately precede or follow it.

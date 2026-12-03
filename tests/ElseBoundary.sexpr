@@ -82,7 +82,7 @@
                               ")"
                               (Statement
                                 (Block "{" "}"))
-                              Else
+                              "else"
                               (Statement
                                 (Block "{" "}"))))
                           (BlockStatement
@@ -105,7 +105,7 @@
                                         UnqualifiedMethodIdentifier
                                         (Arguments "(" ")"))))
                                   ";")
-                                Else
+                                "else"
                                 (Statement
                                   (StatementExpression
                                     (Expression
