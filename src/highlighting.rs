@@ -67,6 +67,9 @@ pub fn token_rules(token: Token, input: &Input, highlights: &mut Vec<Highlight<G
             push(span, Group::Operator)
         }
         "Comment" => push(span, Group::Comment),
+        // A name is a variable unless the rule of a node above it gives it
+        // another group, as `TypeIdentifier` does in `rules`.
+        "Identifier" => push(span, Group::Variable),
         _ => {}
     }
 }
@@ -81,7 +84,7 @@ pub fn rules(node: ParseTree<'_>, input: &Input, highlights: &mut Vec<Highlight<
     match node.display_name() {
         // `TypeIdentifier` and `UnqualifiedMethodIdentifier` appear in the
         // grammar only where a type or a method name is expected. The scanner
-        // matches both as `Identifier`, which has no group.
+        // matches both as `Identifier`, which `token_rules` colors as a variable.
         "TypeIdentifier" => push(span, Group::Type),
         "UnqualifiedMethodIdentifier" => push(span, Group::Function),
         "MethodDeclarator" => push_first(&mut push, node, "Identifier", Group::Function),
@@ -93,19 +96,13 @@ pub fn rules(node: ParseTree<'_>, input: &Input, highlights: &mut Vec<Highlight<
                 }
             }
         }
-        "VariableDeclaratorId" | "ConciseLambdaParameter" | "RecordComponent" | "EnumConstant" => {
-            push_first(&mut push, node, "Identifier", Group::Variable)
-        }
         "SuperSuffix" => {
-            let group = if symbols(node)
+            if symbols(node)
                 .iter()
                 .any(|symbol| symbol.display_name() == "Arguments")
             {
-                Group::Function
-            } else {
-                Group::Variable
-            };
-            push_first(&mut push, node, "Identifier", group);
+                push_first(&mut push, node, "Identifier", Group::Function);
+            }
         }
         "Expression" => {
             // A method reference: the name after `::`.
@@ -120,20 +117,17 @@ pub fn rules(node: ParseTree<'_>, input: &Input, highlights: &mut Vec<Highlight<
         }
         "Selector" => {
             let symbols = symbols(node);
-            let group = if symbols
+            if symbols
                 .first()
                 .is_some_and(|first| is_token(first, "\"new\""))
             {
-                Group::Type
+                push_first(&mut push, node, "Identifier", Group::Type);
             } else if symbols
                 .iter()
                 .any(|symbol| symbol.display_name() == "Arguments")
             {
-                Group::Function
-            } else {
-                Group::Variable
-            };
-            push_first(&mut push, node, "Identifier", group);
+                push_first(&mut push, node, "Identifier", Group::Function);
+            }
         }
         "Annotation" => {
             // The tokens of the `@` and the name, without the arguments. A
