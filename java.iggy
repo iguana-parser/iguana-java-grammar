@@ -26,14 +26,15 @@ ModularCompilationUnit
   = ImportDeclaration* ModuleDeclaration
 
 ModuleDeclaration
-  = Annotation* "open"? "module" QualifiedIdentifier "{" ModuleDirective* "}"
+  = Annotation* "open"? "module" QualifiedIdentifier "{" ModuleDirective*
+      "}"
 
 ModuleDirective
-  = "requires" RequiresModifier* QualifiedIdentifier ";"                   #Requires
-  | "exports" QualifiedIdentifier ("to" { QualifiedIdentifier "," }+)? ";" #Exports
-  | "opens" QualifiedIdentifier ("to" { QualifiedIdentifier "," }+)? ";"   #Opens
-  | "uses" TypeName ";"                                                    #Uses
-  | "provides" TypeName "with" { TypeName "," }+ ";"                       #Provides
+  = "requires" RequiresModifier* QualifiedIdentifier ";"                    #Requires
+  | "exports" QualifiedIdentifier ("to" { QualifiedIdentifier "," }+)? ";"  #Exports
+  | "opens" QualifiedIdentifier ("to" { QualifiedIdentifier "," }+)? ";"    #Opens
+  | "uses" TypeName ";"                                                     #Uses
+  | "provides" TypeName "with" { TypeName "," }+ ";"                        #Provides
 
 RequiresModifier
   = "transitive"
@@ -47,11 +48,11 @@ PackageDeclaration
 // a non-static on-demand import and the member of a single static import are ordinary
 // identifiers, so `import yield.*;` and `import static A.yield;` are valid.
 ImportDeclaration
-  = "import" TypeName ";"                             #SingleType
-  | "import" QualifiedIdentifier "." "*" ";"          #TypeImportOnDemand
-  | "import" "static" TypeName "." Identifier ";"     #SingleStaticImport
-  | "import" "static" TypeName "." "*" ";"            #StaticImportOnDemand
-  | "import" "module" QualifiedIdentifier ";"         #SingleModuleImport
+  = "import" TypeName ";"                          #SingleType
+  | "import" QualifiedIdentifier "." "*" ";"       #TypeImportOnDemand
+  | "import" "static" TypeName "." Identifier ";"  #SingleStaticImport
+  | "import" "static" TypeName "." "*" ";"         #StaticImportOnDemand
+  | "import" "module" QualifiedIdentifier ";"      #SingleModuleImport
 
 TypeDeclaration
   = ClassDeclaration
@@ -64,11 +65,13 @@ ClassDeclaration
   | RecordDeclaration
 
 NormalClassDeclaration
-  = ClassModifier* "class" TypeIdentifier TypeParameters? ("extends" ClassType)?
-      ("implements" ClassTypeList)? ("permits" { TypeName "," }+)? ClassBody
+  = ClassModifier* "class" TypeIdentifier TypeParameters?
+      ("extends" ClassType)? ("implements" ClassTypeList)?
+      ("permits" { TypeName "," }+)? ClassBody
 
 EnumDeclaration
-  = ClassModifier* "enum" TypeIdentifier ("implements" ClassTypeList)? EnumBody
+  = ClassModifier* "enum" TypeIdentifier ("implements" ClassTypeList)?
+      EnumBody
 
 RecordDeclaration
   = ClassModifier* "record" TypeIdentifier TypeParameters? RecordHeader
@@ -103,7 +106,8 @@ InterfaceDeclaration
 
 NormalInterfaceDeclaration
   = InterfaceModifier* "interface" TypeIdentifier TypeParameters?
-      ("extends" ClassTypeList)? ("permits" { TypeName "," }+)? InterfaceBody
+      ("extends" ClassTypeList)? ("permits" { TypeName "," }+)?
+      InterfaceBody
 
 AnnotationTypeDeclaration
   = InterfaceModifier* "@" "interface" TypeIdentifier AnnotationTypeBody
@@ -153,8 +157,8 @@ MethodBody
   | ";"
 
 ConstructorDeclaration
-  = ConstructorModifier* TypeParameters? TypeIdentifier "(" FormalParameterList?
-      ")" Throws? ConstructorBody
+  = ConstructorModifier* TypeParameters? TypeIdentifier "("
+      FormalParameterList? ")" Throws? ConstructorBody
 
 ConstructorBody
   = "{" (BlockStatement* ConstructorInvocation)? BlockStatement* "}"
@@ -290,8 +294,8 @@ AnnotationTypeElementDeclaration
   | ";"
 
 AnnotationMethodDeclaration
-  = InterfaceMethodModifier* UnannType Identifier "(" ")" (Annotation* "[" "]")*
-      DefaultValue? ";"
+  = InterfaceMethodModifier* UnannType Identifier "(" ")"
+      (Annotation* "[" "]")* DefaultValue? ";"
 
 DefaultValue
   = "default" ElementValue
@@ -367,50 +371,50 @@ VariableModifier
   | "final"
 
 Statement
-  = Block                                                   #Block
-  | ";"                                                     #Empty
-  | StatementExpression ";"                                 #Expression
-  | "assert" Expression (":" Expression)? ";"               #Assert
-  | "switch" "(" Expression ")" SwitchBlock                 #Switch
-  | "do" Statement "while" "(" Expression ")" ";"           #Do
-  | "break" Identifier? ";"                                 #Break
-  | "continue" Identifier? ";"                              #Continue
-  | "return" Expression? ";"                                #Return
-  | "synchronized" "(" Expression ")" Block                 #Synchronized
-  | "throw" Expression ";"                                  #Throw
-  | "yield" Expression ";"                                  #Yield
-  | "try" Block CatchClause+                                #Try
-  | "try" Block CatchClause* Finally                        #TryFinally
-  | "try" ResourceSpecification Block CatchClause* Finally? #TryWithResourcesStmt
-  | Identifier ":" Statement                                #Label
-  | "if" "(" Expression ")" Statement !>>> "else"           #If
-  | "if" "(" Expression ")" Statement "else" Statement      #IfElse
-  | "while" "(" Expression ")" Statement                    #While
-  | "for" "(" ForControl ")" Statement                      #For
+  = Block                                                    #Block
+  | ";"                                                      #Empty
+  | StatementExpression ";"                                  #Expression
+  | "assert" Expression (":" Expression)? ";"                #Assert
+  | "switch" "(" Expression ")" SwitchBlock                  #Switch
+  | "do" Statement "while" "(" Expression ")" ";"            #Do
+  | "break" Identifier? ";"                                  #Break
+  | "continue" Identifier? ";"                               #Continue
+  | "return" Expression? ";"                                 #Return
+  | "synchronized" "(" Expression ")" Block                  #Synchronized
+  | "throw" Expression ";"                                   #Throw
+  | "yield" Expression ";"                                   #Yield
+  | "try" Block CatchClause+                                 #Try
+  | "try" Block CatchClause* Finally                         #TryFinally
+  | "try" ResourceSpecification Block CatchClause* Finally?  #TryWithResourcesStmt
+  | Identifier ":" Statement                                 #Label
+  | "if" "(" Expression ")" Statement !>>> "else"            #If
+  | "if" "(" Expression ")" Statement "else" Statement       #IfElse
+  | "while" "(" Expression ")" Statement                     #While
+  | "for" "(" ForControl ")" Statement                       #For
 
 StatementExpression
   // JLS defines StatementExpression as an assignment, an increment or decrement, a method
   // invocation, or a class instance creation. The grammar uses Expression with three
   // exclusions instead. The rule is broader than JLS: `1;` and `a * b;` are valid here.
   // The exclusions remove the ambiguities that Expression would otherwise cause:
-  // !Comparison        `Map<K> m;` is parsed as a LocalVariableDeclarationStatement and
-  //                    not as an expression statement with the comparisons
-  //                    `(Map < K) > m`.
-  // !SwitchExpression  `switch (d) { case 1: f(); };` is parsed as a switch statement
-  //                    followed by an empty statement, and not as an expression
-  //                    statement with a switch expression.
-  // !Additive          `yield -1;` is parsed as a yield statement of `-1` and not as an
-  //                    expression statement with the subtraction `yield - 1`.
-  = Expression!Comparison!SwitchExpression!Additive
+  // !Comparison  `Map<K> m;` is parsed as a LocalVariableDeclarationStatement and
+  //              not as an expression statement with the comparisons
+  //              `(Map < K) > m`.
+  // !Switch      `switch (d) { case 1: f(); };` is parsed as a switch statement
+  //              followed by an empty statement, and not as an expression
+  //              statement with a switch expression.
+  // !Additive    `yield -1;` is parsed as a yield statement of `-1` and not as an
+  //              expression statement with the subtraction `yield - 1`.
+  = Expression!Comparison!Switch!Additive
 
 SwitchBlock
-  = "{" SwitchRule+ "}"                                   #Rules
-  | "{" SwitchBlockStatementGroup* (SwitchLabel ":")* "}" #Groups
+  = "{" SwitchRule+ "}"                                    #Rules
+  | "{" SwitchBlockStatementGroup* (SwitchLabel ":")* "}"  #Groups
 
 SwitchRule
-  = SwitchLabel "->" Expression ";"         #Expression
-  | SwitchLabel "->" Block                  #Block
-  | SwitchLabel "->" "throw" Expression ";" #Throw
+  = SwitchLabel "->" Expression ";"          #Expression
+  | SwitchLabel "->" Block                   #Block
+  | SwitchLabel "->" "throw" Expression ";"  #Throw
 
 SwitchBlockStatementGroup
   = (SwitchLabel ":")+ BlockStatement+
@@ -451,14 +455,14 @@ CaseConstant
   //                    a qualified name such as `Color.RED` (§15.29). A qualified name
   //                    is valid through the QualifiedName alternative.
   = Expression!Lambda!Assignment!Comparison!MethodInvocation!FieldAccess
-  | (Identifier ".")+ Identifier                                         #QualifiedName
+  | (Identifier ".")+ Identifier                                          #QualifiedName
 
 Guard
   = "when" Expression
 
 ForControl
-  = ForInit? ";" Expression? ";" ForUpdate?                                 #Traditional
-  | VariableModifier* LocalVariableType VariableDeclaratorId ":" Expression #Enhanced
+  = ForInit? ";" Expression? ";" ForUpdate?                                  #Traditional
+  | VariableModifier* LocalVariableType VariableDeclaratorId ":" Expression  #Enhanced
 
 CatchClause
   = "catch" "(" VariableModifier* CatchType VariableDeclaratorId ")" Block
@@ -480,61 +484,63 @@ Resource
 
 ForInit
   = expressions:{ StatementExpression "," }+
-  | variableDecl:VariableModifier* LocalVariableType { VariableDeclarator "," }+
+  | variableDecl:VariableModifier* LocalVariableType
+      { VariableDeclarator "," }+
 
 ForUpdate
   = { Expression "," }+
 
 Expression
-  = Primary                                                             #Primary
-  | "switch" "(" Expression ")" SwitchBlock                             #SwitchExpression
-  | MethodInvocation                                                    #MethodInvocation
-  | MarkedClassType "::" TypeArguments? Identifier                       #TypeMethodRef
-  | ClassType "::" TypeArguments? "new"                                 #ConstructorRef
-  | ArrayType "::" "new"                                                #ArrayConstructorRef
-  | ArrayType "::" TypeArguments? Identifier                            #ArrayMethodRef
-  | "super" "::" TypeArguments? Identifier                              #SuperMethodRef
-  | TypeName "." "super" "::" TypeArguments? Identifier                 #QualifiedSuperMethodRef
-  | "new" (ClassInstanceCreationExpression | ArrayCreationExpression)   #New
-  // !InstanceOf        The exclusion covers two cases:
-  //                    - In FieldAccess, a disambiguation. `a instanceof Foo.Bar`
-  //                      should be parsed as `a instanceof (Foo.Bar)`, i.e., one
-  //                      InstanceOf over the qualified type `Foo.Bar`, not as
-  //                      `(a instanceof Foo).Bar`.
-  //                    - In the other three alternatives below, a language reduction.
-  //                      JLS §19 makes InstanceofExpression a RelationalExpression,
-  //                      so a postfix operator cannot follow it. `a instanceof Foo[0]`
-  //                      and `a instanceof Foo f++` are not valid.
-  // !SwitchExpression  A language reduction, not a disambiguation. JLS §19 makes
-  //                    SwitchExpression an alternative of UnaryExpressionNotPlusMinus
-  //                    rather than of Primary or PostfixExpression, so a postfix
-  //                    operator cannot follow a switch expression:
-  //                    `switch (d) { ... }.f` is not valid, and
-  //                    `(switch (d) { ... }).f` is, because a parenthesized expression
-  //                    is a Primary. The exclusion applies to all four alternatives
-  //                    below.
-  > Expression!InstanceOf!SwitchExpression "." Selector                 #FieldAccess
-  | Expression!InstanceOf!SwitchExpression "[" Expression "]"           #ArrayAccess
-  | Expression!InstanceOf!SwitchExpression ("++" | "--")                #Postfix
-  | Expression!InstanceOf!SwitchExpression "::" TypeArguments? Identifier #MethodRef
+  =       Primary                                                            #Primary
+  |       "switch" "(" Expression ")" SwitchBlock                            #Switch
+  |       MethodInvocation                                                   #MethodInvocation
+  |       MarkedClassType "::" TypeArguments? Identifier                     #TypeMethodRef
+  |       ClassType "::" TypeArguments? "new"                                #ConstructorRef
+  |       ArrayType "::" "new"                                               #ArrayConstructorRef
+  |       ArrayType "::" TypeArguments? Identifier                           #ArrayMethodRef
+  |       "super" "::" TypeArguments? Identifier                             #SuperMethodRef
+  |       TypeName "." "super" "::" TypeArguments? Identifier                #QualifiedSuperMethodRef
+  |       "new" ClassInstanceCreationExpression                              #ClassInstanceCreation
+  |       "new" ArrayCreationExpression                                      #ArrayCreation
+  // !InstanceOf  The exclusion covers two cases:
+  //              - In FieldAccess, a disambiguation. `a instanceof Foo.Bar`
+  //                should be parsed as `a instanceof (Foo.Bar)`, i.e., one
+  //                InstanceOf over the qualified type `Foo.Bar`, not as
+  //                `(a instanceof Foo).Bar`.
+  //              - In the other three alternatives below, a language reduction.
+  //                JLS §19 makes InstanceofExpression a RelationalExpression,
+  //                so a postfix operator cannot follow it. `a instanceof Foo[0]`
+  //                and `a instanceof Foo f++` are not valid.
+  // !Switch      A language reduction, not a disambiguation. JLS §19 makes
+  //              SwitchExpression an alternative of UnaryExpressionNotPlusMinus
+  //              rather than of Primary or PostfixExpression, so a postfix
+  //              operator cannot follow a switch expression:
+  //              `switch (d) { ... }.f` is not valid, and
+  //              `(switch (d) { ... }).f` is, because a parenthesized expression
+  //              is a Primary. The exclusion applies to all four alternatives
+  //              below.
+  >       Expression!InstanceOf!Switch "." Selector                          #FieldAccess
+  |       Expression!InstanceOf!Switch "[" Expression "]"                    #ArrayAccess
+  |       Expression!InstanceOf!Switch ("++" | "--")                         #Postfix
+  |       Expression!InstanceOf!Switch "::" TypeArguments? Identifier        #MethodRef
   // !Lambda  JLS §15.15 to §15.24 take the operands of the unary and binary operators
   //          from expression levels that do not include a lambda, so `!x -> y` and
   //          `a + x -> y` are not valid. The exclusion applies to the operand of the
   //          three alternatives below and to the right operand of every binary operator.
   //          A reference cast, the third operand of a conditional, and the right side of
   //          an assignment take a lambda in JLS, so they keep it.
-  > ("+" !>> Plus | "-" !>> Minus | "++" | "--") Expression!Lambda     #Prefix
-  | ("!" | "~") Expression!Lambda                                      #Complement
-  | "(" PrimitiveType ")" Expression!Lambda                            #PrimitiveCast
+  >       ("+" !>> Plus | "-" !>> Minus | "++" | "--") Expression!Lambda     #Prefix
+  |       ("!" | "~") Expression!Lambda                                      #Complement
+  |       "(" PrimitiveType ")" Expression!Lambda                            #PrimitiveCast
   // !Prefix  `(a) - b` should be parsed as `((a) - b)`, i.e., a subtraction, not as
   //          `((a) (-b))`, a reference cast of `-b`. JLS §15.16 rules out the cast: a
   //          reference cast takes a unary expression that is not prefixed by + or -.
   //          The Complement alternative is untouched, so `(Integer) ~x` is still a
   //          cast.
-  | "(" { ReferenceType "&" }+ ")" Expression!Prefix                    #RefCast
-  > left Expression ("*" | "/" | "%") Expression!Lambda
-  > left Expression ("+" | "-") !>> Plus !>> Minus Expression!Lambda    #Additive
-  > left Expression ("<<" | ">>" | ">>>") Expression!Lambda
+  |       "(" { ReferenceType "&" }+ ")" Expression!Prefix                   #RefCast
+  > left  Expression ("*" | "/" | "%") Expression!Lambda
+  > left  Expression ("+" | "-") !>> Plus !>> Minus Expression!Lambda        #Additive
+  > left  Expression ("<<" | ">>" | ">>>") Expression!Lambda
   // !InstanceOf  The exclusion covers two cases:
   //              - A disambiguation. `o instanceof List<T> list` should be parsed as
   //                `o instanceof (List<T> list)`, i.e., an InstanceOf with a type
@@ -543,15 +549,15 @@ Expression
   //              - A language reduction. `a instanceof B < c` is not valid. JLS syntax
   //                allows it, but it never compiles: the operands of a comparison must
   //                be numeric (§15.20.1), and an instanceof expression has type boolean.
-  > left Expression!InstanceOf ("<" | ">" | "<=" | ">=") Expression!Lambda #Comparison
-  > Expression "instanceof" (ReferenceType | Pattern)                    #InstanceOf
-  > left Expression ("==" | "!=") Expression!Lambda
-  > left Expression "&" Expression!Lambda
-  > left Expression "^" Expression!Lambda
-  > left Expression "|" Expression!Lambda
-  > left Expression "&&" Expression!Lambda
-  > left Expression "||" Expression!Lambda
-  > right Expression "?" Expression ":" Expression                      #Conditional
+  > left  Expression!InstanceOf ("<" | ">" | "<=" | ">=") Expression!Lambda  #Comparison
+  >       Expression "instanceof" (ReferenceType | Pattern)                  #InstanceOf
+  > left  Expression ("==" | "!=") Expression!Lambda
+  > left  Expression "&" Expression!Lambda
+  > left  Expression "^" Expression!Lambda
+  > left  Expression "|" Expression!Lambda
+  > left  Expression "&&" Expression!Lambda
+  > left  Expression "||" Expression!Lambda
+  > right Expression "?" Expression ":" Expression                           #Conditional
   // JLS §15.26 takes the left side of an assignment from expression names, field
   // accesses, and array accesses. The grammar uses Expression with two exclusions
   // instead. The rule is broader than JLS: `1 = x` and `a + b = c` are valid here.
@@ -559,7 +565,7 @@ Expression
   //              not as an assignment to the comparisons `(List < T) > m`. As a
   //              result, `a < b = c` is not valid.
   // !InstanceOf  `o instanceof String s = null` is not valid.
-  > right Expression!Comparison!InstanceOf AssignmentOperator Expression #Assignment
+  > right Expression!Comparison!InstanceOf AssignmentOperator Expression     #Assignment
   // !>>> Arrow  A lambda followed by `->` ends a case constant or a guard, and such a
   //             lambda never compiles: a case constant is a constant expression or the
   //             name of an enum constant, and a guard has type boolean or Boolean. The
@@ -580,7 +586,7 @@ Expression
   //               derives both, because the third operand of a conditional takes a
   //               lambda (§15.25). The right side of an assignment takes a lambda too
   //               (§15.26).
-  > Lambda !>>> Arrow                                                   #Lambda
+  >       Lambda !>>> Arrow                                                  #Lambda
 
 Pattern
   = TypePattern
@@ -607,12 +613,12 @@ ComponentPattern
   | "_"
 
 Primary
-  = Literal                     #Literal
-  | Identifier                  #Identifier
-  | (TypeName ".")? "this"      #This
-  | "super" SuperSuffix         #Super
-  | (Type | "void") "." "class" #Type
-  | "(" Expression ")"          #Expression
+  = Literal                      #Literal
+  | Identifier                   #Identifier
+  | (TypeName ".")? "this"       #This
+  | "super" SuperSuffix          #Super
+  | (Type | "void") "." "class"  #Type
+  | "(" Expression ")"           #Expression
 
 QualifiedIdentifier
   = { Identifier "." }+
@@ -652,21 +658,24 @@ MarkedTypeComponent
   | TypeIdentifier TypeArguments
 
 MarkedClassType
-  = (Identifier ".")* MarkedTypeComponent ("." Annotation* TypeIdentifier TypeArguments?)*
+  = (Identifier ".")* MarkedTypeComponent
+      ("." Annotation* TypeIdentifier TypeArguments?)*
 
 ClassType
   = (Identifier ".")* TypeIdentifier
   | MarkedClassType
 
 ClassTypeToInstantiate
-  = Annotation* Identifier ("." Annotation* Identifier)* TypeArgumentsOrDiamond?
+  = Annotation* Identifier ("." Annotation* Identifier)*
+      TypeArgumentsOrDiamond?
 
 TypeArguments
   = "<" { TypeArgument "," }+ ">"
 
 TypeArgument
-  = ReferenceType                                                               #Simple
-  | wildCardTypeArgument:Annotation* "?" (("extends" | "super") ReferenceType)? #WildCard
+  = ReferenceType                             #Simple
+  | wildCardTypeArgument:Annotation* "?"
+      (("extends" | "super") ReferenceType)?  #WildCard
 
 ArrayType
   = (ClassType | PrimitiveType) (Annotation* "[" "]")+
@@ -694,26 +703,29 @@ UnannReferenceType
 // arguments.
 UnannClassType
   = (Identifier ".")* TypeIdentifier
-  | TypeIdentifier TypeArguments ("." Annotation* TypeIdentifier TypeArguments?)*
-  | (Identifier ".")+ MarkedTypeComponent ("." Annotation* TypeIdentifier TypeArguments?)*
+  | TypeIdentifier TypeArguments
+      ("." Annotation* TypeIdentifier TypeArguments?)*
+  | (Identifier ".")+ MarkedTypeComponent
+      ("." Annotation* TypeIdentifier TypeArguments?)*
 
 UnannArrayType
   = (UnannClassType | UnannPrimitiveType) (Annotation* "[" "]")+
 
 Literal
-  = IntegerLiteral !>> Dot #Integer
-  | FloatingPointLiteral   #Float
-  | BooleanLiteral         #Boolean
-  | CharacterLiteral       #Character
-  | StringLiteral          #String
-  | TextBlock              #TextBlock
-  | NullLiteral            #Null
+  = IntegerLiteral !>> Dot  #Integer
+  | FloatingPointLiteral    #Float
+  | BooleanLiteral          #Boolean
+  | CharacterLiteral        #Character
+  | StringLiteral           #String
+  | TextBlock               #TextBlock
+  | NullLiteral             #Null
 
 Selector
-  = Identifier                                                                   #Identifier
-  | NonWildTypeArguments? Identifier Arguments                                   #Method
-  | "super" SuperSuffix                                                          #Super
-  | "new" TypeArguments? Identifier TypeArgumentsOrDiamond? Arguments ClassBody? #New
+  = Identifier                                                         #Identifier
+  | NonWildTypeArguments? Identifier Arguments                         #Method
+  | "super" SuperSuffix                                                #Super
+  | "new" TypeArguments? Identifier TypeArgumentsOrDiamond? Arguments
+      ClassBody?                                                       #New
 
 MethodInvocation
   = UnqualifiedMethodIdentifier Arguments
@@ -833,8 +845,8 @@ BinaryIntegerLiteral = [0] [bB] [01] ([01_]* [01])? [lL]?
 
 @Regex
 HexadecimalFloatingPointLiteral
-  = [0] [xX] ((HexDigits [.]?) | (HexDigits? [.] HexDigits)) [pP] Sign? Digits
-      FloatTypeSuffix?
+  = [0] [xX] ((HexDigits [.]?) | (HexDigits? [.] HexDigits)) [pP] Sign?
+      Digits FloatTypeSuffix?
 
 @Regex
 HexDigits = HexDigit (HexDigitOrUnderscore* HexDigit)?

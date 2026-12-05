@@ -72,7 +72,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                 match slot_id {
                     // CompilationUnit : . OrdinaryCompilationUnit, and StartOrdinaryCompilationUnit : Layout .
                     // start:OrdinaryCompilationUnit Layout
-                    SlotId(0) | SlotId(2104) => {
+                    SlotId(0) | SlotId(2100) => {
                         self.create(
                             NonterminalId(1),
                             &PREDICTION_ORDINARY_COMPILATION_UNIT,
@@ -97,7 +97,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // CompilationUnit : . CompactCompilationUnit, and StartCompactCompilationUnit : Layout .
                     // start:CompactCompilationUnit Layout
-                    SlotId(2) | SlotId(2108) => {
+                    SlotId(2) | SlotId(2104) => {
                         self.create(
                             NonterminalId(2),
                             &PREDICTION_COMPACT_COMPILATION_UNIT,
@@ -109,7 +109,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // CompilationUnit : . ModularCompilationUnit, and StartModularCompilationUnit : Layout .
                     // start:ModularCompilationUnit Layout
-                    SlotId(4) | SlotId(2120) => {
+                    SlotId(4) | SlotId(2116) => {
                         self.create(
                             NonterminalId(5),
                             &PREDICTION_MODULAR_COMPILATION_UNIT,
@@ -130,7 +130,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             env,
                         );
                     }
-                    // OrdinaryCompilationUnit : Opt_0 . Layout Star_0 Layout Star_1, and 680 more slots
+                    // OrdinaryCompilationUnit : Opt_0 . Layout Star_0 Layout Star_1, and 681 more slots
                     SlotId(7) | SlotId(9) | SlotId(13) | SlotId(15) | SlotId(17) | SlotId(33)
                     | SlotId(37) | SlotId(39) | SlotId(41) | SlotId(43) | SlotId(45)
                     | SlotId(47) | SlotId(51) | SlotId(53) | SlotId(55) | SlotId(59)
@@ -189,84 +189,85 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     | SlotId(982) | SlotId(984) | SlotId(986) | SlotId(988) | SlotId(992)
                     | SlotId(996) | SlotId(1000) | SlotId(1002) | SlotId(1004) | SlotId(1008)
                     | SlotId(1010) | SlotId(1012) | SlotId(1014) | SlotId(1020) | SlotId(1022)
-                    | SlotId(1028) | SlotId(1030) | SlotId(2645) | SlotId(2647) | SlotId(2649)
-                    | SlotId(2651) | SlotId(2659) | SlotId(2661) | SlotId(2663) | SlotId(2668)
-                    | SlotId(2670) | SlotId(2672) | SlotId(2677) | SlotId(2679) | SlotId(2684)
-                    | SlotId(2686) | SlotId(2688) | SlotId(2693) | SlotId(2695) | SlotId(2697)
-                    | SlotId(2702) | SlotId(2704) | SlotId(2706) | SlotId(2708) | SlotId(2710)
-                    | SlotId(2715) | SlotId(2723) | SlotId(2725) | SlotId(2733) | SlotId(2735)
-                    | SlotId(2737) | SlotId(2745) | SlotId(2753) | SlotId(2755) | SlotId(2757)
-                    | SlotId(2762) | SlotId(2768) | SlotId(2774) | SlotId(2776) | SlotId(2778)
-                    | SlotId(2784) | SlotId(2786) | SlotId(2788) | SlotId(2796) | SlotId(2798)
-                    | SlotId(2806) | SlotId(2808) | SlotId(2816) | SlotId(2818) | SlotId(2827)
-                    | SlotId(2829) | SlotId(2837) | SlotId(2839) | SlotId(2846) | SlotId(2848)
-                    | SlotId(2856) | SlotId(2858) | SlotId(2866) | SlotId(2868) | SlotId(2876)
-                    | SlotId(2878) | SlotId(2886) | SlotId(2888) | SlotId(2896) | SlotId(2898)
-                    | SlotId(2906) | SlotId(2908) | SlotId(2910) | SlotId(2912) | SlotId(2920)
-                    | SlotId(2922) | SlotId(1040) | SlotId(1042) | SlotId(1046) | SlotId(1048)
-                    | SlotId(1050) | SlotId(1062) | SlotId(1066) | SlotId(1070) | SlotId(1072)
-                    | SlotId(1076) | SlotId(1078) | SlotId(1084) | SlotId(1088) | SlotId(1090)
-                    | SlotId(1092) | SlotId(1096) | SlotId(1098) | SlotId(1106) | SlotId(1114)
-                    | SlotId(1116) | SlotId(1120) | SlotId(1124) | SlotId(1126) | SlotId(1130)
-                    | SlotId(1136) | SlotId(1138) | SlotId(1140) | SlotId(1144) | SlotId(1146)
-                    | SlotId(1152) | SlotId(1154) | SlotId(1158) | SlotId(1186) | SlotId(1190)
-                    | SlotId(1192) | SlotId(1196) | SlotId(1198) | SlotId(1202) | SlotId(1222)
-                    | SlotId(1224) | SlotId(1228) | SlotId(1232) | SlotId(1234) | SlotId(1236)
-                    | SlotId(1238) | SlotId(1240) | SlotId(1244) | SlotId(1248) | SlotId(1254)
-                    | SlotId(1256) | SlotId(1258) | SlotId(1262) | SlotId(1264) | SlotId(1268)
-                    | SlotId(1270) | SlotId(2930) | SlotId(2932) | SlotId(1274) | SlotId(1276)
-                    | SlotId(1290) | SlotId(1292) | SlotId(1296) | SlotId(1298) | SlotId(1300)
-                    | SlotId(1302) | SlotId(1315) | SlotId(1324) | SlotId(1333) | SlotId(1342)
-                    | SlotId(1351) | SlotId(1363) | SlotId(1372) | SlotId(1381) | SlotId(1383)
-                    | SlotId(1389) | SlotId(1394) | SlotId(1396) | SlotId(1402) | SlotId(1414)
-                    | SlotId(1419) | SlotId(1424) | SlotId(1432) | SlotId(1434) | SlotId(1440)
-                    | SlotId(1449) | SlotId(1458) | SlotId(1467) | SlotId(1472) | SlotId(1481)
-                    | SlotId(1490) | SlotId(1501) | SlotId(1503) | SlotId(1505) | SlotId(1509)
-                    | SlotId(1511) | SlotId(1518) | SlotId(1520) | SlotId(1526) | SlotId(1531)
-                    | SlotId(1540) | SlotId(1545) | SlotId(1547) | SlotId(1553) | SlotId(1562)
-                    | SlotId(1570) | SlotId(1575) | SlotId(1577) | SlotId(1583) | SlotId(1585)
-                    | SlotId(1594) | SlotId(1596) | SlotId(1600) | SlotId(1610) | SlotId(1612)
-                    | SlotId(1633) | SlotId(1635) | SlotId(1644) | SlotId(1646) | SlotId(1652)
-                    | SlotId(1661) | SlotId(1666) | SlotId(1668) | SlotId(1683) | SlotId(1685)
-                    | SlotId(1691) | SlotId(1693) | SlotId(1702) | SlotId(1711) | SlotId(1720)
-                    | SlotId(1733) | SlotId(1745) | SlotId(1756) | SlotId(1768) | SlotId(1774)
-                    | SlotId(1783) | SlotId(1785) | SlotId(1789) | SlotId(1796) | SlotId(1798)
-                    | SlotId(1804) | SlotId(1806) | SlotId(1815) | SlotId(1817) | SlotId(1821)
-                    | SlotId(1831) | SlotId(1833) | SlotId(1837) | SlotId(1844) | SlotId(1846)
-                    | SlotId(1859) | SlotId(1861) | SlotId(1890) | SlotId(1892) | SlotId(1930)
-                    | SlotId(1932) | SlotId(1941) | SlotId(1950) | SlotId(1952) | SlotId(1977)
-                    | SlotId(1979) | SlotId(1981) | SlotId(1983) | SlotId(1987) | SlotId(1989)
-                    | SlotId(1991) | SlotId(1998) | SlotId(2000) | SlotId(2002) | SlotId(2006)
-                    | SlotId(2008) | SlotId(2018) | SlotId(2020) | SlotId(2030) | SlotId(2047)
-                    | SlotId(2049) | SlotId(2051) | SlotId(2053) | SlotId(2057) | SlotId(2059)
-                    | SlotId(2061) | SlotId(2072) | SlotId(2074) | SlotId(2080) | SlotId(2082)
-                    | SlotId(2101) | SlotId(2105) | SlotId(2109) | SlotId(2113) | SlotId(2117)
-                    | SlotId(2121) | SlotId(2125) | SlotId(2129) | SlotId(2133) | SlotId(2137)
-                    | SlotId(2141) | SlotId(2145) | SlotId(2149) | SlotId(2153) | SlotId(2157)
-                    | SlotId(2161) | SlotId(2165) | SlotId(2169) | SlotId(2173) | SlotId(2177)
-                    | SlotId(2181) | SlotId(2185) | SlotId(2189) | SlotId(2193) | SlotId(2197)
-                    | SlotId(2201) | SlotId(2205) | SlotId(2209) | SlotId(2213) | SlotId(2217)
-                    | SlotId(2221) | SlotId(2225) | SlotId(2229) | SlotId(2233) | SlotId(2237)
-                    | SlotId(2241) | SlotId(2245) | SlotId(2249) | SlotId(2253) | SlotId(2257)
-                    | SlotId(2261) | SlotId(2265) | SlotId(2269) | SlotId(2273) | SlotId(2277)
-                    | SlotId(2281) | SlotId(2285) | SlotId(2289) | SlotId(2293) | SlotId(2297)
-                    | SlotId(2301) | SlotId(2305) | SlotId(2309) | SlotId(2313) | SlotId(2317)
-                    | SlotId(2321) | SlotId(2325) | SlotId(2329) | SlotId(2333) | SlotId(2337)
-                    | SlotId(2341) | SlotId(2345) | SlotId(2349) | SlotId(2353) | SlotId(2357)
-                    | SlotId(2361) | SlotId(2365) | SlotId(2369) | SlotId(2373) | SlotId(2377)
-                    | SlotId(2381) | SlotId(2385) | SlotId(2389) | SlotId(2393) | SlotId(2397)
-                    | SlotId(2401) | SlotId(2405) | SlotId(2409) | SlotId(2413) | SlotId(2417)
-                    | SlotId(2421) | SlotId(2425) | SlotId(2429) | SlotId(2433) | SlotId(2437)
-                    | SlotId(2441) | SlotId(2445) | SlotId(2449) | SlotId(2453) | SlotId(2457)
-                    | SlotId(2461) | SlotId(2465) | SlotId(2469) | SlotId(2473) | SlotId(2477)
-                    | SlotId(2481) | SlotId(2485) | SlotId(2489) | SlotId(2493) | SlotId(2497)
-                    | SlotId(2501) | SlotId(2505) | SlotId(2509) | SlotId(2513) | SlotId(2517)
-                    | SlotId(2521) | SlotId(2525) | SlotId(2529) | SlotId(2533) | SlotId(2537)
-                    | SlotId(2541) | SlotId(2545) | SlotId(2549) | SlotId(2553) | SlotId(2557)
-                    | SlotId(2561) | SlotId(2565) | SlotId(2569) | SlotId(2573) | SlotId(2577)
-                    | SlotId(2581) | SlotId(2585) | SlotId(2589) | SlotId(2593) | SlotId(2597)
-                    | SlotId(2601) | SlotId(2605) | SlotId(2609) | SlotId(2613) | SlotId(2617)
-                    | SlotId(2621) | SlotId(2625) | SlotId(2629) | SlotId(2633) | SlotId(2637) => {
+                    | SlotId(1028) | SlotId(1030) | SlotId(2641) | SlotId(2643) | SlotId(2645)
+                    | SlotId(2647) | SlotId(2655) | SlotId(2657) | SlotId(2659) | SlotId(2664)
+                    | SlotId(2666) | SlotId(2668) | SlotId(2673) | SlotId(2675) | SlotId(2680)
+                    | SlotId(2682) | SlotId(2684) | SlotId(2689) | SlotId(2691) | SlotId(2693)
+                    | SlotId(2698) | SlotId(2700) | SlotId(2702) | SlotId(2704) | SlotId(2706)
+                    | SlotId(2711) | SlotId(2716) | SlotId(2724) | SlotId(2726) | SlotId(2734)
+                    | SlotId(2736) | SlotId(2738) | SlotId(2746) | SlotId(2754) | SlotId(2756)
+                    | SlotId(2758) | SlotId(2763) | SlotId(2769) | SlotId(2775) | SlotId(2777)
+                    | SlotId(2779) | SlotId(2785) | SlotId(2787) | SlotId(2789) | SlotId(2797)
+                    | SlotId(2799) | SlotId(2807) | SlotId(2809) | SlotId(2817) | SlotId(2819)
+                    | SlotId(2828) | SlotId(2830) | SlotId(2838) | SlotId(2840) | SlotId(2847)
+                    | SlotId(2849) | SlotId(2857) | SlotId(2859) | SlotId(2867) | SlotId(2869)
+                    | SlotId(2877) | SlotId(2879) | SlotId(2887) | SlotId(2889) | SlotId(2897)
+                    | SlotId(2899) | SlotId(2907) | SlotId(2909) | SlotId(2911) | SlotId(2913)
+                    | SlotId(2921) | SlotId(2923) | SlotId(1040) | SlotId(1042) | SlotId(1046)
+                    | SlotId(1048) | SlotId(1050) | SlotId(1062) | SlotId(1066) | SlotId(1070)
+                    | SlotId(1072) | SlotId(1076) | SlotId(1078) | SlotId(1084) | SlotId(1088)
+                    | SlotId(1090) | SlotId(1092) | SlotId(1096) | SlotId(1098) | SlotId(1106)
+                    | SlotId(1114) | SlotId(1116) | SlotId(1120) | SlotId(1124) | SlotId(1126)
+                    | SlotId(1130) | SlotId(1136) | SlotId(1138) | SlotId(1140) | SlotId(1144)
+                    | SlotId(1146) | SlotId(1152) | SlotId(1154) | SlotId(1158) | SlotId(1186)
+                    | SlotId(1190) | SlotId(1192) | SlotId(1196) | SlotId(1198) | SlotId(1202)
+                    | SlotId(1222) | SlotId(1224) | SlotId(1228) | SlotId(1232) | SlotId(1234)
+                    | SlotId(1236) | SlotId(1238) | SlotId(1240) | SlotId(1244) | SlotId(1248)
+                    | SlotId(1254) | SlotId(1256) | SlotId(1258) | SlotId(1262) | SlotId(1264)
+                    | SlotId(1268) | SlotId(1270) | SlotId(2931) | SlotId(2933) | SlotId(1274)
+                    | SlotId(1276) | SlotId(1290) | SlotId(1292) | SlotId(1296) | SlotId(1298)
+                    | SlotId(1300) | SlotId(1302) | SlotId(1315) | SlotId(1324) | SlotId(1333)
+                    | SlotId(1342) | SlotId(1351) | SlotId(1363) | SlotId(1372) | SlotId(1381)
+                    | SlotId(1383) | SlotId(1389) | SlotId(1394) | SlotId(1396) | SlotId(1402)
+                    | SlotId(1414) | SlotId(1419) | SlotId(1424) | SlotId(1432) | SlotId(1434)
+                    | SlotId(1440) | SlotId(1449) | SlotId(1458) | SlotId(1467) | SlotId(1472)
+                    | SlotId(1481) | SlotId(1490) | SlotId(1501) | SlotId(1503) | SlotId(1505)
+                    | SlotId(1509) | SlotId(1511) | SlotId(1518) | SlotId(1520) | SlotId(1526)
+                    | SlotId(1531) | SlotId(1540) | SlotId(1545) | SlotId(1547) | SlotId(1553)
+                    | SlotId(1562) | SlotId(1570) | SlotId(1575) | SlotId(1577) | SlotId(1583)
+                    | SlotId(1585) | SlotId(1594) | SlotId(1596) | SlotId(1600) | SlotId(1610)
+                    | SlotId(1612) | SlotId(1633) | SlotId(1635) | SlotId(1644) | SlotId(1646)
+                    | SlotId(1652) | SlotId(1661) | SlotId(1666) | SlotId(1668) | SlotId(1683)
+                    | SlotId(1685) | SlotId(1691) | SlotId(1693) | SlotId(1702) | SlotId(1711)
+                    | SlotId(1720) | SlotId(1733) | SlotId(1745) | SlotId(1756) | SlotId(1768)
+                    | SlotId(1774) | SlotId(1783) | SlotId(1785) | SlotId(1789) | SlotId(1796)
+                    | SlotId(1798) | SlotId(1804) | SlotId(1806) | SlotId(1815) | SlotId(1817)
+                    | SlotId(1821) | SlotId(1831) | SlotId(1833) | SlotId(1837) | SlotId(1844)
+                    | SlotId(1846) | SlotId(1859) | SlotId(1861) | SlotId(1886) | SlotId(1888)
+                    | SlotId(1926) | SlotId(1928) | SlotId(1937) | SlotId(1946) | SlotId(1948)
+                    | SlotId(1973) | SlotId(1975) | SlotId(1977) | SlotId(1979) | SlotId(1983)
+                    | SlotId(1985) | SlotId(1987) | SlotId(1994) | SlotId(1996) | SlotId(1998)
+                    | SlotId(2002) | SlotId(2004) | SlotId(2014) | SlotId(2016) | SlotId(2026)
+                    | SlotId(2043) | SlotId(2045) | SlotId(2047) | SlotId(2049) | SlotId(2053)
+                    | SlotId(2055) | SlotId(2057) | SlotId(2068) | SlotId(2070) | SlotId(2076)
+                    | SlotId(2078) | SlotId(2097) | SlotId(2101) | SlotId(2105) | SlotId(2109)
+                    | SlotId(2113) | SlotId(2117) | SlotId(2121) | SlotId(2125) | SlotId(2129)
+                    | SlotId(2133) | SlotId(2137) | SlotId(2141) | SlotId(2145) | SlotId(2149)
+                    | SlotId(2153) | SlotId(2157) | SlotId(2161) | SlotId(2165) | SlotId(2169)
+                    | SlotId(2173) | SlotId(2177) | SlotId(2181) | SlotId(2185) | SlotId(2189)
+                    | SlotId(2193) | SlotId(2197) | SlotId(2201) | SlotId(2205) | SlotId(2209)
+                    | SlotId(2213) | SlotId(2217) | SlotId(2221) | SlotId(2225) | SlotId(2229)
+                    | SlotId(2233) | SlotId(2237) | SlotId(2241) | SlotId(2245) | SlotId(2249)
+                    | SlotId(2253) | SlotId(2257) | SlotId(2261) | SlotId(2265) | SlotId(2269)
+                    | SlotId(2273) | SlotId(2277) | SlotId(2281) | SlotId(2285) | SlotId(2289)
+                    | SlotId(2293) | SlotId(2297) | SlotId(2301) | SlotId(2305) | SlotId(2309)
+                    | SlotId(2313) | SlotId(2317) | SlotId(2321) | SlotId(2325) | SlotId(2329)
+                    | SlotId(2333) | SlotId(2337) | SlotId(2341) | SlotId(2345) | SlotId(2349)
+                    | SlotId(2353) | SlotId(2357) | SlotId(2361) | SlotId(2365) | SlotId(2369)
+                    | SlotId(2373) | SlotId(2377) | SlotId(2381) | SlotId(2385) | SlotId(2389)
+                    | SlotId(2393) | SlotId(2397) | SlotId(2401) | SlotId(2405) | SlotId(2409)
+                    | SlotId(2413) | SlotId(2417) | SlotId(2421) | SlotId(2425) | SlotId(2429)
+                    | SlotId(2433) | SlotId(2437) | SlotId(2441) | SlotId(2445) | SlotId(2449)
+                    | SlotId(2453) | SlotId(2457) | SlotId(2461) | SlotId(2465) | SlotId(2469)
+                    | SlotId(2473) | SlotId(2477) | SlotId(2481) | SlotId(2485) | SlotId(2489)
+                    | SlotId(2493) | SlotId(2497) | SlotId(2501) | SlotId(2505) | SlotId(2509)
+                    | SlotId(2513) | SlotId(2517) | SlotId(2521) | SlotId(2525) | SlotId(2529)
+                    | SlotId(2533) | SlotId(2537) | SlotId(2541) | SlotId(2545) | SlotId(2549)
+                    | SlotId(2553) | SlotId(2557) | SlotId(2561) | SlotId(2565) | SlotId(2569)
+                    | SlotId(2573) | SlotId(2577) | SlotId(2581) | SlotId(2585) | SlotId(2589)
+                    | SlotId(2593) | SlotId(2597) | SlotId(2601) | SlotId(2605) | SlotId(2609)
+                    | SlotId(2613) | SlotId(2617) | SlotId(2621) | SlotId(2625) | SlotId(2629)
+                    | SlotId(2633) => {
                         if let Some((j, right_child)) = self.ll1_parse_layout(input_index, None) {
                             if let Some(new_node) = self.create_intermediate_node(
                                 result,
@@ -328,7 +329,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // CompactCompilationUnit : Star_0 Layout Star_2 Layout . MethodDeclaration Layout Star_3,
                     // and 3 more slots
-                    SlotId(16) | SlotId(30) | SlotId(284) | SlotId(2212) => {
+                    SlotId(16) | SlotId(30) | SlotId(284) | SlotId(2208) => {
                         self.create(
                             NonterminalId(28),
                             &PREDICTION_METHOD_DECLARATION,
@@ -363,7 +364,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // ClassMemberDeclarationNoMethod : . FieldDeclaration, and 2 more slots
-                    SlotId(20) | SlotId(282) | SlotId(2316) => {
+                    SlotId(20) | SlotId(282) | SlotId(2312) => {
                         self.create(
                             NonterminalId(54),
                             &PREDICTION_FIELD_DECLARATION,
@@ -388,7 +389,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // ClassMemberDeclarationNoMethod : . ClassDeclaration, and 6 more slots
                     SlotId(22) | SlotId(150) | SlotId(286) | SlotId(462) | SlotId(557)
-                    | SlotId(593) | SlotId(2148) => {
+                    | SlotId(593) | SlotId(2144) => {
                         self.create(
                             NonterminalId(12),
                             &PREDICTION_CLASS_DECLARATION,
@@ -400,7 +401,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // ClassMemberDeclarationNoMethod : . InterfaceDeclaration, and 5 more slots
                     SlotId(24) | SlotId(152) | SlotId(288) | SlotId(559) | SlotId(595)
-                    | SlotId(2192) => {
+                    | SlotId(2188) => {
                         self.create(
                             NonterminalId(23),
                             &PREDICTION_INTERFACE_DECLARATION,
@@ -425,7 +426,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // ClassMemberDeclaration : . ClassMemberDeclarationNoMethod, and 3 more slots
-                    SlotId(28) | SlotId(1334) | SlotId(1336) | SlotId(2112) => {
+                    SlotId(28) | SlotId(1334) | SlotId(1336) | SlotId(2108) => {
                         self.create(
                             NonterminalId(3),
                             &PREDICTION_CLASS_MEMBER_DECLARATION_NO_METHOD,
@@ -451,7 +452,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // ModularCompilationUnit : Star_0 Layout . ModuleDeclaration, and StartModuleDeclaration :
                     // Layout . start:ModuleDeclaration Layout
-                    SlotId(34) | SlotId(2124) => {
+                    SlotId(34) | SlotId(2120) => {
                         self.create(
                             NonterminalId(6),
                             &PREDICTION_MODULE_DECLARATION,
@@ -480,8 +481,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     SlotId(36) | SlotId(94) | SlotId(210) | SlotId(218) | SlotId(222)
                     | SlotId(332) | SlotId(338) | SlotId(410) | SlotId(436) | SlotId(1105)
                     | SlotId(1135) | SlotId(1151) | SlotId(1299) | SlotId(1491) | SlotId(1502)
-                    | SlotId(1508) | SlotId(1980) | SlotId(1988) | SlotId(2001) | SlotId(2007)
-                    | SlotId(2048) | SlotId(2056) => {
+                    | SlotId(1508) | SlotId(1976) | SlotId(1984) | SlotId(1997) | SlotId(2003)
+                    | SlotId(2044) | SlotId(2052) => {
                         self.create(
                             NonterminalId(143),
                             &PREDICTION_STAR_4,
@@ -551,7 +552,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Layout Star_5 Layout "}", and 10 more slots
                     SlotId(42) | SlotId(54) | SlotId(60) | SlotId(68) | SlotId(98)
                     | SlotId(110) | SlotId(146) | SlotId(1017) | SlotId(1384) | SlotId(1386)
-                    | SlotId(2512) => {
+                    | SlotId(2508) => {
                         self.create(
                             NonterminalId(102),
                             &PREDICTION_QUALIFIED_IDENTIFIER,
@@ -813,8 +814,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // ModuleDirective : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "uses" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout . TypeName Layout ";", and 10 more slots
                     SlotId(76) | SlotId(82) | SlotId(104) | SlotId(122) | SlotId(134)
-                    | SlotId(512) | SlotId(2701) | SlotId(1397) | SlotId(1399) | SlotId(1940)
-                    | SlotId(2516) => {
+                    | SlotId(512) | SlotId(2697) | SlotId(1397) | SlotId(1399) | SlotId(1936)
+                    | SlotId(2512) => {
                         self.create(
                             NonterminalId(103),
                             &PREDICTION_TYPE_NAME,
@@ -992,9 +993,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // ImportDeclaration : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "import" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout QualifiedIdentifier Layout . "." Layout "*" Layout ";", and 14
                     // more slots
-                    SlotId(112) | SlotId(124) | SlotId(136) | SlotId(1021) | SlotId(2703)
-                    | SlotId(2724) | SlotId(1071) | SlotId(1541) | SlotId(1571) | SlotId(1818)
-                    | SlotId(1822) | SlotId(1942) | SlotId(1951) | SlotId(1978) | SlotId(1999) => {
+                    SlotId(112) | SlotId(124) | SlotId(136) | SlotId(1021) | SlotId(2699)
+                    | SlotId(2725) | SlotId(1071) | SlotId(1541) | SlotId(1571) | SlotId(1818)
+                    | SlotId(1822) | SlotId(1938) | SlotId(1947) | SlotId(1974) | SlotId(1995) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(72),
                             input_index,
@@ -1080,10 +1081,10 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // _ a-z \u{80}-\u{10ffff}] Layout TypeName Layout "." Layout . Identifier Layout ";", and 21
                     // more slots
                     SlotId(126) | SlotId(214) | SlotId(226) | SlotId(336) | SlotId(438)
-                    | SlotId(603) | SlotId(951) | SlotId(1023) | SlotId(2664) | SlotId(2689)
-                    | SlotId(2698) | SlotId(2711) | SlotId(2758) | SlotId(1091) | SlotId(1137)
-                    | SlotId(1223) | SlotId(1235) | SlotId(1303) | SlotId(1816) | SlotId(1953)
-                    | SlotId(2003) | SlotId(2009) => {
+                    | SlotId(603) | SlotId(951) | SlotId(1023) | SlotId(2660) | SlotId(2685)
+                    | SlotId(2694) | SlotId(2707) | SlotId(2759) | SlotId(1091) | SlotId(1137)
+                    | SlotId(1223) | SlotId(1235) | SlotId(1303) | SlotId(1816) | SlotId(1949)
+                    | SlotId(1999) | SlotId(2005) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(36),
                             input_index,
@@ -1117,7 +1118,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // ClassDeclaration : . NormalClassDeclaration, and StartNormalClassDeclaration : Layout .
                     // start:NormalClassDeclaration Layout
-                    SlotId(156) | SlotId(2152) => {
+                    SlotId(156) | SlotId(2148) => {
                         self.create(
                             NonterminalId(13),
                             &PREDICTION_NORMAL_CLASS_DECLARATION,
@@ -1142,7 +1143,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // ClassDeclaration : . EnumDeclaration, and StartEnumDeclaration : Layout .
                     // start:EnumDeclaration Layout
-                    SlotId(158) | SlotId(2156) => {
+                    SlotId(158) | SlotId(2152) => {
                         self.create(
                             NonterminalId(14),
                             &PREDICTION_ENUM_DECLARATION,
@@ -1154,7 +1155,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // ClassDeclaration : . RecordDeclaration, and StartRecordDeclaration : Layout .
                     // start:RecordDeclaration Layout
-                    SlotId(160) | SlotId(2160) => {
+                    SlotId(160) | SlotId(2156) => {
                         self.create(
                             NonterminalId(15),
                             &PREDICTION_RECORD_DECLARATION,
@@ -1179,7 +1180,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // NormalClassDeclaration : Star_7 Layout . [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "class"
                     // !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout TypeIdentifier Layout Opt_3 Layout Opt_4
-                    // Layout Opt_5 Layout Opt_6 Layout ClassBody, and Primary : Alt_12 Layout "." Layout . [$
+                    // Layout Opt_5 Layout Opt_6 Layout ClassBody, and Primary : Alt_11 Layout "." Layout . [$
                     // 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "class" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}]
                     SlotId(164) | SlotId(1073) => {
                         if input_index == 0
@@ -1218,7 +1219,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Layout Opt_5 Layout Opt_6 Layout ClassBody, and 13 more slots
                     SlotId(166) | SlotId(182) | SlotId(192) | SlotId(240) | SlotId(252)
                     | SlotId(268) | SlotId(362) | SlotId(412) | SlotId(1085) | SlotId(1115)
-                    | SlotId(1131) | SlotId(1187) | SlotId(1982) | SlotId(1990) => {
+                    | SlotId(1131) | SlotId(1187) | SlotId(1978) | SlotId(1986) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(38),
                             input_index,
@@ -1294,7 +1295,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // NormalClassDeclaration : Star_7 Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "class" !>>
                     // [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout TypeIdentifier Layout Opt_3 Layout Opt_4 Layout
                     // Opt_5 Layout Opt_6 Layout . ClassBody, and 2 more slots
-                    SlotId(176) | SlotId(1629) | SlotId(2204) => {
+                    SlotId(176) | SlotId(1629) | SlotId(2200) => {
                         self.create(
                             NonterminalId(26),
                             &PREDICTION_CLASS_BODY,
@@ -1356,7 +1357,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // EnumDeclaration : Star_7 Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "enum" !>> [$ 0-9
                     // A-Z _ a-z \u{80}-\u{10ffff}] Layout TypeIdentifier Layout Opt_5 Layout . EnumBody, and
                     // StartEnumBody : Layout . start:EnumBody Layout
-                    SlotId(186) | SlotId(2284) => {
+                    SlotId(186) | SlotId(2280) => {
                         self.create(
                             NonterminalId(46),
                             &PREDICTION_ENUM_BODY,
@@ -1418,7 +1419,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // RecordDeclaration : Star_7 Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "record" !>> [$
                     // 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout TypeIdentifier Layout Opt_3 Layout . RecordHeader
                     // Layout Opt_5 Layout RecordBody, and StartRecordHeader : Layout . start:RecordHeader Layout
-                    SlotId(196) | SlotId(2164) => {
+                    SlotId(196) | SlotId(2160) => {
                         self.create(
                             NonterminalId(16),
                             &PREDICTION_RECORD_HEADER,
@@ -1431,7 +1432,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // RecordDeclaration : Star_7 Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "record" !>> [$
                     // 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout TypeIdentifier Layout Opt_3 Layout RecordHeader
                     // Layout Opt_5 Layout . RecordBody, and StartRecordBody : Layout . start:RecordBody Layout
-                    SlotId(200) | SlotId(2180) => {
+                    SlotId(200) | SlotId(2176) => {
                         self.create(
                             NonterminalId(20),
                             &PREDICTION_RECORD_BODY,
@@ -1457,8 +1458,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // RecordHeader : . "(" Layout Opt_7 Layout ")", and 7 more slots
-                    SlotId(202) | SlotId(444) | SlotId(516) | SlotId(999) | SlotId(2773)
-                    | SlotId(2783) | SlotId(1075) | SlotId(1273) => {
+                    SlotId(202) | SlotId(444) | SlotId(516) | SlotId(999) | SlotId(2774)
+                    | SlotId(2784) | SlotId(1075) | SlotId(1273) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(80),
                             input_index,
@@ -1485,7 +1486,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     SlotId(206) | SlotId(310) | SlotId(368) | SlotId(448) | SlotId(520)
                     | SlotId(607) | SlotId(749) | SlotId(763) | SlotId(791) | SlotId(843)
                     | SlotId(853) | SlotId(867) | SlotId(877) | SlotId(987) | SlotId(1005)
-                    | SlotId(2650) | SlotId(2777) | SlotId(2787) | SlotId(1051) | SlotId(1079)
+                    | SlotId(2646) | SlotId(2778) | SlotId(2788) | SlotId(1051) | SlotId(1079)
                     | SlotId(1277) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(81),
@@ -1545,7 +1546,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // RecordComponent : Star_4 Layout . UnannType Layout Identifier, and 12 more slots
                     SlotId(212) | SlotId(220) | SlotId(322) | SlotId(330) | SlotId(340)
                     | SlotId(346) | SlotId(476) | SlotId(482) | SlotId(565) | SlotId(601)
-                    | SlotId(1297) | SlotId(1305) | SlotId(2568) => {
+                    | SlotId(1297) | SlotId(1305) | SlotId(2564) => {
                         self.create(
                             NonterminalId(116),
                             &PREDICTION_UNANN_TYPE,
@@ -1571,7 +1572,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // RecordComponent : . VariableArityRecordComponent, and StartVariableArityRecordComponent :
                     // Layout . start:VariableArityRecordComponent Layout
-                    SlotId(216) | SlotId(2176) => {
+                    SlotId(216) | SlotId(2172) => {
                         self.create(
                             NonterminalId(19),
                             &PREDICTION_VARIABLE_ARITY_RECORD_COMPONENT,
@@ -1650,7 +1651,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_RECORD_BODY);
                     }
                     // RecordBodyDeclaration : . ClassBodyDeclaration, and 3 more slots
-                    SlotId(234) | SlotId(1473) | SlotId(1475) | SlotId(2208) => {
+                    SlotId(234) | SlotId(1473) | SlotId(1475) | SlotId(2204) => {
                         self.create(
                             NonterminalId(27),
                             &PREDICTION_CLASS_BODY_DECLARATION,
@@ -1676,7 +1677,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // RecordBodyDeclaration : . CompactConstructorDeclaration, and
                     // StartCompactConstructorDeclaration : Layout . start:CompactConstructorDeclaration Layout
-                    SlotId(236) | SlotId(2188) => {
+                    SlotId(236) | SlotId(2184) => {
                         self.create(
                             NonterminalId(22),
                             &PREDICTION_COMPACT_CONSTRUCTOR_DECLARATION,
@@ -1701,7 +1702,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // CompactConstructorDeclaration : Star_9 Layout TypeIdentifier Layout . ConstructorBody, and
                     // 2 more slots
-                    SlotId(242) | SlotId(372) | SlotId(2252) => {
+                    SlotId(242) | SlotId(372) | SlotId(2248) => {
                         self.create(
                             NonterminalId(38),
                             &PREDICTION_CONSTRUCTOR_BODY,
@@ -1725,7 +1726,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // InterfaceDeclaration : . NormalInterfaceDeclaration, and 2 more slots
-                    SlotId(244) | SlotId(464) | SlotId(2196) => {
+                    SlotId(244) | SlotId(464) | SlotId(2192) => {
                         self.create(
                             NonterminalId(24),
                             &PREDICTION_NORMAL_INTERFACE_DECLARATION,
@@ -1751,7 +1752,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // InterfaceDeclaration : . AnnotationTypeDeclaration, and StartAnnotationTypeDeclaration :
                     // Layout . start:AnnotationTypeDeclaration Layout
-                    SlotId(246) | SlotId(2200) => {
+                    SlotId(246) | SlotId(2196) => {
                         self.create(
                             NonterminalId(25),
                             &PREDICTION_ANNOTATION_TYPE_DECLARATION,
@@ -1830,7 +1831,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // "interface" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout TypeIdentifier Layout Opt_3
                     // Layout Opt_8 Layout Opt_6 Layout . InterfaceBody, and StartInterfaceBody : Layout .
                     // start:InterfaceBody Layout
-                    SlotId(260) | SlotId(2360) => {
+                    SlotId(260) | SlotId(2356) => {
                         self.create(
                             NonterminalId(65),
                             &PREDICTION_INTERFACE_BODY,
@@ -1880,7 +1881,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // AnnotationTypeDeclaration : Star_10 Layout "@" Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}]
                     // !<< "interface" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout TypeIdentifier Layout .
                     // AnnotationTypeBody, and StartAnnotationTypeBody : Layout . start:AnnotationTypeBody Layout
-                    SlotId(270) | SlotId(2376) => {
+                    SlotId(270) | SlotId(2372) => {
                         self.create(
                             NonterminalId(69),
                             &PREDICTION_ANNOTATION_TYPE_BODY,
@@ -1926,7 +1927,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // ClassBodyDeclaration : . Initializer, and StartInitializer : Layout . start:Initializer
                     // Layout
-                    SlotId(278) | SlotId(2280) => {
+                    SlotId(278) | SlotId(2276) => {
                         self.create(
                             NonterminalId(45),
                             &PREDICTION_INITIALIZER,
@@ -1952,7 +1953,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // ClassBodyDeclaration : . ConstructorDeclaration, and StartConstructorDeclaration : Layout
                     // . start:ConstructorDeclaration Layout
-                    SlotId(280) | SlotId(2248) => {
+                    SlotId(280) | SlotId(2244) => {
                         self.create(
                             NonterminalId(37),
                             &PREDICTION_CONSTRUCTOR_DECLARATION,
@@ -1989,7 +1990,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // MethodDeclaration : Star_12 Layout Opt_9 Layout . Result Layout MethodDeclarator Layout
                     // Opt_10 Layout MethodBody, and 2 more slots
-                    SlotId(296) | SlotId(575) | SlotId(2236) => {
+                    SlotId(296) | SlotId(575) | SlotId(2232) => {
                         self.create(
                             NonterminalId(34),
                             &PREDICTION_RESULT,
@@ -2001,7 +2002,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // MethodDeclaration : Star_12 Layout Opt_9 Layout Result Layout . MethodDeclarator Layout
                     // Opt_10 Layout MethodBody, and 2 more slots
-                    SlotId(298) | SlotId(577) | SlotId(2216) => {
+                    SlotId(298) | SlotId(577) | SlotId(2212) => {
                         self.create(
                             NonterminalId(29),
                             &PREDICTION_METHOD_DECLARATOR,
@@ -2025,7 +2026,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // MethodDeclaration : Star_12 Layout Opt_9 Layout Result Layout MethodDeclarator Layout
                     // Opt_10 Layout . MethodBody, and StartMethodBody : Layout . start:MethodBody Layout
-                    SlotId(302) | SlotId(2244) => {
+                    SlotId(302) | SlotId(2240) => {
                         self.create(
                             NonterminalId(36),
                             &PREDICTION_METHOD_BODY,
@@ -2052,7 +2053,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // MethodDeclarator : . Identifier Layout "(" Layout Opt_11 Layout ")" Layout Star_13, and 9
                     // more slots
                     SlotId(304) | SlotId(492) | SlotId(526) | SlotId(831) | SlotId(1059)
-                    | SlotId(1219) | SlotId(1285) | SlotId(1539) | SlotId(1820) | SlotId(1955) => {
+                    | SlotId(1219) | SlotId(1285) | SlotId(1539) | SlotId(1820) | SlotId(1951) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(36),
                             input_index,
@@ -2068,7 +2069,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // more slots
                     SlotId(306) | SlotId(364) | SlotId(605) | SlotId(745) | SlotId(759)
                     | SlotId(787) | SlotId(839) | SlotId(849) | SlotId(863) | SlotId(873)
-                    | SlotId(979) | SlotId(2646) | SlotId(1047) => {
+                    | SlotId(979) | SlotId(2642) | SlotId(1047) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(80),
                             input_index,
@@ -2127,7 +2128,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // FormalParameterList : . ReceiverParameter Layout Opt_12, and StartReceiverParameter :
                     // Layout . start:ReceiverParameter Layout
-                    SlotId(314) | SlotId(2232) => {
+                    SlotId(314) | SlotId(2228) => {
                         self.create(
                             NonterminalId(33),
                             &PREDICTION_RECEIVER_PARAMETER,
@@ -2186,7 +2187,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // FormalParameter : Star_14 Layout UnannType Layout . VariableDeclaratorId, and 7 more slots
                     SlotId(324) | SlotId(488) | SlotId(971) | SlotId(985) | SlotId(1011)
-                    | SlotId(1043) | SlotId(1293) | SlotId(2324) => {
+                    | SlotId(1043) | SlotId(1293) | SlotId(2320) => {
                         self.create(
                             NonterminalId(56),
                             &PREDICTION_VARIABLE_DECLARATOR_ID,
@@ -2212,7 +2213,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // FormalParameter : . VariableArityParameter, and StartVariableArityParameter : Layout .
                     // start:VariableArityParameter Layout
-                    SlotId(326) | SlotId(2228) => {
+                    SlotId(326) | SlotId(2224) => {
                         self.create(
                             NonterminalId(32),
                             &PREDICTION_VARIABLE_ARITY_PARAMETER,
@@ -2305,9 +2306,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_RESULT);
                     }
                     // Result : . [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "void" !>> [$ 0-9 A-Z _ a-z
-                    // \u{80}-\u{10ffff}], and Alt_12 : . [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "void" !>> [$
+                    // \u{80}-\u{10ffff}], and Alt_11 : . [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "void" !>> [$
                     // 0-9 A-Z _ a-z \u{80}-\u{10ffff}]
-                    SlotId(348) | SlotId(1947) => {
+                    SlotId(348) | SlotId(1943) => {
                         if input_index == 0
                             || self
                                 .scanner
@@ -2382,7 +2383,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // MethodBody : . Block, and 12 more slots
                     SlotId(354) | SlotId(424) | SlotId(727) | SlotId(793) | SlotId(809)
                     | SlotId(815) | SlotId(825) | SlotId(910) | SlotId(989) | SlotId(997)
-                    | SlotId(2939) | SlotId(1728) | SlotId(2300) => {
+                    | SlotId(2940) | SlotId(1728) | SlotId(2296) => {
                         self.create(
                             NonterminalId(50),
                             &PREDICTION_BLOCK,
@@ -2465,7 +2466,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // \u{80}-\u{10ffff}] !<< "this" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout . Arguments
                     // Layout ";", and 7 more slots
                     SlotId(386) | SlotId(396) | SlotId(1225) | SlotId(1239) | SlotId(1245)
-                    | SlotId(1257) | SlotId(1626) | SlotId(2292) => {
+                    | SlotId(1257) | SlotId(1626) | SlotId(2288) => {
                         self.create(
                             NonterminalId(48),
                             &PREDICTION_ARGUMENTS,
@@ -2510,7 +2511,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Arguments Layout ";", and Expression(p: i32) : TypeName Layout "." Layout . [$ 0-9 A-Z _
                     // a-z \u{80}-\u{10ffff}] !<< "super" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout "::"
                     // Layout Opt_35 Layout Identifier return (0, 8)
-                    SlotId(394) | SlotId(2705) => {
+                    SlotId(394) | SlotId(2701) => {
                         if input_index == 0
                             || self
                                 .scanner
@@ -2574,7 +2575,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // TypeParameters : . "<" Layout Plus_22 Layout ">", and 4 more slots
-                    SlotId(404) | SlotId(1095) | SlotId(1143) | SlotId(1247) | SlotId(1913) => {
+                    SlotId(404) | SlotId(1095) | SlotId(1143) | SlotId(1247) | SlotId(1909) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(91),
                             input_index,
@@ -2685,8 +2686,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // TypeBound : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "extends" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout . ReferenceType Layout Star_16, and 11 more slots
                     SlotId(418) | SlotId(1045) | SlotId(1103) | SlotId(1149) | SlotId(1597)
-                    | SlotId(1601) | SlotId(1893) | SlotId(1895) | SlotId(1921) | SlotId(2031)
-                    | SlotId(2044) | SlotId(2536) => {
+                    | SlotId(1601) | SlotId(1889) | SlotId(1891) | SlotId(1917) | SlotId(2027)
+                    | SlotId(2040) | SlotId(2532) => {
                         self.create(
                             NonterminalId(108),
                             &PREDICTION_REFERENCE_TYPE,
@@ -2852,7 +2853,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // BlockStatement : . LocalVariableDeclarationStatement, and
                     // StartLocalVariableDeclarationStatement : Layout . start:LocalVariableDeclarationStatement
                     // Layout
-                    SlotId(460) | SlotId(2308) => {
+                    SlotId(460) | SlotId(2304) => {
                         self.create(
                             NonterminalId(52),
                             &PREDICTION_LOCAL_VARIABLE_DECLARATION_STATEMENT,
@@ -2877,7 +2878,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // BlockStatement : . Statement, and 8 more slots
                     SlotId(466) | SlotId(755) | SlotId(835) | SlotId(845) | SlotId(855)
-                    | SlotId(859) | SlotId(869) | SlotId(879) | SlotId(2424) => {
+                    | SlotId(859) | SlotId(869) | SlotId(879) | SlotId(2420) => {
                         self.create(
                             NonterminalId(81),
                             &PREDICTION_STATEMENT,
@@ -2889,7 +2890,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // LocalVariableDeclarationStatement : Star_14 Layout . LocalVariableType Layout Plus_26
                     // Layout ";", and 4 more slots
-                    SlotId(470) | SlotId(969) | SlotId(1029) | SlotId(1041) | SlotId(2312) => {
+                    SlotId(470) | SlotId(969) | SlotId(1029) | SlotId(1041) | SlotId(2308) => {
                         self.create(
                             NonterminalId(53),
                             &PREDICTION_LOCAL_VARIABLE_TYPE,
@@ -3056,7 +3057,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // VariableInitializer : . ArrayInitializer, and 2 more slots
-                    SlotId(498) | SlotId(1271) | SlotId(2332) => {
+                    SlotId(498) | SlotId(1271) | SlotId(2328) => {
                         self.create(
                             NonterminalId(58),
                             &PREDICTION_ARRAY_INITIALIZER,
@@ -3083,9 +3084,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     SlotId(500) | SlotId(532) | SlotId(737) | SlotId(747) | SlotId(761)
                     | SlotId(789) | SlotId(797) | SlotId(803) | SlotId(841) | SlotId(851)
                     | SlotId(865) | SlotId(881) | SlotId(902) | SlotId(918) | SlotId(946)
-                    | SlotId(955) | SlotId(975) | SlotId(1015) | SlotId(2648) | SlotId(2736)
-                    | SlotId(2909) | SlotId(1077) | SlotId(1636) | SlotId(1638) | SlotId(1746)
-                    | SlotId(1752) | SlotId(2052) | SlotId(2060) | SlotId(2488) => {
+                    | SlotId(955) | SlotId(975) | SlotId(1015) | SlotId(2644) | SlotId(2737)
+                    | SlotId(2910) | SlotId(1077) | SlotId(1636) | SlotId(1638) | SlotId(1746)
+                    | SlotId(1752) | SlotId(2048) | SlotId(2056) | SlotId(2484) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 0);
                     }
                     // ArrayInitializer : "{" Layout . Star_20 Layout Opt_19 Layout "}"
@@ -3218,7 +3219,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // ElementValuePair : Identifier Layout "=" Layout . ElementValue, and 4 more slots
-                    SlotId(530) | SlotId(617) | SlotId(1694) | SlotId(1696) | SlotId(2352) => {
+                    SlotId(530) | SlotId(617) | SlotId(1694) | SlotId(1696) | SlotId(2348) => {
                         self.create(
                             NonterminalId(63),
                             &PREDICTION_ELEMENT_VALUE,
@@ -3241,26 +3242,27 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_ELEMENT_VALUE_PAIR,
                         );
                     }
-                    // ElementValue : (x_pr, x_label)=Expression(0) . [(x_label == NO_LABEL) || ((12582912 >>
-                    // x_label) & 1 == 0)], and 74 more slots
-                    SlotId(533) | SlotId(882) | SlotId(947) | SlotId(2642) | SlotId(2653)
-                    | SlotId(2656) | SlotId(2665) | SlotId(2674) | SlotId(2681) | SlotId(2690)
-                    | SlotId(2699) | SlotId(2712) | SlotId(2717) | SlotId(2721) | SlotId(2722)
-                    | SlotId(2727) | SlotId(2731) | SlotId(2732) | SlotId(2739) | SlotId(2743)
-                    | SlotId(2744) | SlotId(2747) | SlotId(2751) | SlotId(2752) | SlotId(2759)
-                    | SlotId(2764) | SlotId(2765) | SlotId(2770) | SlotId(2771) | SlotId(2780)
-                    | SlotId(2781) | SlotId(2790) | SlotId(2791) | SlotId(2795) | SlotId(2800)
-                    | SlotId(2801) | SlotId(2805) | SlotId(2810) | SlotId(2811) | SlotId(2815)
-                    | SlotId(2820) | SlotId(2821) | SlotId(2825) | SlotId(2826) | SlotId(2831)
-                    | SlotId(2832) | SlotId(2836) | SlotId(2841) | SlotId(2845) | SlotId(2850)
-                    | SlotId(2851) | SlotId(2855) | SlotId(2860) | SlotId(2861) | SlotId(2865)
-                    | SlotId(2870) | SlotId(2871) | SlotId(2875) | SlotId(2880) | SlotId(2881)
-                    | SlotId(2885) | SlotId(2890) | SlotId(2891) | SlotId(2895) | SlotId(2900)
-                    | SlotId(2901) | SlotId(2905) | SlotId(2914) | SlotId(2918) | SlotId(2919)
-                    | SlotId(2924) | SlotId(2927) | SlotId(2934) | SlotId(2937) | SlotId(2940) => {
+                    // ElementValue : (x_pr, x_label)=Expression(0) . [(x_label == NO_LABEL) || ((25165824 >>
+                    // x_label) & 1 == 0)], and 75 more slots
+                    SlotId(533) | SlotId(882) | SlotId(947) | SlotId(2638) | SlotId(2649)
+                    | SlotId(2652) | SlotId(2661) | SlotId(2670) | SlotId(2677) | SlotId(2686)
+                    | SlotId(2695) | SlotId(2708) | SlotId(2713) | SlotId(2718) | SlotId(2722)
+                    | SlotId(2723) | SlotId(2728) | SlotId(2732) | SlotId(2733) | SlotId(2740)
+                    | SlotId(2744) | SlotId(2745) | SlotId(2748) | SlotId(2752) | SlotId(2753)
+                    | SlotId(2760) | SlotId(2765) | SlotId(2766) | SlotId(2771) | SlotId(2772)
+                    | SlotId(2781) | SlotId(2782) | SlotId(2791) | SlotId(2792) | SlotId(2796)
+                    | SlotId(2801) | SlotId(2802) | SlotId(2806) | SlotId(2811) | SlotId(2812)
+                    | SlotId(2816) | SlotId(2821) | SlotId(2822) | SlotId(2826) | SlotId(2827)
+                    | SlotId(2832) | SlotId(2833) | SlotId(2837) | SlotId(2842) | SlotId(2846)
+                    | SlotId(2851) | SlotId(2852) | SlotId(2856) | SlotId(2861) | SlotId(2862)
+                    | SlotId(2866) | SlotId(2871) | SlotId(2872) | SlotId(2876) | SlotId(2881)
+                    | SlotId(2882) | SlotId(2886) | SlotId(2891) | SlotId(2892) | SlotId(2896)
+                    | SlotId(2901) | SlotId(2902) | SlotId(2906) | SlotId(2915) | SlotId(2919)
+                    | SlotId(2920) | SlotId(2925) | SlotId(2928) | SlotId(2935) | SlotId(2938)
+                    | SlotId(2941) => {
                         next = Some(slot_id.next());
                     }
-                    // ElementValue : (x_pr, x_label)=Expression(0) [(x_label == NO_LABEL) || ((12582912 >>
+                    // ElementValue : (x_pr, x_label)=Expression(0) [(x_label == NO_LABEL) || ((25165824 >>
                     // x_label) & 1 == 0)]., and 2 more slots
                     SlotId(534) | SlotId(536) | SlotId(538) => {
                         let Some(result) = result else {
@@ -3277,7 +3279,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // ElementValue : . Annotation, and 11 more slots
                     SlotId(535) | SlotId(619) | SlotId(639) | SlotId(647) | SlotId(665)
                     | SlotId(673) | SlotId(687) | SlotId(703) | SlotId(723) | SlotId(1352)
-                    | SlotId(1354) | SlotId(2336) => {
+                    | SlotId(1354) | SlotId(2332) => {
                         self.create(
                             NonterminalId(59),
                             &PREDICTION_ANNOTATION,
@@ -3289,7 +3291,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // ElementValue : . ElementValueArrayInitializer, and StartElementValueArrayInitializer :
                     // Layout . start:ElementValueArrayInitializer Layout
-                    SlotId(537) | SlotId(2356) => {
+                    SlotId(537) | SlotId(2352) => {
                         self.create(
                             NonterminalId(64),
                             &PREDICTION_ELEMENT_VALUE_ARRAY_INITIALIZER,
@@ -3348,7 +3350,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // InterfaceMemberDeclaration : . ConstantDeclaration, and 2 more slots
-                    SlotId(553) | SlotId(591) | SlotId(2368) => {
+                    SlotId(553) | SlotId(591) | SlotId(2364) => {
                         self.create(
                             NonterminalId(67),
                             &PREDICTION_CONSTANT_DECLARATION,
@@ -3373,7 +3375,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // InterfaceMemberDeclaration : . InterfaceMethodDeclaration, and
                     // StartInterfaceMethodDeclaration : Layout . start:InterfaceMethodDeclaration Layout
-                    SlotId(555) | SlotId(2372) => {
+                    SlotId(555) | SlotId(2368) => {
                         self.create(
                             NonterminalId(68),
                             &PREDICTION_INTERFACE_METHOD_DECLARATION,
@@ -3472,7 +3474,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // AnnotationTypeElementDeclaration : . AnnotationMethodDeclaration, and
                     // StartAnnotationMethodDeclaration : Layout . start:AnnotationMethodDeclaration Layout
-                    SlotId(589) | SlotId(2384) => {
+                    SlotId(589) | SlotId(2380) => {
                         self.create(
                             NonterminalId(71),
                             &PREDICTION_ANNOTATION_METHOD_DECLARATION,
@@ -4041,7 +4043,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STATEMENT);
                     }
                     // Statement : . StatementExpression Layout ";", and 3 more slots
-                    SlotId(731) | SlotId(1862) | SlotId(1864) | SlotId(2428) => {
+                    SlotId(731) | SlotId(1862) | SlotId(1864) | SlotId(2424) => {
                         self.create(
                             NonterminalId(82),
                             &PREDICTION_STATEMENT_EXPRESSION,
@@ -4095,7 +4097,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Expression(p: i32) : . [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "switch" !>> [$ 0-9 A-Z _
                     // a-z \u{80}-\u{10ffff}] Layout "(" Layout Expression(0) Layout ")" Layout SwitchBlock
                     // return (0, 1)
-                    SlotId(743) | SlotId(2644) => {
+                    SlotId(743) | SlotId(2640) => {
                         if input_index == 0
                             || self
                                 .scanner
@@ -4123,7 +4125,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Statement : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "switch" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout "(" Layout Expression(0) Layout ")" Layout . SwitchBlock, and 2
                     // more slots
-                    SlotId(751) | SlotId(2652) | SlotId(2432) => {
+                    SlotId(751) | SlotId(2648) | SlotId(2428) => {
                         self.create(
                             NonterminalId(83),
                             &PREDICTION_SWITCH_BLOCK,
@@ -4419,7 +4421,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Statement : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "try" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout Block Layout Star_26 Layout . Finally, and 2 more slots
-                    SlotId(819) | SlotId(1764) | SlotId(2468) => {
+                    SlotId(819) | SlotId(1764) | SlotId(2464) => {
                         self.create(
                             NonterminalId(92),
                             &PREDICTION_FINALLY,
@@ -4432,7 +4434,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Statement : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "try" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout . ResourceSpecification Layout Block Layout Star_26 Layout
                     // Opt_30, and StartResourceSpecification : Layout . start:ResourceSpecification Layout
-                    SlotId(823) | SlotId(2472) => {
+                    SlotId(823) | SlotId(2468) => {
                         self.create(
                             NonterminalId(93),
                             &PREDICTION_RESOURCE_SPECIFICATION,
@@ -4456,7 +4458,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Statement : Identifier Layout . ":" Layout Statement, and 4 more slots
-                    SlotId(833) | SlotId(973) | SlotId(2911) | SlotId(1786) | SlotId(1790) => {
+                    SlotId(833) | SlotId(973) | SlotId(2912) | SlotId(1786) | SlotId(1790) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(110),
                             input_index,
@@ -4599,7 +4601,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Statement : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "for" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout "(" Layout . ForControl Layout ")" Layout Statement, and
                     // StartForControl : Layout . start:ForControl Layout
-                    SlotId(875) | SlotId(2456) => {
+                    SlotId(875) | SlotId(2452) => {
                         self.create(
                             NonterminalId(89),
                             &PREDICTION_FOR_CONTROL,
@@ -4609,7 +4611,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             env,
                         );
                     }
-                    // StatementExpression : (x_pr, x_label)=Expression(0) [(x_label == NO_LABEL) || ((786434 >>
+                    // StatementExpression : (x_pr, x_label)=Expression(0) [(x_label == NO_LABEL) || ((1572866 >>
                     // x_label) & 1 == 0)].
                     SlotId(883) => {
                         let Some(result) = result else {
@@ -4666,7 +4668,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // SwitchRule : . SwitchLabel Layout "->" Layout Expression(0) Layout ";", and 5 more slots
                     SlotId(898) | SlotId(906) | SlotId(912) | SlotId(1784) | SlotId(1788)
-                    | SlotId(2444) => {
+                    | SlotId(2440) => {
                         self.create(
                             NonterminalId(86),
                             &PREDICTION_SWITCH_LABEL,
@@ -4677,7 +4679,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // SwitchRule : SwitchLabel Layout . "->" Layout Expression(0) Layout ";", and 3 more slots
-                    SlotId(900) | SlotId(908) | SlotId(914) | SlotId(2931) => {
+                    SlotId(900) | SlotId(908) | SlotId(914) | SlotId(2932) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(123),
                             input_index,
@@ -4863,8 +4865,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     SlotId(934) | SlotId(1382) | SlotId(1395) | SlotId(1433) | SlotId(1519)
                     | SlotId(1546) | SlotId(1576) | SlotId(1584) | SlotId(1611) | SlotId(1634)
                     | SlotId(1645) | SlotId(1667) | SlotId(1684) | SlotId(1692) | SlotId(1797)
-                    | SlotId(1805) | SlotId(1860) | SlotId(1931) | SlotId(2019) | SlotId(2073)
-                    | SlotId(2081) => {
+                    | SlotId(1805) | SlotId(1860) | SlotId(1927) | SlotId(2015) | SlotId(2069)
+                    | SlotId(2077) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(63),
                             input_index,
@@ -4944,7 +4946,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             env,
                         );
                     }
-                    // CaseConstant : (x_pr, x_label)=Expression(0) [(x_label == NO_LABEL) || ((13108228 >>
+                    // CaseConstant : (x_pr, x_label)=Expression(0) [(x_label == NO_LABEL) || ((26216452 >>
                     // x_label) & 1 == 0)]., and CaseConstant : Plus_41 Layout Identifier.
                     SlotId(948) | SlotId(952) => {
                         let Some(result) = result else {
@@ -4959,7 +4961,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // CaseConstant : . Plus_41 Layout Identifier, and 3 more slots
-                    SlotId(949) | SlotId(1195) | SlotId(1814) | SlotId(1957) => {
+                    SlotId(949) | SlotId(1195) | SlotId(1814) | SlotId(1953) => {
                         self.create(
                             NonterminalId(236),
                             &PREDICTION_PLUS_41,
@@ -5067,7 +5069,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // \u{80}-\u{10ffff}] Layout "(" Layout Star_14 Layout . CatchType Layout
                     // VariableDeclaratorId Layout ")" Layout Block, and StartCatchType : Layout .
                     // start:CatchType Layout
-                    SlotId(983) | SlotId(2464) => {
+                    SlotId(983) | SlotId(2460) => {
                         self.create(
                             NonterminalId(91),
                             &PREDICTION_CATCH_TYPE,
@@ -5087,7 +5089,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_CATCH_CLAUSE);
                     }
                     // CatchType : . UnannClassType Layout Star_29, and 3 more slots
-                    SlotId(991) | SlotId(1181) | SlotId(2038) | SlotId(2580) => {
+                    SlotId(991) | SlotId(1181) | SlotId(2034) | SlotId(2576) => {
                         self.create(
                             NonterminalId(119),
                             &PREDICTION_UNANN_CLASS_TYPE,
@@ -5276,7 +5278,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_FOR_UPDATE);
                     }
                     // Expression(p: i32) : . Primary return (0, 0), and 2 more slots
-                    SlotId(2641) | SlotId(1569) | SlotId(2508) => {
+                    SlotId(2637) | SlotId(1569) | SlotId(2504) => {
                         self.create(
                             NonterminalId(101),
                             &PREDICTION_PRIMARY,
@@ -5287,7 +5289,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : Primary return (0, 0).
-                    SlotId(2643) => {
+                    SlotId(2639) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5303,7 +5305,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Expression(p: i32) : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "switch" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout "(" Layout Expression(0) Layout ")" Layout SwitchBlock return
                     // (0, 1).
-                    SlotId(2654) => {
+                    SlotId(2650) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5318,7 +5320,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : . MethodInvocation return (0, 2), and StartMethodInvocation : Layout
                     // . start:MethodInvocation Layout
-                    SlotId(2655) | SlotId(2596) => {
+                    SlotId(2651) | SlotId(2592) => {
                         self.create(
                             NonterminalId(123),
                             &PREDICTION_METHOD_INVOCATION,
@@ -5329,7 +5331,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : MethodInvocation return (0, 2).
-                    SlotId(2657) => {
+                    SlotId(2653) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5344,7 +5346,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : . MarkedClassType Layout "::" Layout Opt_35 Layout Identifier return
                     // (0, 3), and 2 more slots
-                    SlotId(2658) | SlotId(1133) | SlotId(2544) => {
+                    SlotId(2654) | SlotId(1133) | SlotId(2540) => {
                         self.create(
                             NonterminalId(110),
                             &PREDICTION_MARKED_CLASS_TYPE,
@@ -5356,8 +5358,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : MarkedClassType Layout . "::" Layout Opt_35 Layout Identifier return
                     // (0, 3), and 6 more slots
-                    SlotId(2660) | SlotId(2669) | SlotId(2678) | SlotId(2685) | SlotId(2694)
-                    | SlotId(2707) | SlotId(2754) => {
+                    SlotId(2656) | SlotId(2665) | SlotId(2674) | SlotId(2681) | SlotId(2690)
+                    | SlotId(2703) | SlotId(2755) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(129),
                             input_index,
@@ -5378,9 +5380,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : MarkedClassType Layout "::" Layout . Opt_35 Layout Identifier return
                     // (0, 3), and 10 more slots
-                    SlotId(2662) | SlotId(2671) | SlotId(2687) | SlotId(2696) | SlotId(2709)
-                    | SlotId(2756) | SlotId(1117) | SlotId(1233) | SlotId(1253) | SlotId(1984)
-                    | SlotId(1992) => {
+                    SlotId(2658) | SlotId(2667) | SlotId(2683) | SlotId(2692) | SlotId(2705)
+                    | SlotId(2757) | SlotId(1117) | SlotId(1233) | SlotId(1253) | SlotId(1980)
+                    | SlotId(1988) => {
                         self.create(
                             NonterminalId(245),
                             &PREDICTION_OPT_35,
@@ -5392,7 +5394,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : MarkedClassType Layout "::" Layout Opt_35 Layout Identifier return
                     // (0, 3).
-                    SlotId(2666) => {
+                    SlotId(2662) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5408,8 +5410,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Expression(p: i32) : . ClassType Layout "::" Layout Opt_35 Layout [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] return (0, 4), and 9
                     // more slots
-                    SlotId(2667) | SlotId(1109) | SlotId(1415) | SlotId(1548) | SlotId(1550)
-                    | SlotId(1834) | SlotId(1838) | SlotId(2034) | SlotId(2066) | SlotId(2548) => {
+                    SlotId(2663) | SlotId(1109) | SlotId(1415) | SlotId(1548) | SlotId(1550)
+                    | SlotId(1834) | SlotId(1838) | SlotId(2030) | SlotId(2062) | SlotId(2544) => {
                         self.create(
                             NonterminalId(111),
                             &PREDICTION_CLASS_TYPE,
@@ -5423,7 +5425,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] return (0, 4), and
                     // Expression(p: i32) : ArrayType Layout "::" Layout . [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}]
                     // !<< "new" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] return (0, 5)
-                    SlotId(2673) | SlotId(2680) => {
+                    SlotId(2669) | SlotId(2676) => {
                         if input_index == 0
                             || self
                                 .scanner
@@ -5457,7 +5459,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : ClassType Layout "::" Layout Opt_35 Layout [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] return (0, 4).
-                    SlotId(2675) => {
+                    SlotId(2671) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5472,7 +5474,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : . ArrayType Layout "::" Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}]
                     // !<< "new" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] return (0, 5), and 3 more slots
-                    SlotId(2676) | SlotId(2683) | SlotId(1111) | SlotId(2564) => {
+                    SlotId(2672) | SlotId(2679) | SlotId(1111) | SlotId(2560) => {
                         self.create(
                             NonterminalId(115),
                             &PREDICTION_ARRAY_TYPE,
@@ -5484,7 +5486,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : ArrayType Layout "::" Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<<
                     // "new" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] return (0, 5).
-                    SlotId(2682) => {
+                    SlotId(2678) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5498,7 +5500,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : ArrayType Layout "::" Layout Opt_35 Layout Identifier return (0, 6).
-                    SlotId(2691) => {
+                    SlotId(2687) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5514,7 +5516,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Expression(p: i32) : . [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "super" !>> [$ 0-9 A-Z _
                     // a-z \u{80}-\u{10ffff}] Layout "::" Layout Opt_35 Layout Identifier return (0, 7), and 2
                     // more slots
-                    SlotId(2692) | SlotId(1065) | SlotId(1227) => {
+                    SlotId(2688) | SlotId(1065) | SlotId(1227) => {
                         if input_index == 0
                             || self
                                 .scanner
@@ -5541,7 +5543,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "super" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout "::" Layout Opt_35 Layout Identifier return (0, 7).
-                    SlotId(2700) => {
+                    SlotId(2696) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5557,7 +5559,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Expression(p: i32) : TypeName Layout "." Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<<
                     // "super" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout "::" Layout Opt_35 Layout
                     // Identifier return (0, 8).
-                    SlotId(2713) => {
+                    SlotId(2709) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5571,10 +5573,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z
-                    // \u{80}-\u{10ffff}] Layout Alt_2 return (0, 9), and Selector : . [$ 0-9 A-Z _ a-z
-                    // \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout Opt_35 Layout
-                    // Identifier Layout Opt_37 Layout Arguments Layout Opt_22
-                    SlotId(2714) | SlotId(1231) => {
+                    // \u{80}-\u{10ffff}] Layout ClassInstanceCreationExpression return (0, 9), and 2 more slots
+                    SlotId(2710) | SlotId(2715) | SlotId(1231) => {
                         if input_index == 0
                             || self
                                 .scanner
@@ -5600,11 +5600,13 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Expression(p: i32) : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z
-                    // \u{80}-\u{10ffff}] Layout . Alt_2 return (0, 9)
-                    SlotId(2716) => {
+                    // \u{80}-\u{10ffff}] Layout . ClassInstanceCreationExpression return (0, 9), and
+                    // StartClassInstanceCreationExpression : Layout . start:ClassInstanceCreationExpression
+                    // Layout
+                    SlotId(2712) | SlotId(2600) => {
                         self.create(
-                            NonterminalId(246),
-                            &PREDICTION_ALT_2,
+                            NonterminalId(125),
+                            &PREDICTION_CLASS_INSTANCE_CREATION_EXPRESSION,
                             result,
                             gss_node_id,
                             slot_id.next(),
@@ -5612,8 +5614,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z
-                    // \u{80}-\u{10ffff}] Layout Alt_2 return (0, 9).
-                    SlotId(2718) => {
+                    // \u{80}-\u{10ffff}] Layout ClassInstanceCreationExpression return (0, 9).
+                    SlotId(2714) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5626,46 +5628,22 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_EXPRESSION,
                         );
                     }
-                    // Expression(p: i32) : . [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "." Layout Selector
-                    // return (0, 10), and 3 more slots
-                    SlotId(2719) | SlotId(2729) | SlotId(2741) | SlotId(2749) => {
-                        if 16 >= self.lookup(BINDING_P, env.unwrap()) {
-                            next = Some(slot_id.next());
-                        }
-                    }
-                    // Expression(p: i32) : [16 >= p] . (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "." Layout Selector
-                    // return (0, 10), and 17 more slots
-                    SlotId(2720) | SlotId(2730) | SlotId(2742) | SlotId(2750) | SlotId(2794)
-                    | SlotId(2804) | SlotId(2814) | SlotId(2824) | SlotId(2835) | SlotId(2844)
-                    | SlotId(2854) | SlotId(2864) | SlotId(2874) | SlotId(2884) | SlotId(2894)
-                    | SlotId(2904) | SlotId(2917) | SlotId(2936) => {
-                        self.create_expression(
-                            result,
-                            gss_node_id,
-                            slot_id.next(),
-                            env,
-                            self.lookup(BINDING_P, env.unwrap()),
-                        );
-                    }
-                    // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "." Layout .
-                    // Selector return (0, 10), and StartSelector : Layout . start:Selector Layout
-                    SlotId(2726) | SlotId(2592) => {
+                    // Expression(p: i32) : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z
+                    // \u{80}-\u{10ffff}] Layout . ArrayCreationExpression return (0, 10), and
+                    // StartArrayCreationExpression : Layout . start:ArrayCreationExpression Layout
+                    SlotId(2717) | SlotId(2604) => {
                         self.create(
-                            NonterminalId(122),
-                            &PREDICTION_SELECTOR,
+                            NonterminalId(126),
+                            &PREDICTION_ARRAY_CREATION_EXPRESSION,
                             result,
                             gss_node_id,
                             slot_id.next(),
                             env,
                         );
                     }
-                    // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "." Layout Selector
-                    // return (0, 10).
-                    SlotId(2728) => {
+                    // Expression(p: i32) : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z
+                    // \u{80}-\u{10ffff}] Layout ArrayCreationExpression return (0, 10).
+                    SlotId(2719) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5678,10 +5656,62 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_EXPRESSION,
                         );
                     }
+                    // Expression(p: i32) : . [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
+                    // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "." Layout Selector
+                    // return (0, 11), and 3 more slots
+                    SlotId(2720) | SlotId(2730) | SlotId(2742) | SlotId(2750) => {
+                        if 16 >= self.lookup(BINDING_P, env.unwrap()) {
+                            next = Some(slot_id.next());
+                        }
+                    }
+                    // Expression(p: i32) : [16 >= p] . (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
+                    // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "." Layout Selector
+                    // return (0, 11), and 17 more slots
+                    SlotId(2721) | SlotId(2731) | SlotId(2743) | SlotId(2751) | SlotId(2795)
+                    | SlotId(2805) | SlotId(2815) | SlotId(2825) | SlotId(2836) | SlotId(2845)
+                    | SlotId(2855) | SlotId(2865) | SlotId(2875) | SlotId(2885) | SlotId(2895)
+                    | SlotId(2905) | SlotId(2918) | SlotId(2937) => {
+                        self.create_expression(
+                            result,
+                            gss_node_id,
+                            slot_id.next(),
+                            env,
+                            self.lookup(BINDING_P, env.unwrap()),
+                        );
+                    }
                     // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout . "[" Layout
-                    // Expression(0) Layout "]" return (0, 11), and 4 more slots
-                    SlotId(2734) | SlotId(1504) | SlotId(1510) | SlotId(2050) | SlotId(2058) => {
+                    // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "." Layout .
+                    // Selector return (0, 11), and StartSelector : Layout . start:Selector Layout
+                    SlotId(2727) | SlotId(2588) => {
+                        self.create(
+                            NonterminalId(122),
+                            &PREDICTION_SELECTOR,
+                            result,
+                            gss_node_id,
+                            slot_id.next(),
+                            env,
+                        );
+                    }
+                    // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
+                    // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "." Layout Selector
+                    // return (0, 11).
+                    SlotId(2729) => {
+                        let Some(result) = result else {
+                            unreachable!("result cannot be None here.")
+                        };
+                        let return_value = 11;
+                        self.pop(
+                            gss_node_id,
+                            slot_id,
+                            result,
+                            Some(return_value),
+                            &FOLLOW_SET_EXPRESSION,
+                        );
+                    }
+                    // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
+                    // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout . "[" Layout
+                    // Expression(0) Layout "]" return (0, 12), and 4 more slots
+                    SlotId(2735) | SlotId(1504) | SlotId(1510) | SlotId(2046) | SlotId(2054) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(85),
                             input_index,
@@ -5701,9 +5731,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "[" Layout
-                    // Expression(0) Layout . "]" return (0, 11), and 4 more slots
-                    SlotId(2738) | SlotId(1506) | SlotId(1512) | SlotId(2054) | SlotId(2062) => {
+                    // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "[" Layout
+                    // Expression(0) Layout . "]" return (0, 12), and 4 more slots
+                    SlotId(2739) | SlotId(1506) | SlotId(1512) | SlotId(2050) | SlotId(2058) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(86),
                             input_index,
@@ -5723,13 +5753,13 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "[" Layout
-                    // Expression(0) Layout "]" return (0, 11).
-                    SlotId(2740) => {
+                    // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "[" Layout
+                    // Expression(0) Layout "]" return (0, 12).
+                    SlotId(2741) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
-                        let return_value = 11;
+                        let return_value = 12;
                         self.pop(
                             gss_node_id,
                             slot_id,
@@ -5739,10 +5769,10 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout . Alt_3 return (0,
-                    // 12)
-                    SlotId(2746) => {
-                        if let Some((j, right_child)) = self.ll1_parse_alt_3(input_index, None) {
+                    // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout . Alt_2 return (0,
+                    // 13)
+                    SlotId(2747) => {
+                        if let Some((j, right_child)) = self.ll1_parse_alt_2(input_index, None) {
                             if let Some(new_node) = self.create_intermediate_node(
                                 result,
                                 right_child,
@@ -5758,30 +5788,14 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                                 input_index,
                                 slot_id,
                                 Some(gss_node_id),
-                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_3),
+                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_2),
                             );
                         }
                     }
                     // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout Alt_3 return (0,
-                    // 12).
-                    SlotId(2748) => {
-                        let Some(result) = result else {
-                            unreachable!("result cannot be None here.")
-                        };
-                        let return_value = 12;
-                        self.pop(
-                            gss_node_id,
-                            slot_id,
-                            result,
-                            Some(return_value),
-                            &FOLLOW_SET_EXPRESSION,
-                        );
-                    }
-                    // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "::" Layout Opt_35
-                    // Layout Identifier return (0, 13).
-                    SlotId(2760) => {
+                    // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout Alt_2 return (0,
+                    // 13).
+                    SlotId(2749) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5794,36 +5808,14 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_EXPRESSION,
                         );
                     }
-                    // Expression(p: i32) : . Alt_4 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL)
-                    // || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 14)
+                    // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
+                    // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "::" Layout Opt_35
+                    // Layout Identifier return (0, 14).
                     SlotId(2761) => {
-                        self.create(
-                            NonterminalId(248),
-                            &PREDICTION_ALT_4,
-                            result,
-                            gss_node_id,
-                            slot_id.next(),
-                            env,
-                        );
-                    }
-                    // Expression(p: i32) : Alt_4 Layout . (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL)
-                    // || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 14), and 4
-                    // more slots
-                    SlotId(2763) | SlotId(2769) | SlotId(2779) | SlotId(2789) | SlotId(2799) => {
-                        self.create_expression(result, gss_node_id, slot_id.next(), env, 15);
-                    }
-                    // Expression(p: i32) : Alt_4 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) ||
-                    // ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 14).
-                    SlotId(2766) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
-                        let return_value = ((if self.lookup(BINDING_R_PR, env.unwrap()) == 0 {
-                            15
-                        } else {
-                            std::cmp::min(self.lookup(BINDING_R_PR, env.unwrap()), 15)
-                        }) << (16))
-                            | (14);
+                        let return_value = 14;
                         self.pop(
                             gss_node_id,
                             slot_id,
@@ -5832,25 +5824,27 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_EXPRESSION,
                         );
                     }
-                    // Expression(p: i32) : . Alt_5 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL)
-                    // || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 15)
-                    SlotId(2767) => {
-                        if let Some((j, right_child)) = self.ll1_parse_alt_5(input_index, None) {
-                            input_index = j;
-                            result = Some(right_child);
-                            next = Some(slot_id.next());
-                        } else {
-                            self.add_failure(
-                                input_index,
-                                slot_id,
-                                Some(gss_node_id),
-                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_5),
-                            );
-                        }
+                    // Expression(p: i32) : . Alt_3 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL)
+                    // || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 15)
+                    SlotId(2762) => {
+                        self.create(
+                            NonterminalId(247),
+                            &PREDICTION_ALT_3,
+                            result,
+                            gss_node_id,
+                            slot_id.next(),
+                            env,
+                        );
                     }
-                    // Expression(p: i32) : Alt_5 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) ||
-                    // ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 15).
-                    SlotId(2772) => {
+                    // Expression(p: i32) : Alt_3 Layout . (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL)
+                    // || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 15), and 4
+                    // more slots
+                    SlotId(2764) | SlotId(2770) | SlotId(2780) | SlotId(2790) | SlotId(2800) => {
+                        self.create_expression(result, gss_node_id, slot_id.next(), env, 15);
+                    }
+                    // Expression(p: i32) : Alt_3 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) ||
+                    // ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 15).
+                    SlotId(2767) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5868,24 +5862,25 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_EXPRESSION,
                         );
                     }
-                    // Expression(p: i32) : "(" Layout . PrimitiveType Layout ")" Layout (r_pr,
-                    // r_label)=Expression(15) [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return
-                    // ((r_pr == 0) ? 15 : min(r_pr, 15), 16), and 5 more slots
-                    SlotId(2775) | SlotId(1101) | SlotId(2036) | SlotId(2042) | SlotId(2064)
-                    | SlotId(2532) => {
-                        self.create(
-                            NonterminalId(107),
-                            &PREDICTION_PRIMITIVE_TYPE,
-                            result,
-                            gss_node_id,
-                            slot_id.next(),
-                            env,
-                        );
+                    // Expression(p: i32) : . Alt_4 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL)
+                    // || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 16)
+                    SlotId(2768) => {
+                        if let Some((j, right_child)) = self.ll1_parse_alt_4(input_index, None) {
+                            input_index = j;
+                            result = Some(right_child);
+                            next = Some(slot_id.next());
+                        } else {
+                            self.add_failure(
+                                input_index,
+                                slot_id,
+                                Some(gss_node_id),
+                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_4),
+                            );
+                        }
                     }
-                    // Expression(p: i32) : "(" Layout PrimitiveType Layout ")" Layout (r_pr,
-                    // r_label)=Expression(15) [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return
-                    // ((r_pr == 0) ? 15 : min(r_pr, 15), 16).
-                    SlotId(2782) => {
+                    // Expression(p: i32) : Alt_4 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) ||
+                    // ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 16).
+                    SlotId(2773) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5903,23 +5898,24 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_EXPRESSION,
                         );
                     }
-                    // Expression(p: i32) : "(" Layout . Plus_45 Layout ")" Layout (r_pr, r_label)=Expression(15)
-                    // [(r_label == NO_LABEL) || ((16384 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 :
-                    // min(r_pr, 15), 17), and Plus_45 : . Plus_45 Layout "&" Layout ReferenceType
-                    SlotId(2785) | SlotId(1889) => {
+                    // Expression(p: i32) : "(" Layout . PrimitiveType Layout ")" Layout (r_pr,
+                    // r_label)=Expression(15) [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return
+                    // ((r_pr == 0) ? 15 : min(r_pr, 15), 17), and 5 more slots
+                    SlotId(2776) | SlotId(1101) | SlotId(2032) | SlotId(2038) | SlotId(2060)
+                    | SlotId(2528) => {
                         self.create(
-                            NonterminalId(250),
-                            &PREDICTION_PLUS_45,
+                            NonterminalId(107),
+                            &PREDICTION_PRIMITIVE_TYPE,
                             result,
                             gss_node_id,
                             slot_id.next(),
                             env,
                         );
                     }
-                    // Expression(p: i32) : "(" Layout Plus_45 Layout ")" Layout (r_pr, r_label)=Expression(15)
-                    // [(r_label == NO_LABEL) || ((16384 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 :
-                    // min(r_pr, 15), 17).
-                    SlotId(2792) => {
+                    // Expression(p: i32) : "(" Layout PrimitiveType Layout ")" Layout (r_pr,
+                    // r_label)=Expression(15) [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return
+                    // ((r_pr == 0) ? 15 : min(r_pr, 15), 17).
+                    SlotId(2783) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5937,19 +5933,53 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_EXPRESSION,
                         );
                     }
-                    // Expression(p: i32) : . [14 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >=
-                    // 14)] Layout Alt_6 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) ||
-                    // ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 14 : min(r_pr, 14), NO_LABEL)
+                    // Expression(p: i32) : "(" Layout . Plus_45 Layout ")" Layout (r_pr, r_label)=Expression(15)
+                    // [(r_label == NO_LABEL) || ((32768 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 :
+                    // min(r_pr, 15), 18), and Plus_45 : . Plus_45 Layout "&" Layout ReferenceType
+                    SlotId(2786) | SlotId(1885) => {
+                        self.create(
+                            NonterminalId(249),
+                            &PREDICTION_PLUS_45,
+                            result,
+                            gss_node_id,
+                            slot_id.next(),
+                            env,
+                        );
+                    }
+                    // Expression(p: i32) : "(" Layout Plus_45 Layout ")" Layout (r_pr, r_label)=Expression(15)
+                    // [(r_label == NO_LABEL) || ((32768 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 :
+                    // min(r_pr, 15), 18).
                     SlotId(2793) => {
+                        let Some(result) = result else {
+                            unreachable!("result cannot be None here.")
+                        };
+                        let return_value = ((if self.lookup(BINDING_R_PR, env.unwrap()) == 0 {
+                            15
+                        } else {
+                            std::cmp::min(self.lookup(BINDING_R_PR, env.unwrap()), 15)
+                        }) << (16))
+                            | (18);
+                        self.pop(
+                            gss_node_id,
+                            slot_id,
+                            result,
+                            Some(return_value),
+                            &FOLLOW_SET_EXPRESSION,
+                        );
+                    }
+                    // Expression(p: i32) : . [14 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >=
+                    // 14)] Layout Alt_5 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) ||
+                    // ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 14 : min(r_pr, 14), NO_LABEL)
+                    SlotId(2794) => {
                         if 14 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [14 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 14)]
-                    // Layout . Alt_6 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) || ((8388608
+                    // Layout . Alt_5 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) || ((16777216
                     // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 14 : min(r_pr, 14), NO_LABEL)
-                    SlotId(2797) => {
-                        if let Some((j, right_child)) = self.ll1_parse_alt_6(input_index, None) {
+                    SlotId(2798) => {
+                        if let Some((j, right_child)) = self.ll1_parse_alt_5(input_index, None) {
                             if let Some(new_node) = self.create_intermediate_node(
                                 result,
                                 right_child,
@@ -5965,14 +5995,14 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                                 input_index,
                                 slot_id,
                                 Some(gss_node_id),
-                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_6),
+                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_5),
                             );
                         }
                     }
                     // Expression(p: i32) : [14 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 14)]
-                    // Layout Alt_6 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout Alt_5 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 14 : min(r_pr, 14), NO_LABEL).
-                    SlotId(2802) => {
+                    SlotId(2803) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -5991,20 +6021,20 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [13 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >=
-                    // 13)] Layout Alt_7 !>> Plus !>> Minus Layout (r_pr, r_label)=Expression(14) [(r_label ==
-                    // NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
-                    // 18)
-                    SlotId(2803) => {
+                    // 13)] Layout Alt_6 !>> Plus !>> Minus Layout (r_pr, r_label)=Expression(14) [(r_label ==
+                    // NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
+                    // 19)
+                    SlotId(2804) => {
                         if 13 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [13 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 13)]
-                    // Layout . Alt_7 !>> Plus !>> Minus Layout (r_pr, r_label)=Expression(14) [(r_label ==
-                    // NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
-                    // 18)
-                    SlotId(2807) => {
-                        if let Some((j, right_child)) = self.ll1_parse_alt_7(input_index, None) {
+                    // Layout . Alt_6 !>> Plus !>> Minus Layout (r_pr, r_label)=Expression(14) [(r_label ==
+                    // NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
+                    // 19)
+                    SlotId(2808) => {
+                        if let Some((j, right_child)) = self.ll1_parse_alt_6(input_index, None) {
                             if let Some(failure) =
                                 self.post_conditions(slot_id.next(), input_index, j)
                             {
@@ -6026,22 +6056,22 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                                 input_index,
                                 slot_id,
                                 Some(gss_node_id),
-                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_7),
+                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_6),
                             );
                         }
                     }
                     // Expression(p: i32) : [13 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 13)]
-                    // Layout Alt_7 !>> Plus !>> Minus Layout . (r_pr, r_label)=Expression(14) [(r_label ==
-                    // NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
-                    // 18)
-                    SlotId(2809) => {
+                    // Layout Alt_6 !>> Plus !>> Minus Layout . (r_pr, r_label)=Expression(14) [(r_label ==
+                    // NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
+                    // 19)
+                    SlotId(2810) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 14);
                     }
                     // Expression(p: i32) : [13 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 13)]
-                    // Layout Alt_7 !>> Plus !>> Minus Layout (r_pr, r_label)=Expression(14) [(r_label ==
-                    // NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
-                    // 18).
-                    SlotId(2812) => {
+                    // Layout Alt_6 !>> Plus !>> Minus Layout (r_pr, r_label)=Expression(14) [(r_label ==
+                    // NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
+                    // 19).
+                    SlotId(2813) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6050,7 +6080,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         } else {
                             std::cmp::min(self.lookup(BINDING_R_PR, env.unwrap()), 13)
                         }) << (16))
-                            | (18);
+                            | (19);
                         self.pop(
                             gss_node_id,
                             slot_id,
@@ -6060,20 +6090,20 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [12 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >=
-                    // 12)] Layout Alt_8 Layout (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) ||
-                    // ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 12 : min(r_pr, 12), NO_LABEL)
-                    SlotId(2813) => {
+                    // 12)] Layout Alt_7 Layout (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) ||
+                    // ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 12 : min(r_pr, 12), NO_LABEL)
+                    SlotId(2814) => {
                         if 12 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [12 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 12)]
-                    // Layout . Alt_8 Layout (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) || ((8388608
+                    // Layout . Alt_7 Layout (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) || ((16777216
                     // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 12 : min(r_pr, 12), NO_LABEL)
-                    SlotId(2817) => {
+                    SlotId(2818) => {
                         self.create(
-                            NonterminalId(253),
-                            &PREDICTION_ALT_8,
+                            NonterminalId(252),
+                            &PREDICTION_ALT_7,
                             result,
                             gss_node_id,
                             slot_id.next(),
@@ -6081,15 +6111,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : [12 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 12)]
-                    // Layout Alt_8 Layout . (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) || ((8388608
+                    // Layout Alt_7 Layout . (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) || ((16777216
                     // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 12 : min(r_pr, 12), NO_LABEL)
-                    SlotId(2819) => {
+                    SlotId(2820) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 13);
                     }
                     // Expression(p: i32) : [12 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 12)]
-                    // Layout Alt_8 Layout (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout Alt_7 Layout (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 12 : min(r_pr, 12), NO_LABEL).
-                    SlotId(2822) => {
+                    SlotId(2823) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6108,22 +6138,22 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [11 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048576 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_9 Layout (r_pr,
-                    // r_label)=Expression(12) [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return
-                    // ((r_pr == 0) ? 11 : min(r_pr, 11), 19)
-                    SlotId(2823) => {
+                    // ((2097152 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_8 Layout (r_pr,
+                    // r_label)=Expression(12) [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return
+                    // ((r_pr == 0) ? 11 : min(r_pr, 11), 20)
+                    SlotId(2824) => {
                         if 11 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [11 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048576 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout . Alt_9 Layout
-                    // (r_pr, r_label)=Expression(12) [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)]
-                    // return ((r_pr == 0) ? 11 : min(r_pr, 11), 19)
-                    SlotId(2828) => {
+                    // ((2097152 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout . Alt_8 Layout
+                    // (r_pr, r_label)=Expression(12) [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)]
+                    // return ((r_pr == 0) ? 11 : min(r_pr, 11), 20)
+                    SlotId(2829) => {
                         self.create(
-                            NonterminalId(254),
-                            &PREDICTION_ALT_9,
+                            NonterminalId(253),
+                            &PREDICTION_ALT_8,
                             result,
                             gss_node_id,
                             slot_id.next(),
@@ -6131,17 +6161,17 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : [11 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048576 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_9 Layout .
-                    // (r_pr, r_label)=Expression(12) [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)]
-                    // return ((r_pr == 0) ? 11 : min(r_pr, 11), 19)
-                    SlotId(2830) => {
+                    // ((2097152 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_8 Layout .
+                    // (r_pr, r_label)=Expression(12) [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)]
+                    // return ((r_pr == 0) ? 11 : min(r_pr, 11), 20)
+                    SlotId(2831) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 12);
                     }
                     // Expression(p: i32) : [11 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1048576 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_9 Layout (r_pr,
-                    // r_label)=Expression(12) [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return
-                    // ((r_pr == 0) ? 11 : min(r_pr, 11), 19).
-                    SlotId(2833) => {
+                    // ((2097152 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_8 Layout (r_pr,
+                    // r_label)=Expression(12) [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return
+                    // ((r_pr == 0) ? 11 : min(r_pr, 11), 20).
+                    SlotId(2834) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6150,7 +6180,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         } else {
                             std::cmp::min(self.lookup(BINDING_R_PR, env.unwrap()), 11)
                         }) << (16))
-                            | (19);
+                            | (20);
                         self.pop(
                             gss_node_id,
                             slot_id,
@@ -6161,16 +6191,16 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : . [10 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >=
                     // 10)] Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "instanceof" !>> [$ 0-9 A-Z _ a-z
-                    // \u{80}-\u{10ffff}] Layout Alt_10 return (0, 20)
-                    SlotId(2834) => {
+                    // \u{80}-\u{10ffff}] Layout Alt_9 return (0, 21)
+                    SlotId(2835) => {
                         if 10 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [10 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 10)]
                     // Layout . [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "instanceof" !>> [$ 0-9 A-Z _ a-z
-                    // \u{80}-\u{10ffff}] Layout Alt_10 return (0, 20)
-                    SlotId(2838) => {
+                    // \u{80}-\u{10ffff}] Layout Alt_9 return (0, 21)
+                    SlotId(2839) => {
                         if input_index == 0
                             || self
                                 .scanner
@@ -6204,11 +6234,11 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : [10 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 10)]
                     // Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "instanceof" !>> [$ 0-9 A-Z _ a-z
-                    // \u{80}-\u{10ffff}] Layout . Alt_10 return (0, 20)
-                    SlotId(2840) => {
+                    // \u{80}-\u{10ffff}] Layout . Alt_9 return (0, 21)
+                    SlotId(2841) => {
                         self.create(
-                            NonterminalId(255),
-                            &PREDICTION_ALT_10,
+                            NonterminalId(254),
+                            &PREDICTION_ALT_9,
                             result,
                             gss_node_id,
                             slot_id.next(),
@@ -6217,12 +6247,12 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : [10 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 10)]
                     // Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "instanceof" !>> [$ 0-9 A-Z _ a-z
-                    // \u{80}-\u{10ffff}] Layout Alt_10 return (0, 20).
-                    SlotId(2842) => {
+                    // \u{80}-\u{10ffff}] Layout Alt_9 return (0, 21).
+                    SlotId(2843) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
-                        let return_value = 20;
+                        let return_value = 21;
                         self.pop(
                             gss_node_id,
                             slot_id,
@@ -6232,18 +6262,18 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [9 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 9)]
-                    // Layout Alt_11 Layout (r_pr, r_label)=Expression(10) [(r_label == NO_LABEL) || ((8388608 >>
-                    // r_label) & 1 == 0)] return ((r_pr == 0) ? 9 : min(r_pr, 9), NO_LABEL)
-                    SlotId(2843) => {
+                    // Layout Alt_10 Layout (r_pr, r_label)=Expression(10) [(r_label == NO_LABEL) || ((16777216
+                    // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 9 : min(r_pr, 9), NO_LABEL)
+                    SlotId(2844) => {
                         if 9 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [9 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 9)]
-                    // Layout . Alt_11 Layout (r_pr, r_label)=Expression(10) [(r_label == NO_LABEL) || ((8388608
+                    // Layout . Alt_10 Layout (r_pr, r_label)=Expression(10) [(r_label == NO_LABEL) || ((16777216
                     // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 9 : min(r_pr, 9), NO_LABEL)
-                    SlotId(2847) => {
-                        if let Some((j, right_child)) = self.ll1_parse_alt_11(input_index, None) {
+                    SlotId(2848) => {
+                        if let Some((j, right_child)) = self.ll1_parse_alt_10(input_index, None) {
                             if let Some(new_node) = self.create_intermediate_node(
                                 result,
                                 right_child,
@@ -6259,20 +6289,20 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                                 input_index,
                                 slot_id,
                                 Some(gss_node_id),
-                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_11),
+                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_10),
                             );
                         }
                     }
                     // Expression(p: i32) : [9 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 9)]
-                    // Layout Alt_11 Layout . (r_pr, r_label)=Expression(10) [(r_label == NO_LABEL) || ((8388608
+                    // Layout Alt_10 Layout . (r_pr, r_label)=Expression(10) [(r_label == NO_LABEL) || ((16777216
                     // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 9 : min(r_pr, 9), NO_LABEL)
-                    SlotId(2849) => {
+                    SlotId(2850) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 10);
                     }
                     // Expression(p: i32) : [9 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 9)]
-                    // Layout Alt_11 Layout (r_pr, r_label)=Expression(10) [(r_label == NO_LABEL) || ((8388608 >>
-                    // r_label) & 1 == 0)] return ((r_pr == 0) ? 9 : min(r_pr, 9), NO_LABEL).
-                    SlotId(2852) => {
+                    // Layout Alt_10 Layout (r_pr, r_label)=Expression(10) [(r_label == NO_LABEL) || ((16777216
+                    // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 9 : min(r_pr, 9), NO_LABEL).
+                    SlotId(2853) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6291,17 +6321,17 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [8 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 8)]
-                    // Layout "&" Layout (r_pr, r_label)=Expression(9) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "&" Layout (r_pr, r_label)=Expression(9) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 8 : min(r_pr, 8), NO_LABEL)
-                    SlotId(2853) => {
+                    SlotId(2854) => {
                         if 8 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [8 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 8)]
-                    // Layout . "&" Layout (r_pr, r_label)=Expression(9) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout . "&" Layout (r_pr, r_label)=Expression(9) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 8 : min(r_pr, 8), NO_LABEL), and 2 more slots
-                    SlotId(2857) | SlotId(1595) | SlotId(1891) => {
+                    SlotId(2858) | SlotId(1595) | SlotId(1887) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(93),
                             input_index,
@@ -6321,15 +6351,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Expression(p: i32) : [8 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 8)]
-                    // Layout "&" Layout . (r_pr, r_label)=Expression(9) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "&" Layout . (r_pr, r_label)=Expression(9) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 8 : min(r_pr, 8), NO_LABEL)
-                    SlotId(2859) => {
+                    SlotId(2860) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 9);
                     }
                     // Expression(p: i32) : [8 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 8)]
-                    // Layout "&" Layout (r_pr, r_label)=Expression(9) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "&" Layout (r_pr, r_label)=Expression(9) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 8 : min(r_pr, 8), NO_LABEL).
-                    SlotId(2862) => {
+                    SlotId(2863) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6348,17 +6378,17 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [7 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 7)]
-                    // Layout "^" Layout (r_pr, r_label)=Expression(8) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "^" Layout (r_pr, r_label)=Expression(8) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 7 : min(r_pr, 7), NO_LABEL)
-                    SlotId(2863) => {
+                    SlotId(2864) => {
                         if 7 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [7 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 7)]
-                    // Layout . "^" Layout (r_pr, r_label)=Expression(8) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout . "^" Layout (r_pr, r_label)=Expression(8) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 7 : min(r_pr, 7), NO_LABEL)
-                    SlotId(2867) => {
+                    SlotId(2868) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(147),
                             input_index,
@@ -6378,15 +6408,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Expression(p: i32) : [7 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 7)]
-                    // Layout "^" Layout . (r_pr, r_label)=Expression(8) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "^" Layout . (r_pr, r_label)=Expression(8) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 7 : min(r_pr, 7), NO_LABEL)
-                    SlotId(2869) => {
+                    SlotId(2870) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 8);
                     }
                     // Expression(p: i32) : [7 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 7)]
-                    // Layout "^" Layout (r_pr, r_label)=Expression(8) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "^" Layout (r_pr, r_label)=Expression(8) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 7 : min(r_pr, 7), NO_LABEL).
-                    SlotId(2872) => {
+                    SlotId(2873) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6405,18 +6435,18 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [6 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 6)]
-                    // Layout "|" Layout (r_pr, r_label)=Expression(7) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "|" Layout (r_pr, r_label)=Expression(7) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 6 : min(r_pr, 6), NO_LABEL)
-                    SlotId(2873) => {
+                    SlotId(2874) => {
                         if 6 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [6 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 6)]
-                    // Layout . "|" Layout (r_pr, r_label)=Expression(7) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout . "|" Layout (r_pr, r_label)=Expression(7) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 6 : min(r_pr, 6), NO_LABEL), and Plus_42 :
                     // Plus_42 Layout . "|" Layout ClassType
-                    SlotId(2877) | SlotId(1832) => {
+                    SlotId(2878) | SlotId(1832) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(127),
                             input_index,
@@ -6436,15 +6466,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Expression(p: i32) : [6 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 6)]
-                    // Layout "|" Layout . (r_pr, r_label)=Expression(7) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "|" Layout . (r_pr, r_label)=Expression(7) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 6 : min(r_pr, 6), NO_LABEL)
-                    SlotId(2879) => {
+                    SlotId(2880) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 7);
                     }
                     // Expression(p: i32) : [6 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 6)]
-                    // Layout "|" Layout (r_pr, r_label)=Expression(7) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "|" Layout (r_pr, r_label)=Expression(7) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 6 : min(r_pr, 6), NO_LABEL).
-                    SlotId(2882) => {
+                    SlotId(2883) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6463,17 +6493,17 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [5 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 5)]
-                    // Layout "&&" Layout (r_pr, r_label)=Expression(6) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "&&" Layout (r_pr, r_label)=Expression(6) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 5 : min(r_pr, 5), NO_LABEL)
-                    SlotId(2883) => {
+                    SlotId(2884) => {
                         if 5 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [5 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 5)]
-                    // Layout . "&&" Layout (r_pr, r_label)=Expression(6) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout . "&&" Layout (r_pr, r_label)=Expression(6) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 5 : min(r_pr, 5), NO_LABEL)
-                    SlotId(2887) => {
+                    SlotId(2888) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(148),
                             input_index,
@@ -6493,15 +6523,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Expression(p: i32) : [5 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 5)]
-                    // Layout "&&" Layout . (r_pr, r_label)=Expression(6) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "&&" Layout . (r_pr, r_label)=Expression(6) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 5 : min(r_pr, 5), NO_LABEL)
-                    SlotId(2889) => {
+                    SlotId(2890) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 6);
                     }
                     // Expression(p: i32) : [5 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 5)]
-                    // Layout "&&" Layout (r_pr, r_label)=Expression(6) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "&&" Layout (r_pr, r_label)=Expression(6) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 5 : min(r_pr, 5), NO_LABEL).
-                    SlotId(2892) => {
+                    SlotId(2893) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6520,17 +6550,17 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [4 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
-                    // Layout "||" Layout (r_pr, r_label)=Expression(5) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "||" Layout (r_pr, r_label)=Expression(5) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 4 : min(r_pr, 4), NO_LABEL)
-                    SlotId(2893) => {
+                    SlotId(2894) => {
                         if 4 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [4 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
-                    // Layout . "||" Layout (r_pr, r_label)=Expression(5) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout . "||" Layout (r_pr, r_label)=Expression(5) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 4 : min(r_pr, 4), NO_LABEL)
-                    SlotId(2897) => {
+                    SlotId(2898) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(149),
                             input_index,
@@ -6550,15 +6580,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Expression(p: i32) : [4 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
-                    // Layout "||" Layout . (r_pr, r_label)=Expression(5) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "||" Layout . (r_pr, r_label)=Expression(5) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 4 : min(r_pr, 4), NO_LABEL)
-                    SlotId(2899) => {
+                    SlotId(2900) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 5);
                     }
                     // Expression(p: i32) : [4 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
-                    // Layout "||" Layout (r_pr, r_label)=Expression(5) [(r_label == NO_LABEL) || ((8388608 >>
+                    // Layout "||" Layout (r_pr, r_label)=Expression(5) [(r_label == NO_LABEL) || ((16777216 >>
                     // r_label) & 1 == 0)] return ((r_pr == 0) ? 4 : min(r_pr, 4), NO_LABEL).
-                    SlotId(2902) => {
+                    SlotId(2903) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6578,17 +6608,17 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : . [3 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
                     // Layout "?" Layout Expression(0) Layout ":" Layout (r_pr, r_label)=Expression(3) return
-                    // ((r_pr == 0) ? 3 : min(r_pr, 3), 21)
-                    SlotId(2903) => {
+                    // ((r_pr == 0) ? 3 : min(r_pr, 3), 22)
+                    SlotId(2904) => {
                         if 3 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [3 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
                     // Layout . "?" Layout Expression(0) Layout ":" Layout (r_pr, r_label)=Expression(3) return
-                    // ((r_pr == 0) ? 3 : min(r_pr, 3), 21), and TypeArgument : wildCardTypeArgument:Star_4
+                    // ((r_pr == 0) ? 3 : min(r_pr, 3), 22), and TypeArgument : wildCardTypeArgument:Star_4
                     // Layout . "?" Layout Opt_38
-                    SlotId(2907) | SlotId(1153) => {
+                    SlotId(2908) | SlotId(1153) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(150),
                             input_index,
@@ -6609,14 +6639,14 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Expression(p: i32) : [3 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
                     // Layout "?" Layout Expression(0) Layout ":" Layout . (r_pr, r_label)=Expression(3) return
-                    // ((r_pr == 0) ? 3 : min(r_pr, 3), 21)
-                    SlotId(2913) => {
+                    // ((r_pr == 0) ? 3 : min(r_pr, 3), 22)
+                    SlotId(2914) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 3);
                     }
                     // Expression(p: i32) : [3 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
                     // Layout "?" Layout Expression(0) Layout ":" Layout (r_pr, r_label)=Expression(3) return
-                    // ((r_pr == 0) ? 3 : min(r_pr, 3), 21).
-                    SlotId(2915) => {
+                    // ((r_pr == 0) ? 3 : min(r_pr, 3), 22).
+                    SlotId(2916) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6625,7 +6655,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         } else {
                             std::cmp::min(self.lookup(BINDING_R_PR, env.unwrap()), 3)
                         }) << (16))
-                            | (21);
+                            | (22);
                         self.pop(
                             gss_node_id,
                             slot_id,
@@ -6635,17 +6665,17 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Expression(p: i32) : . [2 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1572864 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 3)] Layout AssignmentOperator
-                    // Layout (r_pr, r_label)=Expression(2) return ((r_pr == 0) ? 2 : min(r_pr, 2), 22)
-                    SlotId(2916) => {
+                    // ((3145728 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 3)] Layout AssignmentOperator
+                    // Layout (r_pr, r_label)=Expression(2) return ((r_pr == 0) ? 2 : min(r_pr, 2), 23)
+                    SlotId(2917) => {
                         if 2 >= self.lookup(BINDING_P, env.unwrap()) {
                             next = Some(slot_id.next());
                         }
                     }
                     // Expression(p: i32) : [2 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1572864 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 3)] Layout . AssignmentOperator
-                    // Layout (r_pr, r_label)=Expression(2) return ((r_pr == 0) ? 2 : min(r_pr, 2), 22)
-                    SlotId(2921) => {
+                    // ((3145728 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 3)] Layout . AssignmentOperator
+                    // Layout (r_pr, r_label)=Expression(2) return ((r_pr == 0) ? 2 : min(r_pr, 2), 23)
+                    SlotId(2922) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(35),
                             input_index,
@@ -6665,15 +6695,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Expression(p: i32) : [2 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1572864 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 3)] Layout AssignmentOperator
-                    // Layout . (r_pr, r_label)=Expression(2) return ((r_pr == 0) ? 2 : min(r_pr, 2), 22)
-                    SlotId(2923) => {
+                    // ((3145728 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 3)] Layout AssignmentOperator
+                    // Layout . (r_pr, r_label)=Expression(2) return ((r_pr == 0) ? 2 : min(r_pr, 2), 23)
+                    SlotId(2924) => {
                         self.create_expression(result, gss_node_id, slot_id.next(), env, 2);
                     }
                     // Expression(p: i32) : [2 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-                    // ((1572864 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 3)] Layout AssignmentOperator
-                    // Layout (r_pr, r_label)=Expression(2) return ((r_pr == 0) ? 2 : min(r_pr, 2), 22).
-                    SlotId(2925) => {
+                    // ((3145728 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 3)] Layout AssignmentOperator
+                    // Layout (r_pr, r_label)=Expression(2) return ((r_pr == 0) ? 2 : min(r_pr, 2), 23).
+                    SlotId(2926) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -6681,31 +6711,6 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             2
                         } else {
                             std::cmp::min(self.lookup(BINDING_R_PR, env.unwrap()), 2)
-                        }) << (16))
-                            | (22);
-                        self.pop(
-                            gss_node_id,
-                            slot_id,
-                            result,
-                            Some(return_value),
-                            &FOLLOW_SET_EXPRESSION,
-                        );
-                    }
-                    // Expression(p: i32) : . r_pr=Lambda(1) !>>> Arrow return ((r_pr == UNDEFINED_PRECEDENCE) ?
-                    // 0 : 1, 23)
-                    SlotId(2926) => {
-                        self.create_lambda(result, gss_node_id, slot_id.next(), env, 1);
-                    }
-                    // Expression(p: i32) : r_pr=Lambda(1) !>>> Arrow return ((r_pr == UNDEFINED_PRECEDENCE) ? 0
-                    // : 1, 23).
-                    SlotId(2928) => {
-                        let Some(result) = result else {
-                            unreachable!("result cannot be None here.")
-                        };
-                        let return_value = ((if self.lookup(BINDING_R_PR, env.unwrap()) == -1 {
-                            0
-                        } else {
-                            1
                         }) << (16))
                             | (23);
                         self.pop(
@@ -6716,8 +6721,33 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_EXPRESSION,
                         );
                     }
+                    // Expression(p: i32) : . r_pr=Lambda(1) !>>> Arrow return ((r_pr == UNDEFINED_PRECEDENCE) ?
+                    // 0 : 1, 24)
+                    SlotId(2927) => {
+                        self.create_lambda(result, gss_node_id, slot_id.next(), env, 1);
+                    }
+                    // Expression(p: i32) : r_pr=Lambda(1) !>>> Arrow return ((r_pr == UNDEFINED_PRECEDENCE) ? 0
+                    // : 1, 24).
+                    SlotId(2929) => {
+                        let Some(result) = result else {
+                            unreachable!("result cannot be None here.")
+                        };
+                        let return_value = ((if self.lookup(BINDING_R_PR, env.unwrap()) == -1 {
+                            0
+                        } else {
+                            1
+                        }) << (16))
+                            | (24);
+                        self.pop(
+                            gss_node_id,
+                            slot_id,
+                            result,
+                            Some(return_value),
+                            &FOLLOW_SET_EXPRESSION,
+                        );
+                    }
                     // Pattern : . TypePattern, and StartTypePattern : Layout . start:TypePattern Layout
-                    SlotId(1035) | SlotId(2496) => {
+                    SlotId(1035) | SlotId(2492) => {
                         self.create(
                             NonterminalId(98),
                             &PREDICTION_TYPE_PATTERN,
@@ -6735,7 +6765,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PATTERN);
                     }
                     // Pattern : . RecordPattern, and StartRecordPattern : Layout . start:RecordPattern Layout
-                    SlotId(1037) | SlotId(2500) => {
+                    SlotId(1037) | SlotId(2496) => {
                         self.create(
                             NonterminalId(99),
                             &PREDICTION_RECORD_PATTERN,
@@ -6755,7 +6785,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // RecordPattern : ReferenceType Layout "(" Layout . Star_30 Layout ")"
                     SlotId(1049) => {
                         self.create(
-                            NonterminalId(258),
+                            NonterminalId(257),
                             &PREDICTION_STAR_30,
                             result,
                             gss_node_id,
@@ -6777,7 +6807,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // ComponentPattern : . Pattern, and 4 more slots
-                    SlotId(1053) | SlotId(1807) | SlotId(1809) | SlotId(1923) | SlotId(2492) => {
+                    SlotId(1053) | SlotId(1807) | SlotId(1809) | SlotId(1919) | SlotId(2488) => {
                         self.create(
                             NonterminalId(97),
                             &PREDICTION_PATTERN,
@@ -6802,7 +6832,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Primary : . Literal, and StartLiteral : Layout . start:Literal Layout
-                    SlotId(1057) | SlotId(2588) => {
+                    SlotId(1057) | SlotId(2584) => {
                         self.create(
                             NonterminalId(121),
                             &PREDICTION_LITERAL,
@@ -6824,7 +6854,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // a-z \u{80}-\u{10ffff}]
                     SlotId(1061) => {
                         self.create(
-                            NonterminalId(259),
+                            NonterminalId(258),
                             &PREDICTION_OPT_36,
                             result,
                             gss_node_id,
@@ -6834,7 +6864,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Primary : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "super" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout . SuperSuffix, and 2 more slots
-                    SlotId(1067) | SlotId(1229) | SlotId(2520) => {
+                    SlotId(1067) | SlotId(1229) | SlotId(2516) => {
                         self.create(
                             NonterminalId(104),
                             &PREDICTION_SUPER_SUFFIX,
@@ -6844,12 +6874,12 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             env,
                         );
                     }
-                    // Primary : . Alt_12 Layout "." Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "class" !>>
+                    // Primary : . Alt_11 Layout "." Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "class" !>>
                     // [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}]
                     SlotId(1069) => {
                         self.create(
-                            NonterminalId(260),
-                            &PREDICTION_ALT_12,
+                            NonterminalId(259),
+                            &PREDICTION_ALT_11,
                             result,
                             gss_node_id,
                             slot_id.next(),
@@ -6857,9 +6887,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // QualifiedIdentifier : . Plus_47, and Plus_47 : . Plus_47 Layout "." Layout Identifier
-                    SlotId(1081) | SlotId(1949) => {
+                    SlotId(1081) | SlotId(1945) => {
                         self.create(
-                            NonterminalId(261),
+                            NonterminalId(260),
                             &PREDICTION_PLUS_47,
                             result,
                             gss_node_id,
@@ -6883,7 +6913,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // TypeName : . Star_31 Layout TypeIdentifier, and 3 more slots
                     SlotId(1083) | SlotId(1123) | SlotId(1129) | SlotId(1185) => {
                         self.create(
-                            NonterminalId(262),
+                            NonterminalId(261),
                             &PREDICTION_STAR_31,
                             result,
                             gss_node_id,
@@ -6899,7 +6929,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_TYPE_NAME);
                     }
                     // SuperSuffix : . "." Layout Opt_15 Layout Identifier Layout Opt_21, and 2 more slots
-                    SlotId(1087) | SlotId(1986) | SlotId(2005) => {
+                    SlotId(1087) | SlotId(1982) | SlotId(2001) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(72),
                             input_index,
@@ -6938,9 +6968,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_TYPE);
                     }
-                    // PrimitiveType : Star_4 Layout . Alt_13
+                    // PrimitiveType : Star_4 Layout . Alt_12
                     SlotId(1107) => {
-                        if let Some((j, right_child)) = self.ll1_parse_alt_13(input_index, None) {
+                        if let Some((j, right_child)) = self.ll1_parse_alt_12(input_index, None) {
                             if let Some(new_node) = self.create_intermediate_node(
                                 result,
                                 right_child,
@@ -6956,11 +6986,11 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                                 input_index,
                                 slot_id,
                                 Some(gss_node_id),
-                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_13),
+                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_12),
                             );
                         }
                     }
-                    // PrimitiveType : Star_4 Layout Alt_13.
+                    // PrimitiveType : Star_4 Layout Alt_12.
                     SlotId(1108) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
@@ -7026,7 +7056,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // MarkedTypeComponent : TypeIdentifier Layout . TypeArguments, and 4 more slots
-                    SlotId(1121) | SlotId(1191) | SlotId(1251) | SlotId(1866) | SlotId(2556) => {
+                    SlotId(1121) | SlotId(1191) | SlotId(1251) | SlotId(1866) | SlotId(2552) => {
                         self.create(
                             NonterminalId(113),
                             &PREDICTION_TYPE_ARGUMENTS,
@@ -7037,7 +7067,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // MarkedClassType : Star_31 Layout . MarkedTypeComponent Layout Star_32, and 2 more slots
-                    SlotId(1125) | SlotId(1197) | SlotId(2540) => {
+                    SlotId(1125) | SlotId(1197) | SlotId(2536) => {
                         self.create(
                             NonterminalId(109),
                             &PREDICTION_MARKED_TYPE_COMPONENT,
@@ -7050,7 +7080,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // MarkedClassType : Star_31 Layout MarkedTypeComponent Layout . Star_32, and 2 more slots
                     SlotId(1127) | SlotId(1193) | SlotId(1199) => {
                         self.create(
-                            NonterminalId(265),
+                            NonterminalId(264),
                             &PREDICTION_STAR_32,
                             result,
                             gss_node_id,
@@ -7081,7 +7111,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // ClassTypeToInstantiate : Star_4 Layout Identifier Layout . Star_33 Layout Opt_37
                     SlotId(1139) => {
                         self.create(
-                            NonterminalId(267),
+                            NonterminalId(266),
                             &PREDICTION_STAR_33,
                             result,
                             gss_node_id,
@@ -7095,7 +7125,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // Opt_22
                     SlotId(1141) | SlotId(1237) => {
                         self.create(
-                            NonterminalId(268),
+                            NonterminalId(267),
                             &PREDICTION_OPT_37,
                             result,
                             gss_node_id,
@@ -7118,9 +7148,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // TypeArguments : "<" Layout . Plus_50 Layout ">", and Plus_50 : . Plus_50 Layout "," Layout
                     // TypeArgument
-                    SlotId(1145) | SlotId(2017) => {
+                    SlotId(1145) | SlotId(2013) => {
                         self.create(
-                            NonterminalId(269),
+                            NonterminalId(268),
                             &PREDICTION_PLUS_50,
                             result,
                             gss_node_id,
@@ -7158,7 +7188,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // TypeArgument : wildCardTypeArgument:Star_4 Layout "?" Layout . Opt_38
                     SlotId(1155) => {
                         self.create(
-                            NonterminalId(271),
+                            NonterminalId(270),
                             &PREDICTION_OPT_38,
                             result,
                             gss_node_id,
@@ -7166,18 +7196,18 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             env,
                         );
                     }
-                    // ArrayType : . Alt_15 Layout Plus_16
+                    // ArrayType : . Alt_14 Layout Plus_16
                     SlotId(1157) => {
                         self.create(
-                            NonterminalId(272),
-                            &PREDICTION_ALT_15,
+                            NonterminalId(271),
+                            &PREDICTION_ALT_14,
                             result,
                             gss_node_id,
                             slot_id.next(),
                             env,
                         );
                     }
-                    // ArrayType : Alt_15 Layout . Plus_16, and 4 more slots
+                    // ArrayType : Alt_14 Layout . Plus_16, and 4 more slots
                     SlotId(1159) | SlotId(1203) | SlotId(1269) | SlotId(1500) | SlotId(1514) => {
                         self.create(
                             NonterminalId(174),
@@ -7188,15 +7218,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             env,
                         );
                     }
-                    // ArrayType : Alt_15 Layout Plus_16.
+                    // ArrayType : Alt_14 Layout Plus_16.
                     SlotId(1160) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ARRAY_TYPE);
                     }
-                    // UnannType : . UnannPrimitiveType, and Alt_16 : . UnannPrimitiveType
-                    SlotId(1161) | SlotId(2040) => {
+                    // UnannType : . UnannPrimitiveType, and Alt_15 : . UnannPrimitiveType
+                    SlotId(1161) | SlotId(2036) => {
                         if let Some((j, right_child)) =
                             self.ll1_parse_unann_primitive_type(input_index, None)
                         {
@@ -7220,7 +7250,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_UNANN_TYPE);
                     }
                     // UnannType : . UnannReferenceType, and 2 more slots
-                    SlotId(1163) | SlotId(1854) | SlotId(2576) => {
+                    SlotId(1163) | SlotId(1854) | SlotId(2572) => {
                         self.create(
                             NonterminalId(118),
                             &PREDICTION_UNANN_REFERENCE_TYPE,
@@ -7245,7 +7275,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // UnannReferenceType : . UnannArrayType, and StartUnannArrayType : Layout .
                     // start:UnannArrayType Layout
-                    SlotId(1183) | SlotId(2584) => {
+                    SlotId(1183) | SlotId(2580) => {
                         self.create(
                             NonterminalId(120),
                             &PREDICTION_UNANN_ARRAY_TYPE,
@@ -7268,18 +7298,18 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_UNANN_CLASS_TYPE,
                         );
                     }
-                    // UnannArrayType : . Alt_16 Layout Plus_16
+                    // UnannArrayType : . Alt_15 Layout Plus_16
                     SlotId(1201) => {
                         self.create(
-                            NonterminalId(273),
-                            &PREDICTION_ALT_16,
+                            NonterminalId(272),
+                            &PREDICTION_ALT_15,
                             result,
                             gss_node_id,
                             slot_id.next(),
                             env,
                         );
                     }
-                    // UnannArrayType : Alt_16 Layout Plus_16.
+                    // UnannArrayType : Alt_15 Layout Plus_16.
                     SlotId(1204) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
@@ -7474,7 +7504,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // ClassInstanceCreationExpression : Opt_35 Layout . ClassTypeToInstantiate Layout Arguments
                     // Layout Opt_22, and StartClassTypeToInstantiate : Layout . start:ClassTypeToInstantiate
                     // Layout
-                    SlotId(1255) | SlotId(2552) => {
+                    SlotId(1255) | SlotId(2548) => {
                         self.create(
                             NonterminalId(112),
                             &PREDICTION_CLASS_TYPE_TO_INSTANTIATE,
@@ -7498,22 +7528,22 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_CLASS_INSTANCE_CREATION_EXPRESSION,
                         );
                     }
-                    // ArrayCreationExpression : . Alt_17 Layout Plus_51 Layout Star_13 !>> OpenBracket
+                    // ArrayCreationExpression : . Alt_16 Layout Plus_51 Layout Star_13 !>> OpenBracket
                     SlotId(1261) => {
                         self.create(
-                            NonterminalId(274),
-                            &PREDICTION_ALT_17,
+                            NonterminalId(273),
+                            &PREDICTION_ALT_16,
                             result,
                             gss_node_id,
                             slot_id.next(),
                             env,
                         );
                     }
-                    // ArrayCreationExpression : Alt_17 Layout . Plus_51 Layout Star_13 !>> OpenBracket, and
+                    // ArrayCreationExpression : Alt_16 Layout . Plus_51 Layout Star_13 !>> OpenBracket, and
                     // Plus_51 : . Plus_51 Layout Star_4 Layout "[" Layout Expression(0) Layout "]"
-                    SlotId(1263) | SlotId(2046) => {
+                    SlotId(1263) | SlotId(2042) => {
                         self.create(
-                            NonterminalId(275),
+                            NonterminalId(274),
                             &PREDICTION_PLUS_51,
                             result,
                             gss_node_id,
@@ -7521,8 +7551,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             env,
                         );
                     }
-                    // ArrayCreationExpression : Alt_17 Layout Plus_51 Layout Star_13 !>> OpenBracket., and
-                    // ArrayCreationExpression : Alt_18 Layout Plus_16 Layout ArrayInitializer.
+                    // ArrayCreationExpression : Alt_16 Layout Plus_51 Layout Star_13 !>> OpenBracket., and
+                    // ArrayCreationExpression : Alt_17 Layout Plus_16 Layout ArrayInitializer.
                     SlotId(1266) | SlotId(1272) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
@@ -7535,11 +7565,11 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             &FOLLOW_SET_ARRAY_CREATION_EXPRESSION,
                         );
                     }
-                    // ArrayCreationExpression : . Alt_18 Layout Plus_16 Layout ArrayInitializer
+                    // ArrayCreationExpression : . Alt_17 Layout Plus_16 Layout ArrayInitializer
                     SlotId(1267) => {
                         self.create(
-                            NonterminalId(276),
-                            &PREDICTION_ALT_18,
+                            NonterminalId(275),
+                            &PREDICTION_ALT_17,
                             result,
                             gss_node_id,
                             slot_id.next(),
@@ -7548,7 +7578,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Lambda(p: i32) : . LambdaParameters Layout "->" Layout r_pr=LambdaBody(p) return r_pr, and
                     // StartLambdaParameters : Layout . start:LambdaParameters Layout
-                    SlotId(2929) | SlotId(2616) => {
+                    SlotId(2930) | SlotId(2612) => {
                         self.create(
                             NonterminalId(127),
                             &PREDICTION_LAMBDA_PARAMETERS,
@@ -7559,7 +7589,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Lambda(p: i32) : LambdaParameters Layout "->" Layout . r_pr=LambdaBody(p) return r_pr
-                    SlotId(2933) => {
+                    SlotId(2934) => {
                         self.create_lambda_body(
                             result,
                             gss_node_id,
@@ -7569,7 +7599,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Lambda(p: i32) : LambdaParameters Layout "->" Layout r_pr=LambdaBody(p) return r_pr.
-                    SlotId(2935) => {
+                    SlotId(2936) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -7585,7 +7615,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     // LambdaParameters : "(" Layout . Opt_39 Layout ")"
                     SlotId(1275) => {
                         self.create(
-                            NonterminalId(277),
+                            NonterminalId(276),
                             &PREDICTION_OPT_39,
                             result,
                             gss_node_id,
@@ -7608,7 +7638,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // LambdaParameters : . ConciseLambdaParameter, and 3 more slots
-                    SlotId(1279) | SlotId(2083) | SlotId(2085) | SlotId(2624) => {
+                    SlotId(1279) | SlotId(2079) | SlotId(2081) | SlotId(2620) => {
                         self.create(
                             NonterminalId(129),
                             &PREDICTION_CONCISE_LAMBDA_PARAMETER,
@@ -7620,9 +7650,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // LambdaParameterList : . Plus_52, and Plus_52 : . Plus_52 Layout "," Layout
                     // NormalLambdaParameter
-                    SlotId(1281) | SlotId(2071) => {
+                    SlotId(1281) | SlotId(2067) => {
                         self.create(
-                            NonterminalId(278),
+                            NonterminalId(277),
                             &PREDICTION_PLUS_52,
                             result,
                             gss_node_id,
@@ -7645,9 +7675,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // LambdaParameterList : . Plus_53, and Plus_53 : . Plus_53 Layout "," Layout
                     // ConciseLambdaParameter
-                    SlotId(1283) | SlotId(2079) => {
+                    SlotId(1283) | SlotId(2075) => {
                         self.create(
-                            NonterminalId(279),
+                            NonterminalId(278),
                             &PREDICTION_PLUS_53,
                             result,
                             gss_node_id,
@@ -7671,7 +7701,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // NormalLambdaParameter : Star_14 Layout . LambdaParameterType Layout VariableDeclaratorId,
                     // and StartLambdaParameterType : Layout . start:LambdaParameterType Layout
-                    SlotId(1291) | SlotId(2632) => {
+                    SlotId(1291) | SlotId(2628) => {
                         self.create(
                             NonterminalId(131),
                             &PREDICTION_LAMBDA_PARAMETER_TYPE,
@@ -7711,7 +7741,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // LambdaBody(p: i32) : (r_pr, r_label)=Expression(p) return r_pr.
-                    SlotId(2938) => {
+                    SlotId(2939) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -7725,7 +7755,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // LambdaBody(p: i32) : Block return UNDEFINED_PRECEDENCE.
-                    SlotId(2941) => {
+                    SlotId(2942) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -7740,7 +7770,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Opt_0 : . PackageDeclaration, and StartPackageDeclaration : Layout .
                     // start:PackageDeclaration Layout
-                    SlotId(1311) | SlotId(2136) => {
+                    SlotId(1311) | SlotId(2132) => {
                         self.create(
                             NonterminalId(9),
                             &PREDICTION_PACKAGE_DECLARATION,
@@ -7774,7 +7804,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_0 : Plus_0 Layout . ImportDeclaration, and 2 more slots
-                    SlotId(1316) | SlotId(1318) | SlotId(2140) => {
+                    SlotId(1316) | SlotId(1318) | SlotId(2136) => {
                         self.create(
                             NonterminalId(10),
                             &PREDICTION_IMPORT_DECLARATION,
@@ -7815,7 +7845,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_1 : Plus_1 Layout . TypeDeclaration, and 2 more slots
-                    SlotId(1325) | SlotId(1327) | SlotId(2144) => {
+                    SlotId(1325) | SlotId(1327) | SlotId(2140) => {
                         self.create(
                             NonterminalId(11),
                             &PREDICTION_TYPE_DECLARATION,
@@ -7887,7 +7917,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_3 : Plus_3 Layout . ClassMemberDeclaration, and 2 more slots
-                    SlotId(1343) | SlotId(1345) | SlotId(2116) => {
+                    SlotId(1343) | SlotId(1345) | SlotId(2112) => {
                         self.create(
                             NonterminalId(4),
                             &PREDICTION_CLASS_MEMBER_DECLARATION,
@@ -7947,7 +7977,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_5 : Plus_5 Layout . ModuleDirective, and 2 more slots
-                    SlotId(1364) | SlotId(1366) | SlotId(2128) => {
+                    SlotId(1364) | SlotId(1366) | SlotId(2124) => {
                         self.create(
                             NonterminalId(7),
                             &PREDICTION_MODULE_DIRECTIVE,
@@ -7989,7 +8019,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Plus_6 : Plus_6 Layout . RequiresModifier, and StartRequiresModifier : Layout .
                     // start:RequiresModifier Layout
-                    SlotId(1373) | SlotId(2132) => {
+                    SlotId(1373) | SlotId(2128) => {
                         if let Some((j, right_child)) =
                             self.ll1_parse_requires_modifier(input_index, None)
                         {
@@ -8126,7 +8156,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_9 : Plus_9 Layout . ClassModifier, and 2 more slots
-                    SlotId(1403) | SlotId(1405) | SlotId(2392) => {
+                    SlotId(1403) | SlotId(1405) | SlotId(2388) => {
                         self.create(
                             NonterminalId(73),
                             &PREDICTION_CLASS_MODIFIER,
@@ -8156,7 +8186,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_7);
                     }
                     // Opt_3 : . TypeParameters, and 2 more slots
-                    SlotId(1410) | SlotId(1489) | SlotId(2268) => {
+                    SlotId(1410) | SlotId(1489) | SlotId(2264) => {
                         self.create(
                             NonterminalId(42),
                             &PREDICTION_TYPE_PARAMETERS,
@@ -8220,7 +8250,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Opt_5 : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "implements" !>> [$ 0-9 A-Z _ a-z
                     // \u{80}-\u{10ffff}] Layout . ClassTypeList, and 2 more slots
-                    SlotId(1420) | SlotId(1468) | SlotId(2264) => {
+                    SlotId(1420) | SlotId(1468) | SlotId(2260) => {
                         self.create(
                             NonterminalId(41),
                             &PREDICTION_CLASS_TYPE_LIST,
@@ -8285,7 +8315,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Opt_7 : . RecordComponentList, and StartRecordComponentList : Layout .
                     // start:RecordComponentList Layout
-                    SlotId(1428) | SlotId(2168) => {
+                    SlotId(1428) | SlotId(2164) => {
                         self.create(
                             NonterminalId(17),
                             &PREDICTION_RECORD_COMPONENT_LIST,
@@ -8308,7 +8338,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_7);
                     }
                     // Plus_10 : Plus_10 Layout "," Layout . RecordComponent, and 2 more slots
-                    SlotId(1435) | SlotId(1437) | SlotId(2172) => {
+                    SlotId(1435) | SlotId(1437) | SlotId(2168) => {
                         self.create(
                             NonterminalId(18),
                             &PREDICTION_RECORD_COMPONENT,
@@ -8337,7 +8367,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_11 : Plus_11 Layout . RecordBodyDeclaration, and 2 more slots
-                    SlotId(1441) | SlotId(1443) | SlotId(2184) => {
+                    SlotId(1441) | SlotId(1443) | SlotId(2180) => {
                         self.create(
                             NonterminalId(21),
                             &PREDICTION_RECORD_BODY_DECLARATION,
@@ -8378,7 +8408,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_12 : Plus_12 Layout . ConstructorModifier, and 2 more slots
-                    SlotId(1450) | SlotId(1452) | SlotId(2396) => {
+                    SlotId(1450) | SlotId(1452) | SlotId(2392) => {
                         self.create(
                             NonterminalId(74),
                             &PREDICTION_CONSTRUCTOR_MODIFIER,
@@ -8419,7 +8449,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_13 : Plus_13 Layout . InterfaceModifier, and 2 more slots
-                    SlotId(1459) | SlotId(1461) | SlotId(2400) => {
+                    SlotId(1459) | SlotId(1461) | SlotId(2396) => {
                         self.create(
                             NonterminalId(75),
                             &PREDICTION_INTERFACE_MODIFIER,
@@ -8503,7 +8533,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_15 : Plus_15 Layout . MethodModifier, and 2 more slots
-                    SlotId(1482) | SlotId(1484) | SlotId(2416) => {
+                    SlotId(1482) | SlotId(1484) | SlotId(2412) => {
                         self.create(
                             NonterminalId(79),
                             &PREDICTION_METHOD_MODIFIER,
@@ -8545,7 +8575,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_9);
                     }
                     // Opt_10 : . Throws, and StartThrows : Layout . start:Throws Layout
-                    SlotId(1494) | SlotId(2240) => {
+                    SlotId(1494) | SlotId(2236) => {
                         self.create(
                             NonterminalId(35),
                             &PREDICTION_THROWS,
@@ -8569,7 +8599,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Opt_11 : . FormalParameterList, and StartFormalParameterList : Layout .
                     // start:FormalParameterList Layout
-                    SlotId(1497) | SlotId(2220) => {
+                    SlotId(1497) | SlotId(2216) => {
                         self.create(
                             NonterminalId(30),
                             &PREDICTION_FORMAL_PARAMETER_LIST,
@@ -8612,7 +8642,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_13);
                     }
                     // Plus_17 : Plus_17 Layout "," Layout . FormalParameter, and 2 more slots
-                    SlotId(1521) | SlotId(1523) | SlotId(2224) => {
+                    SlotId(1521) | SlotId(1523) | SlotId(2220) => {
                         self.create(
                             NonterminalId(31),
                             &PREDICTION_FORMAL_PARAMETER,
@@ -8666,7 +8696,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_18 : Plus_18 Layout . VariableModifier, and 2 more slots
-                    SlotId(1532) | SlotId(1534) | SlotId(2420) => {
+                    SlotId(1532) | SlotId(1534) | SlotId(2416) => {
                         self.create(
                             NonterminalId(80),
                             &PREDICTION_VARIABLE_MODIFIER,
@@ -8715,7 +8745,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_19);
                     }
                     // Plus_20 : Plus_20 Layout . BlockStatement, and 2 more slots
-                    SlotId(1554) | SlotId(1556) | SlotId(2304) => {
+                    SlotId(1554) | SlotId(1556) | SlotId(2300) => {
                         self.create(
                             NonterminalId(51),
                             &PREDICTION_BLOCK_STATEMENT,
@@ -8746,7 +8776,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Opt_14 : Star_15 Layout . ConstructorInvocation, and StartConstructorInvocation : Layout .
                     // start:ConstructorInvocation Layout
-                    SlotId(1563) | SlotId(2256) => {
+                    SlotId(1563) | SlotId(2252) => {
                         self.create(
                             NonterminalId(39),
                             &PREDICTION_CONSTRUCTOR_INVOCATION,
@@ -8770,7 +8800,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Opt_15 : . NonWildTypeArguments, and StartNonWildTypeArguments : Layout .
                     // start:NonWildTypeArguments Layout
-                    SlotId(1566) | SlotId(2524) => {
+                    SlotId(1566) | SlotId(2520) => {
                         self.create(
                             NonterminalId(105),
                             &PREDICTION_NON_WILD_TYPE_ARGUMENTS,
@@ -8805,7 +8835,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_16);
                     }
                     // Plus_21 : Plus_21 Layout "," Layout . Type, and 3 more slots
-                    SlotId(1578) | SlotId(1580) | SlotId(1945) | SlotId(2528) => {
+                    SlotId(1578) | SlotId(1580) | SlotId(1941) | SlotId(2524) => {
                         self.create(
                             NonterminalId(106),
                             &PREDICTION_TYPE,
@@ -8823,7 +8853,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_21);
                     }
                     // Plus_22 : Plus_22 Layout "," Layout . TypeParameter, and 2 more slots
-                    SlotId(1586) | SlotId(1588) | SlotId(2272) => {
+                    SlotId(1586) | SlotId(1588) | SlotId(2268) => {
                         self.create(
                             NonterminalId(43),
                             &PREDICTION_TYPE_PARAMETER,
@@ -8841,7 +8871,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_22);
                     }
                     // Opt_17 : . TypeBound, and StartTypeBound : Layout . start:TypeBound Layout
-                    SlotId(1590) | SlotId(2276) => {
+                    SlotId(1590) | SlotId(2272) => {
                         self.create(
                             NonterminalId(44),
                             &PREDICTION_TYPE_BOUND,
@@ -8919,7 +8949,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_24 : Plus_24 Layout "," Layout . EnumConstant, and 2 more slots
-                    SlotId(1613) | SlotId(1615) | SlotId(2288) => {
+                    SlotId(1613) | SlotId(1615) | SlotId(2284) => {
                         self.create(
                             NonterminalId(47),
                             &PREDICTION_ENUM_CONSTANT,
@@ -8950,7 +8980,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Opt_20 : . EnumBodyDeclarations, and StartEnumBodyDeclarations : Layout .
                     // start:EnumBodyDeclarations Layout
-                    SlotId(1623) | SlotId(2296) => {
+                    SlotId(1623) | SlotId(2292) => {
                         self.create(
                             NonterminalId(49),
                             &PREDICTION_ENUM_BODY_DECLARATIONS,
@@ -9016,7 +9046,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_18);
                     }
                     // Plus_26 : Plus_26 Layout "," Layout . VariableDeclarator, and 2 more slots
-                    SlotId(1647) | SlotId(1649) | SlotId(2320) => {
+                    SlotId(1647) | SlotId(1649) | SlotId(2316) => {
                         self.create(
                             NonterminalId(55),
                             &PREDICTION_VARIABLE_DECLARATOR,
@@ -9045,7 +9075,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_27 : Plus_27 Layout . FieldModifier, and 2 more slots
-                    SlotId(1653) | SlotId(1655) | SlotId(2412) => {
+                    SlotId(1653) | SlotId(1655) | SlotId(2408) => {
                         self.create(
                             NonterminalId(78),
                             &PREDICTION_FIELD_MODIFIER,
@@ -9088,7 +9118,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Opt_23 : "=" Layout . VariableInitializer, and 3 more slots
-                    SlotId(1662) | SlotId(1669) | SlotId(1671) | SlotId(2328) => {
+                    SlotId(1662) | SlotId(1669) | SlotId(1671) | SlotId(2324) => {
                         self.create(
                             NonterminalId(57),
                             &PREDICTION_VARIABLE_INITIALIZER,
@@ -9142,7 +9172,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_20);
                     }
                     // Opt_24 : . Values, and StartValues : Layout . start:Values Layout
-                    SlotId(1676) | SlotId(2340) => {
+                    SlotId(1676) | SlotId(2336) => {
                         self.create(
                             NonterminalId(60),
                             &PREDICTION_VALUES,
@@ -9166,7 +9196,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Opt_25 : . AnnotationElement, and StartAnnotationElement : Layout .
                     // start:AnnotationElement Layout
-                    SlotId(1679) | SlotId(2344) => {
+                    SlotId(1679) | SlotId(2340) => {
                         self.create(
                             NonterminalId(61),
                             &PREDICTION_ANNOTATION_ELEMENT,
@@ -9189,7 +9219,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_25);
                     }
                     // Plus_29 : Plus_29 Layout "," Layout . ElementValuePair, and 2 more slots
-                    SlotId(1686) | SlotId(1688) | SlotId(2348) => {
+                    SlotId(1686) | SlotId(1688) | SlotId(2344) => {
                         self.create(
                             NonterminalId(62),
                             &PREDICTION_ELEMENT_VALUE_PAIR,
@@ -9237,7 +9267,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_31 : Plus_31 Layout . InterfaceMemberDeclaration, and 2 more slots
-                    SlotId(1703) | SlotId(1705) | SlotId(2364) => {
+                    SlotId(1703) | SlotId(1705) | SlotId(2360) => {
                         self.create(
                             NonterminalId(66),
                             &PREDICTION_INTERFACE_MEMBER_DECLARATION,
@@ -9279,7 +9309,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_32 : Plus_32 Layout . ConstantModifier, and 2 more slots
-                    SlotId(1712) | SlotId(1714) | SlotId(2404) => {
+                    SlotId(1712) | SlotId(1714) | SlotId(2400) => {
                         self.create(
                             NonterminalId(76),
                             &PREDICTION_CONSTANT_MODIFIER,
@@ -9320,7 +9350,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_33 : Plus_33 Layout . InterfaceMethodModifier, and 2 more slots
-                    SlotId(1721) | SlotId(1723) | SlotId(2408) => {
+                    SlotId(1721) | SlotId(1723) | SlotId(2404) => {
                         self.create(
                             NonterminalId(77),
                             &PREDICTION_INTERFACE_METHOD_MODIFIER,
@@ -9368,7 +9398,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_34 : Plus_34 Layout . AnnotationTypeElementDeclaration, and 2 more slots
-                    SlotId(1734) | SlotId(1736) | SlotId(2380) => {
+                    SlotId(1734) | SlotId(1736) | SlotId(2376) => {
                         self.create(
                             NonterminalId(70),
                             &PREDICTION_ANNOTATION_TYPE_ELEMENT_DECLARATION,
@@ -9399,7 +9429,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_25);
                     }
                     // Opt_26 : . DefaultValue, and StartDefaultValue : Layout . start:DefaultValue Layout
-                    SlotId(1741) | SlotId(2388) => {
+                    SlotId(1741) | SlotId(2384) => {
                         self.create(
                             NonterminalId(72),
                             &PREDICTION_DEFAULT_VALUE,
@@ -9459,7 +9489,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_29);
                     }
                     // Plus_35 : Plus_35 Layout . CatchClause, and 2 more slots
-                    SlotId(1757) | SlotId(1759) | SlotId(2460) => {
+                    SlotId(1757) | SlotId(1759) | SlotId(2456) => {
                         self.create(
                             NonterminalId(90),
                             &PREDICTION_CATCH_CLAUSE,
@@ -9501,7 +9531,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_30);
                     }
                     // Plus_36 : Plus_36 Layout . SwitchRule, and 2 more slots
-                    SlotId(1769) | SlotId(1771) | SlotId(2436) => {
+                    SlotId(1769) | SlotId(1771) | SlotId(2432) => {
                         self.create(
                             NonterminalId(84),
                             &PREDICTION_SWITCH_RULE,
@@ -9530,7 +9560,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_37 : Plus_37 Layout . SwitchBlockStatementGroup, and 2 more slots
-                    SlotId(1775) | SlotId(1777) | SlotId(2440) => {
+                    SlotId(1775) | SlotId(1777) | SlotId(2436) => {
                         self.create(
                             NonterminalId(85),
                             &PREDICTION_SWITCH_BLOCK_STATEMENT_GROUP,
@@ -9580,7 +9610,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_28);
                     }
                     // Plus_39 : Plus_39 Layout "," Layout . CaseConstant, and 2 more slots
-                    SlotId(1799) | SlotId(1801) | SlotId(2448) => {
+                    SlotId(1799) | SlotId(1801) | SlotId(2444) => {
                         self.create(
                             NonterminalId(87),
                             &PREDICTION_CASE_CONSTANT,
@@ -9605,7 +9635,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_40);
                     }
                     // Opt_31 : . Guard, and StartGuard : Layout . start:Guard Layout
-                    SlotId(1811) | SlotId(2452) => {
+                    SlotId(1811) | SlotId(2448) => {
                         self.create(
                             NonterminalId(88),
                             &PREDICTION_GUARD,
@@ -9635,7 +9665,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_41);
                     }
                     // Opt_32 : . ForInit, and StartForInit : Layout . start:ForInit Layout
-                    SlotId(1824) | SlotId(2480) => {
+                    SlotId(1824) | SlotId(2476) => {
                         self.create(
                             NonterminalId(95),
                             &PREDICTION_FOR_INIT,
@@ -9658,7 +9688,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_32);
                     }
                     // Opt_33 : . ForUpdate, and StartForUpdate : Layout . start:ForUpdate Layout
-                    SlotId(1827) | SlotId(2484) => {
+                    SlotId(1827) | SlotId(2480) => {
                         self.create(
                             NonterminalId(96),
                             &PREDICTION_FOR_UPDATE,
@@ -9724,7 +9754,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_29);
                     }
                     // Plus_43 : Plus_43 Layout ";" Layout . Resource, and 2 more slots
-                    SlotId(1847) | SlotId(1849) | SlotId(2476) => {
+                    SlotId(1847) | SlotId(1849) | SlotId(2472) => {
                         self.create(
                             NonterminalId(94),
                             &PREDICTION_RESOURCE,
@@ -9769,39 +9799,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         let result = self.get_or_create_epsilon_node(input_index);
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_35);
                     }
-                    // Alt_2 : . ClassInstanceCreationExpression, and StartClassInstanceCreationExpression :
-                    // Layout . start:ClassInstanceCreationExpression Layout
-                    SlotId(1869) | SlotId(2604) => {
-                        self.create(
-                            NonterminalId(125),
-                            &PREDICTION_CLASS_INSTANCE_CREATION_EXPRESSION,
-                            result,
-                            gss_node_id,
-                            slot_id.next(),
-                            env,
-                        );
-                    }
-                    // Alt_2 : ClassInstanceCreationExpression., and Alt_2 : ArrayCreationExpression.
-                    SlotId(1870) | SlotId(1872) => {
-                        let Some(result) = result else {
-                            unreachable!("result cannot be None here.")
-                        };
-                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_2);
-                    }
-                    // Alt_2 : . ArrayCreationExpression, and StartArrayCreationExpression : Layout .
-                    // start:ArrayCreationExpression Layout
-                    SlotId(1871) | SlotId(2608) => {
-                        self.create(
-                            NonterminalId(126),
-                            &PREDICTION_ARRAY_CREATION_EXPRESSION,
-                            result,
-                            gss_node_id,
-                            slot_id.next(),
-                            env,
-                        );
-                    }
-                    // Alt_4 : . "+" !>> Plus
-                    SlotId(1877) => {
+                    // Alt_3 : . "+" !>> Plus
+                    SlotId(1873) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(133),
                             input_index,
@@ -9819,15 +9818,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             }
                         }
                     }
-                    // Alt_4 : "+" !>> Plus., and 3 more slots
-                    SlotId(1878) | SlotId(1880) | SlotId(1882) | SlotId(1884) => {
+                    // Alt_3 : "+" !>> Plus., and 3 more slots
+                    SlotId(1874) | SlotId(1876) | SlotId(1878) | SlotId(1880) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
-                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_4);
+                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_3);
                     }
-                    // Alt_4 : . "-" !>> Minus
-                    SlotId(1879) => {
+                    // Alt_3 : . "-" !>> Minus
+                    SlotId(1875) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(134),
                             input_index,
@@ -9845,8 +9844,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             }
                         }
                     }
-                    // Alt_4 : . "++"
-                    SlotId(1881) => {
+                    // Alt_3 : . "++"
+                    SlotId(1877) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(131),
                             input_index,
@@ -9858,8 +9857,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             next = Some(slot_id.next());
                         }
                     }
-                    // Alt_4 : . "--"
-                    SlotId(1883) => {
+                    // Alt_3 : . "--"
+                    SlotId(1879) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(132),
                             input_index,
@@ -9872,14 +9871,14 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // Plus_45 : Plus_45 Layout "&" Layout ReferenceType., and Plus_45 : ReferenceType.
-                    SlotId(1894) | SlotId(1896) => {
+                    SlotId(1890) | SlotId(1892) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_45);
                     }
-                    // Alt_8 : . "<<"
-                    SlotId(1907) => {
+                    // Alt_7 : . "<<"
+                    SlotId(1903) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(139),
                             input_index,
@@ -9891,15 +9890,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             next = Some(slot_id.next());
                         }
                     }
-                    // Alt_8 : "<<"., and 2 more slots
-                    SlotId(1908) | SlotId(1910) | SlotId(1912) => {
+                    // Alt_7 : "<<"., and 2 more slots
+                    SlotId(1904) | SlotId(1906) | SlotId(1908) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
-                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_8);
+                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_7);
                     }
-                    // Alt_8 : . ">>"
-                    SlotId(1909) => {
+                    // Alt_7 : . ">>"
+                    SlotId(1905) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(140),
                             input_index,
@@ -9911,8 +9910,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             next = Some(slot_id.next());
                         }
                     }
-                    // Alt_8 : . ">>>"
-                    SlotId(1911) => {
+                    // Alt_7 : . ">>>"
+                    SlotId(1907) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(141),
                             input_index,
@@ -9924,15 +9923,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             next = Some(slot_id.next());
                         }
                     }
-                    // Alt_9 : "<"., and 3 more slots
-                    SlotId(1914) | SlotId(1916) | SlotId(1918) | SlotId(1920) => {
+                    // Alt_8 : "<"., and 3 more slots
+                    SlotId(1910) | SlotId(1912) | SlotId(1914) | SlotId(1916) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
-                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_9);
+                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_8);
                     }
-                    // Alt_9 : . ">"
-                    SlotId(1915) => {
+                    // Alt_8 : . ">"
+                    SlotId(1911) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(92),
                             input_index,
@@ -9944,8 +9943,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             next = Some(slot_id.next());
                         }
                     }
-                    // Alt_9 : . "<="
-                    SlotId(1917) => {
+                    // Alt_8 : . "<="
+                    SlotId(1913) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(142),
                             input_index,
@@ -9957,8 +9956,8 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             next = Some(slot_id.next());
                         }
                     }
-                    // Alt_9 : . ">="
-                    SlotId(1919) => {
+                    // Alt_8 : . ">="
+                    SlotId(1915) => {
                         if let Some((j, right_child)) = self.match_terminal(
                             TerminalId(143),
                             input_index,
@@ -9970,17 +9969,17 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                             next = Some(slot_id.next());
                         }
                     }
-                    // Alt_10 : ReferenceType., and Alt_10 : Pattern.
-                    SlotId(1922) | SlotId(1924) => {
+                    // Alt_9 : ReferenceType., and Alt_9 : Pattern.
+                    SlotId(1918) | SlotId(1920) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
-                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_10);
+                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_9);
                     }
                     // Plus_46 : . Plus_46 Layout "," Layout ComponentPattern, and Star_30 : . Plus_46
-                    SlotId(1929) | SlotId(1937) => {
+                    SlotId(1925) | SlotId(1933) => {
                         self.create(
-                            NonterminalId(257),
+                            NonterminalId(256),
                             &PREDICTION_PLUS_46,
                             result,
                             gss_node_id,
@@ -9989,7 +9988,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_46 : Plus_46 Layout "," Layout . ComponentPattern, and 2 more slots
-                    SlotId(1933) | SlotId(1935) | SlotId(2504) => {
+                    SlotId(1929) | SlotId(1931) | SlotId(2500) => {
                         self.create(
                             NonterminalId(100),
                             &PREDICTION_COMPONENT_PATTERN,
@@ -10000,68 +9999,68 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_46 : Plus_46 Layout "," Layout ComponentPattern., and Plus_46 : ComponentPattern.
-                    SlotId(1934) | SlotId(1936) => {
+                    SlotId(1930) | SlotId(1932) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_46);
                     }
                     // Star_30 : Plus_46.
-                    SlotId(1938) => {
+                    SlotId(1934) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_30);
                     }
                     // Star_30 : .
-                    SlotId(1939) => {
+                    SlotId(1935) => {
                         let result = self.get_or_create_epsilon_node(input_index);
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_30);
                     }
                     // Opt_36 : TypeName Layout ".".
-                    SlotId(1943) => {
+                    SlotId(1939) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_36);
                     }
                     // Opt_36 : .
-                    SlotId(1944) => {
+                    SlotId(1940) => {
                         let result = self.get_or_create_epsilon_node(input_index);
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_36);
                     }
-                    // Alt_12 : Type., and Alt_12 : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "void" !>> [$ 0-9 A-Z
+                    // Alt_11 : Type., and Alt_11 : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "void" !>> [$ 0-9 A-Z
                     // _ a-z \u{80}-\u{10ffff}].
-                    SlotId(1946) | SlotId(1948) => {
+                    SlotId(1942) | SlotId(1944) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
-                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_12);
+                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_11);
                     }
                     // Plus_47 : Plus_47 Layout "." Layout Identifier., and Plus_47 : Identifier.
-                    SlotId(1954) | SlotId(1956) => {
+                    SlotId(1950) | SlotId(1952) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_47);
                     }
                     // Star_31 : Plus_41.
-                    SlotId(1958) => {
+                    SlotId(1954) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_31);
                     }
                     // Star_31 : .
-                    SlotId(1959) => {
+                    SlotId(1955) => {
                         let result = self.get_or_create_epsilon_node(input_index);
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_31);
                     }
                     // Plus_48 : . Plus_48 Layout "." Layout Star_4 Layout TypeIdentifier Layout Opt_35, and
                     // Star_32 : . Plus_48
-                    SlotId(1976) | SlotId(1994) => {
+                    SlotId(1972) | SlotId(1990) => {
                         self.create(
-                            NonterminalId(264),
+                            NonterminalId(263),
                             &PREDICTION_PLUS_48,
                             result,
                             gss_node_id,
@@ -10071,28 +10070,28 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Plus_48 : Plus_48 Layout "." Layout Star_4 Layout TypeIdentifier Layout Opt_35., and
                     // Plus_48 : "." Layout Star_4 Layout TypeIdentifier Layout Opt_35.
-                    SlotId(1985) | SlotId(1993) => {
+                    SlotId(1981) | SlotId(1989) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_48);
                     }
                     // Star_32 : Plus_48.
-                    SlotId(1995) => {
+                    SlotId(1991) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_32);
                     }
                     // Star_32 : .
-                    SlotId(1996) => {
+                    SlotId(1992) => {
                         let result = self.get_or_create_epsilon_node(input_index);
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_32);
                     }
                     // Plus_49 : . Plus_49 Layout "." Layout Star_4 Layout Identifier, and Star_33 : . Plus_49
-                    SlotId(1997) | SlotId(2011) => {
+                    SlotId(1993) | SlotId(2007) => {
                         self.create(
-                            NonterminalId(266),
+                            NonterminalId(265),
                             &PREDICTION_PLUS_49,
                             result,
                             gss_node_id,
@@ -10102,27 +10101,27 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Plus_49 : Plus_49 Layout "." Layout Star_4 Layout Identifier., and Plus_49 : "." Layout
                     // Star_4 Layout Identifier.
-                    SlotId(2004) | SlotId(2010) => {
+                    SlotId(2000) | SlotId(2006) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_49);
                     }
                     // Star_33 : Plus_49.
-                    SlotId(2012) => {
+                    SlotId(2008) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_33);
                     }
                     // Star_33 : .
-                    SlotId(2013) => {
+                    SlotId(2009) => {
                         let result = self.get_or_create_epsilon_node(input_index);
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_STAR_33);
                     }
                     // Opt_37 : . TypeArgumentsOrDiamond, and StartTypeArgumentsOrDiamond : Layout .
                     // start:TypeArgumentsOrDiamond Layout
-                    SlotId(2014) | SlotId(2600) => {
+                    SlotId(2010) | SlotId(2596) => {
                         self.create(
                             NonterminalId(124),
                             &PREDICTION_TYPE_ARGUMENTS_OR_DIAMOND,
@@ -10133,19 +10132,19 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Opt_37 : TypeArgumentsOrDiamond.
-                    SlotId(2015) => {
+                    SlotId(2011) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_37);
                     }
                     // Opt_37 : .
-                    SlotId(2016) => {
+                    SlotId(2012) => {
                         let result = self.get_or_create_epsilon_node(input_index);
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_37);
                     }
                     // Plus_50 : Plus_50 Layout "," Layout . TypeArgument, and 2 more slots
-                    SlotId(2021) | SlotId(2023) | SlotId(2560) => {
+                    SlotId(2017) | SlotId(2019) | SlotId(2556) => {
                         self.create(
                             NonterminalId(114),
                             &PREDICTION_TYPE_ARGUMENT,
@@ -10156,15 +10155,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Plus_50 : Plus_50 Layout "," Layout TypeArgument., and Plus_50 : TypeArgument.
-                    SlotId(2022) | SlotId(2024) => {
+                    SlotId(2018) | SlotId(2020) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_50);
                     }
-                    // Opt_38 : . Alt_14 Layout ReferenceType
-                    SlotId(2029) => {
-                        if let Some((j, right_child)) = self.ll1_parse_alt_14(input_index, None) {
+                    // Opt_38 : . Alt_13 Layout ReferenceType
+                    SlotId(2025) => {
+                        if let Some((j, right_child)) = self.ll1_parse_alt_13(input_index, None) {
                             input_index = j;
                             result = Some(right_child);
                             next = Some(slot_id.next());
@@ -10173,61 +10172,61 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                                 input_index,
                                 slot_id,
                                 Some(gss_node_id),
-                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_14),
+                                GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_13),
                             );
                         }
                     }
-                    // Opt_38 : Alt_14 Layout ReferenceType.
-                    SlotId(2032) => {
+                    // Opt_38 : Alt_13 Layout ReferenceType.
+                    SlotId(2028) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_38);
                     }
                     // Opt_38 : .
-                    SlotId(2033) => {
+                    SlotId(2029) => {
                         let result = self.get_or_create_epsilon_node(input_index);
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_38);
                     }
-                    // Alt_15 : ClassType., and Alt_15 : PrimitiveType.
+                    // Alt_14 : ClassType., and Alt_14 : PrimitiveType.
+                    SlotId(2031) | SlotId(2033) => {
+                        let Some(result) = result else {
+                            unreachable!("result cannot be None here.")
+                        };
+                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_14);
+                    }
+                    // Alt_15 : UnannClassType., and Alt_15 : UnannPrimitiveType.
                     SlotId(2035) | SlotId(2037) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_15);
                     }
-                    // Alt_16 : UnannClassType., and Alt_16 : UnannPrimitiveType.
+                    // Alt_16 : PrimitiveType., and Alt_16 : ReferenceType.
                     SlotId(2039) | SlotId(2041) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_16);
                     }
-                    // Alt_17 : PrimitiveType., and Alt_17 : ReferenceType.
-                    SlotId(2043) | SlotId(2045) => {
-                        let Some(result) = result else {
-                            unreachable!("result cannot be None here.")
-                        };
-                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_17);
-                    }
                     // Plus_51 : Plus_51 Layout Star_4 Layout "[" Layout Expression(0) Layout "]"., and Plus_51 :
                     // Star_4 Layout "[" Layout Expression(0) Layout "]".
-                    SlotId(2055) | SlotId(2063) => {
+                    SlotId(2051) | SlotId(2059) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_51);
                     }
-                    // Alt_18 : PrimitiveType., and Alt_18 : ClassType.
-                    SlotId(2065) | SlotId(2067) => {
+                    // Alt_17 : PrimitiveType., and Alt_17 : ClassType.
+                    SlotId(2061) | SlotId(2063) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
-                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_18);
+                        self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_ALT_17);
                     }
                     // Opt_39 : . LambdaParameterList, and StartLambdaParameterList : Layout .
                     // start:LambdaParameterList Layout
-                    SlotId(2068) | SlotId(2620) => {
+                    SlotId(2064) | SlotId(2616) => {
                         self.create(
                             NonterminalId(128),
                             &PREDICTION_LAMBDA_PARAMETER_LIST,
@@ -10238,19 +10237,19 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // Opt_39 : LambdaParameterList.
-                    SlotId(2069) => {
+                    SlotId(2065) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_39);
                     }
                     // Opt_39 : .
-                    SlotId(2070) => {
+                    SlotId(2066) => {
                         let result = self.get_or_create_epsilon_node(input_index);
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_OPT_39);
                     }
                     // Plus_52 : Plus_52 Layout "," Layout . NormalLambdaParameter, and 2 more slots
-                    SlotId(2075) | SlotId(2077) | SlotId(2628) => {
+                    SlotId(2071) | SlotId(2073) | SlotId(2624) => {
                         self.create(
                             NonterminalId(130),
                             &PREDICTION_NORMAL_LAMBDA_PARAMETER,
@@ -10262,7 +10261,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Plus_52 : Plus_52 Layout "," Layout NormalLambdaParameter., and Plus_52 :
                     // NormalLambdaParameter.
-                    SlotId(2076) | SlotId(2078) => {
+                    SlotId(2072) | SlotId(2074) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10270,41 +10269,41 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // Plus_53 : Plus_53 Layout "," Layout ConciseLambdaParameter., and Plus_53 :
                     // ConciseLambdaParameter.
-                    SlotId(2084) | SlotId(2086) => {
+                    SlotId(2080) | SlotId(2082) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_PLUS_53);
                     }
                     // StartCompilationUnit : . Layout start:CompilationUnit Layout, and 135 more slots
-                    SlotId(2099) | SlotId(2103) | SlotId(2107) | SlotId(2111) | SlotId(2115)
-                    | SlotId(2119) | SlotId(2123) | SlotId(2127) | SlotId(2131) | SlotId(2135)
-                    | SlotId(2139) | SlotId(2143) | SlotId(2147) | SlotId(2151) | SlotId(2155)
-                    | SlotId(2159) | SlotId(2163) | SlotId(2167) | SlotId(2171) | SlotId(2175)
-                    | SlotId(2179) | SlotId(2183) | SlotId(2187) | SlotId(2191) | SlotId(2195)
-                    | SlotId(2199) | SlotId(2203) | SlotId(2207) | SlotId(2211) | SlotId(2215)
-                    | SlotId(2219) | SlotId(2223) | SlotId(2227) | SlotId(2231) | SlotId(2235)
-                    | SlotId(2239) | SlotId(2243) | SlotId(2247) | SlotId(2251) | SlotId(2255)
-                    | SlotId(2259) | SlotId(2263) | SlotId(2267) | SlotId(2271) | SlotId(2275)
-                    | SlotId(2279) | SlotId(2283) | SlotId(2287) | SlotId(2291) | SlotId(2295)
-                    | SlotId(2299) | SlotId(2303) | SlotId(2307) | SlotId(2311) | SlotId(2315)
-                    | SlotId(2319) | SlotId(2323) | SlotId(2327) | SlotId(2331) | SlotId(2335)
-                    | SlotId(2339) | SlotId(2343) | SlotId(2347) | SlotId(2351) | SlotId(2355)
-                    | SlotId(2359) | SlotId(2363) | SlotId(2367) | SlotId(2371) | SlotId(2375)
-                    | SlotId(2379) | SlotId(2383) | SlotId(2387) | SlotId(2391) | SlotId(2395)
-                    | SlotId(2399) | SlotId(2403) | SlotId(2407) | SlotId(2411) | SlotId(2415)
-                    | SlotId(2419) | SlotId(2423) | SlotId(2427) | SlotId(2431) | SlotId(2435)
-                    | SlotId(2439) | SlotId(2443) | SlotId(2447) | SlotId(2451) | SlotId(2455)
-                    | SlotId(2459) | SlotId(2463) | SlotId(2467) | SlotId(2471) | SlotId(2475)
-                    | SlotId(2479) | SlotId(2483) | SlotId(2487) | SlotId(2491) | SlotId(2495)
-                    | SlotId(2499) | SlotId(2503) | SlotId(2507) | SlotId(2511) | SlotId(2515)
-                    | SlotId(2519) | SlotId(2523) | SlotId(2527) | SlotId(2531) | SlotId(2535)
-                    | SlotId(2539) | SlotId(2543) | SlotId(2547) | SlotId(2551) | SlotId(2555)
-                    | SlotId(2559) | SlotId(2563) | SlotId(2567) | SlotId(2571) | SlotId(2575)
-                    | SlotId(2579) | SlotId(2583) | SlotId(2587) | SlotId(2591) | SlotId(2595)
-                    | SlotId(2599) | SlotId(2603) | SlotId(2607) | SlotId(2611) | SlotId(2615)
-                    | SlotId(2619) | SlotId(2623) | SlotId(2627) | SlotId(2631) | SlotId(2635)
-                    | SlotId(2639) => {
+                    SlotId(2095) | SlotId(2099) | SlotId(2103) | SlotId(2107) | SlotId(2111)
+                    | SlotId(2115) | SlotId(2119) | SlotId(2123) | SlotId(2127) | SlotId(2131)
+                    | SlotId(2135) | SlotId(2139) | SlotId(2143) | SlotId(2147) | SlotId(2151)
+                    | SlotId(2155) | SlotId(2159) | SlotId(2163) | SlotId(2167) | SlotId(2171)
+                    | SlotId(2175) | SlotId(2179) | SlotId(2183) | SlotId(2187) | SlotId(2191)
+                    | SlotId(2195) | SlotId(2199) | SlotId(2203) | SlotId(2207) | SlotId(2211)
+                    | SlotId(2215) | SlotId(2219) | SlotId(2223) | SlotId(2227) | SlotId(2231)
+                    | SlotId(2235) | SlotId(2239) | SlotId(2243) | SlotId(2247) | SlotId(2251)
+                    | SlotId(2255) | SlotId(2259) | SlotId(2263) | SlotId(2267) | SlotId(2271)
+                    | SlotId(2275) | SlotId(2279) | SlotId(2283) | SlotId(2287) | SlotId(2291)
+                    | SlotId(2295) | SlotId(2299) | SlotId(2303) | SlotId(2307) | SlotId(2311)
+                    | SlotId(2315) | SlotId(2319) | SlotId(2323) | SlotId(2327) | SlotId(2331)
+                    | SlotId(2335) | SlotId(2339) | SlotId(2343) | SlotId(2347) | SlotId(2351)
+                    | SlotId(2355) | SlotId(2359) | SlotId(2363) | SlotId(2367) | SlotId(2371)
+                    | SlotId(2375) | SlotId(2379) | SlotId(2383) | SlotId(2387) | SlotId(2391)
+                    | SlotId(2395) | SlotId(2399) | SlotId(2403) | SlotId(2407) | SlotId(2411)
+                    | SlotId(2415) | SlotId(2419) | SlotId(2423) | SlotId(2427) | SlotId(2431)
+                    | SlotId(2435) | SlotId(2439) | SlotId(2443) | SlotId(2447) | SlotId(2451)
+                    | SlotId(2455) | SlotId(2459) | SlotId(2463) | SlotId(2467) | SlotId(2471)
+                    | SlotId(2475) | SlotId(2479) | SlotId(2483) | SlotId(2487) | SlotId(2491)
+                    | SlotId(2495) | SlotId(2499) | SlotId(2503) | SlotId(2507) | SlotId(2511)
+                    | SlotId(2515) | SlotId(2519) | SlotId(2523) | SlotId(2527) | SlotId(2531)
+                    | SlotId(2535) | SlotId(2539) | SlotId(2543) | SlotId(2547) | SlotId(2551)
+                    | SlotId(2555) | SlotId(2559) | SlotId(2563) | SlotId(2567) | SlotId(2571)
+                    | SlotId(2575) | SlotId(2579) | SlotId(2583) | SlotId(2587) | SlotId(2591)
+                    | SlotId(2595) | SlotId(2599) | SlotId(2603) | SlotId(2607) | SlotId(2611)
+                    | SlotId(2615) | SlotId(2619) | SlotId(2623) | SlotId(2627) | SlotId(2631)
+                    | SlotId(2635) => {
                         if let Some((j, right_child)) = self.ll1_parse_layout(input_index, None) {
                             input_index = j;
                             result = Some(right_child);
@@ -10312,7 +10311,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // StartCompilationUnit : Layout . start:CompilationUnit Layout
-                    SlotId(2100) => {
+                    SlotId(2096) => {
                         self.create(
                             NonterminalId(0),
                             &PREDICTION_COMPILATION_UNIT,
@@ -10323,7 +10322,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartCompilationUnit : Layout start:CompilationUnit Layout.
-                    SlotId(2102) => {
+                    SlotId(2098) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10336,7 +10335,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartOrdinaryCompilationUnit : Layout start:OrdinaryCompilationUnit Layout.
-                    SlotId(2106) => {
+                    SlotId(2102) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10349,7 +10348,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartCompactCompilationUnit : Layout start:CompactCompilationUnit Layout.
-                    SlotId(2110) => {
+                    SlotId(2106) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10362,7 +10361,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartClassMemberDeclarationNoMethod : Layout start:ClassMemberDeclarationNoMethod Layout.
-                    SlotId(2114) => {
+                    SlotId(2110) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10375,7 +10374,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartClassMemberDeclaration : Layout start:ClassMemberDeclaration Layout.
-                    SlotId(2118) => {
+                    SlotId(2114) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10388,7 +10387,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartModularCompilationUnit : Layout start:ModularCompilationUnit Layout.
-                    SlotId(2122) => {
+                    SlotId(2118) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10401,7 +10400,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartModuleDeclaration : Layout start:ModuleDeclaration Layout.
-                    SlotId(2126) => {
+                    SlotId(2122) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10414,7 +10413,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartModuleDirective : Layout start:ModuleDirective Layout.
-                    SlotId(2130) => {
+                    SlotId(2126) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10427,7 +10426,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartRequiresModifier : Layout start:RequiresModifier Layout.
-                    SlotId(2134) => {
+                    SlotId(2130) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10440,7 +10439,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartPackageDeclaration : Layout start:PackageDeclaration Layout.
-                    SlotId(2138) => {
+                    SlotId(2134) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10453,7 +10452,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartImportDeclaration : Layout start:ImportDeclaration Layout.
-                    SlotId(2142) => {
+                    SlotId(2138) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10466,7 +10465,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypeDeclaration : Layout start:TypeDeclaration Layout.
-                    SlotId(2146) => {
+                    SlotId(2142) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10479,7 +10478,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartClassDeclaration : Layout start:ClassDeclaration Layout.
-                    SlotId(2150) => {
+                    SlotId(2146) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10492,7 +10491,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartNormalClassDeclaration : Layout start:NormalClassDeclaration Layout.
-                    SlotId(2154) => {
+                    SlotId(2150) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10505,7 +10504,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartEnumDeclaration : Layout start:EnumDeclaration Layout.
-                    SlotId(2158) => {
+                    SlotId(2154) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10518,7 +10517,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartRecordDeclaration : Layout start:RecordDeclaration Layout.
-                    SlotId(2162) => {
+                    SlotId(2158) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10531,7 +10530,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartRecordHeader : Layout start:RecordHeader Layout.
-                    SlotId(2166) => {
+                    SlotId(2162) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10544,7 +10543,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartRecordComponentList : Layout start:RecordComponentList Layout.
-                    SlotId(2170) => {
+                    SlotId(2166) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10557,7 +10556,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartRecordComponent : Layout start:RecordComponent Layout.
-                    SlotId(2174) => {
+                    SlotId(2170) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10570,7 +10569,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartVariableArityRecordComponent : Layout start:VariableArityRecordComponent Layout.
-                    SlotId(2178) => {
+                    SlotId(2174) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10583,7 +10582,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartRecordBody : Layout start:RecordBody Layout.
-                    SlotId(2182) => {
+                    SlotId(2178) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10596,7 +10595,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartRecordBodyDeclaration : Layout start:RecordBodyDeclaration Layout.
-                    SlotId(2186) => {
+                    SlotId(2182) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10609,7 +10608,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartCompactConstructorDeclaration : Layout start:CompactConstructorDeclaration Layout.
-                    SlotId(2190) => {
+                    SlotId(2186) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10622,7 +10621,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartInterfaceDeclaration : Layout start:InterfaceDeclaration Layout.
-                    SlotId(2194) => {
+                    SlotId(2190) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10635,7 +10634,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartNormalInterfaceDeclaration : Layout start:NormalInterfaceDeclaration Layout.
-                    SlotId(2198) => {
+                    SlotId(2194) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10648,7 +10647,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartAnnotationTypeDeclaration : Layout start:AnnotationTypeDeclaration Layout.
-                    SlotId(2202) => {
+                    SlotId(2198) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10661,7 +10660,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartClassBody : Layout start:ClassBody Layout.
-                    SlotId(2206) => {
+                    SlotId(2202) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10674,7 +10673,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartClassBodyDeclaration : Layout start:ClassBodyDeclaration Layout.
-                    SlotId(2210) => {
+                    SlotId(2206) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10687,7 +10686,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartMethodDeclaration : Layout start:MethodDeclaration Layout.
-                    SlotId(2214) => {
+                    SlotId(2210) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10700,7 +10699,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartMethodDeclarator : Layout start:MethodDeclarator Layout.
-                    SlotId(2218) => {
+                    SlotId(2214) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10713,7 +10712,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartFormalParameterList : Layout start:FormalParameterList Layout.
-                    SlotId(2222) => {
+                    SlotId(2218) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10726,7 +10725,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartFormalParameter : Layout start:FormalParameter Layout.
-                    SlotId(2226) => {
+                    SlotId(2222) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10739,7 +10738,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartVariableArityParameter : Layout start:VariableArityParameter Layout.
-                    SlotId(2230) => {
+                    SlotId(2226) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10752,7 +10751,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartReceiverParameter : Layout start:ReceiverParameter Layout.
-                    SlotId(2234) => {
+                    SlotId(2230) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10765,21 +10764,21 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartResult : Layout start:Result Layout.
-                    SlotId(2238) => {
+                    SlotId(2234) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_START_RESULT);
                     }
                     // StartThrows : Layout start:Throws Layout.
-                    SlotId(2242) => {
+                    SlotId(2238) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_START_THROWS);
                     }
                     // StartMethodBody : Layout start:MethodBody Layout.
-                    SlotId(2246) => {
+                    SlotId(2242) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10792,7 +10791,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartConstructorDeclaration : Layout start:ConstructorDeclaration Layout.
-                    SlotId(2250) => {
+                    SlotId(2246) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10805,7 +10804,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartConstructorBody : Layout start:ConstructorBody Layout.
-                    SlotId(2254) => {
+                    SlotId(2250) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10818,7 +10817,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartConstructorInvocation : Layout start:ConstructorInvocation Layout.
-                    SlotId(2258) => {
+                    SlotId(2254) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10831,7 +10830,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypeList : Layout . start:TypeList Layout
-                    SlotId(2260) => {
+                    SlotId(2256) => {
                         self.create(
                             NonterminalId(40),
                             &PREDICTION_TYPE_LIST,
@@ -10842,7 +10841,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypeList : Layout start:TypeList Layout.
-                    SlotId(2262) => {
+                    SlotId(2258) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10855,7 +10854,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartClassTypeList : Layout start:ClassTypeList Layout.
-                    SlotId(2266) => {
+                    SlotId(2262) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10868,7 +10867,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypeParameters : Layout start:TypeParameters Layout.
-                    SlotId(2270) => {
+                    SlotId(2266) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10881,7 +10880,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypeParameter : Layout start:TypeParameter Layout.
-                    SlotId(2274) => {
+                    SlotId(2270) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10894,7 +10893,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypeBound : Layout start:TypeBound Layout.
-                    SlotId(2278) => {
+                    SlotId(2274) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10907,7 +10906,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartInitializer : Layout start:Initializer Layout.
-                    SlotId(2282) => {
+                    SlotId(2278) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10920,7 +10919,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartEnumBody : Layout start:EnumBody Layout.
-                    SlotId(2286) => {
+                    SlotId(2282) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10933,7 +10932,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartEnumConstant : Layout start:EnumConstant Layout.
-                    SlotId(2290) => {
+                    SlotId(2286) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10946,7 +10945,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartArguments : Layout start:Arguments Layout.
-                    SlotId(2294) => {
+                    SlotId(2290) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10959,7 +10958,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartEnumBodyDeclarations : Layout start:EnumBodyDeclarations Layout.
-                    SlotId(2298) => {
+                    SlotId(2294) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10972,14 +10971,14 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartBlock : Layout start:Block Layout.
-                    SlotId(2302) => {
+                    SlotId(2298) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_START_BLOCK);
                     }
                     // StartBlockStatement : Layout start:BlockStatement Layout.
-                    SlotId(2306) => {
+                    SlotId(2302) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -10993,7 +10992,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // StartLocalVariableDeclarationStatement : Layout start:LocalVariableDeclarationStatement
                     // Layout.
-                    SlotId(2310) => {
+                    SlotId(2306) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11006,7 +11005,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartLocalVariableType : Layout start:LocalVariableType Layout.
-                    SlotId(2314) => {
+                    SlotId(2310) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11019,7 +11018,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartFieldDeclaration : Layout start:FieldDeclaration Layout.
-                    SlotId(2318) => {
+                    SlotId(2314) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11032,7 +11031,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartVariableDeclarator : Layout start:VariableDeclarator Layout.
-                    SlotId(2322) => {
+                    SlotId(2318) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11045,7 +11044,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartVariableDeclaratorId : Layout start:VariableDeclaratorId Layout.
-                    SlotId(2326) => {
+                    SlotId(2322) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11058,7 +11057,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartVariableInitializer : Layout start:VariableInitializer Layout.
-                    SlotId(2330) => {
+                    SlotId(2326) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11071,7 +11070,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartArrayInitializer : Layout start:ArrayInitializer Layout.
-                    SlotId(2334) => {
+                    SlotId(2330) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11084,7 +11083,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartAnnotation : Layout start:Annotation Layout.
-                    SlotId(2338) => {
+                    SlotId(2334) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11097,14 +11096,14 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartValues : Layout start:Values Layout.
-                    SlotId(2342) => {
+                    SlotId(2338) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_START_VALUES);
                     }
                     // StartAnnotationElement : Layout start:AnnotationElement Layout.
-                    SlotId(2346) => {
+                    SlotId(2342) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11117,7 +11116,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartElementValuePair : Layout start:ElementValuePair Layout.
-                    SlotId(2350) => {
+                    SlotId(2346) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11130,7 +11129,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartElementValue : Layout start:ElementValue Layout.
-                    SlotId(2354) => {
+                    SlotId(2350) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11143,7 +11142,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartElementValueArrayInitializer : Layout start:ElementValueArrayInitializer Layout.
-                    SlotId(2358) => {
+                    SlotId(2354) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11156,7 +11155,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartInterfaceBody : Layout start:InterfaceBody Layout.
-                    SlotId(2362) => {
+                    SlotId(2358) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11169,7 +11168,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartInterfaceMemberDeclaration : Layout start:InterfaceMemberDeclaration Layout.
-                    SlotId(2366) => {
+                    SlotId(2362) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11182,7 +11181,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartConstantDeclaration : Layout start:ConstantDeclaration Layout.
-                    SlotId(2370) => {
+                    SlotId(2366) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11195,7 +11194,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartInterfaceMethodDeclaration : Layout start:InterfaceMethodDeclaration Layout.
-                    SlotId(2374) => {
+                    SlotId(2370) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11208,7 +11207,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartAnnotationTypeBody : Layout start:AnnotationTypeBody Layout.
-                    SlotId(2378) => {
+                    SlotId(2374) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11222,7 +11221,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // StartAnnotationTypeElementDeclaration : Layout start:AnnotationTypeElementDeclaration
                     // Layout.
-                    SlotId(2382) => {
+                    SlotId(2378) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11235,7 +11234,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartAnnotationMethodDeclaration : Layout start:AnnotationMethodDeclaration Layout.
-                    SlotId(2386) => {
+                    SlotId(2382) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11248,7 +11247,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartDefaultValue : Layout start:DefaultValue Layout.
-                    SlotId(2390) => {
+                    SlotId(2386) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11261,7 +11260,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartClassModifier : Layout start:ClassModifier Layout.
-                    SlotId(2394) => {
+                    SlotId(2390) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11274,7 +11273,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartConstructorModifier : Layout start:ConstructorModifier Layout.
-                    SlotId(2398) => {
+                    SlotId(2394) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11287,7 +11286,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartInterfaceModifier : Layout start:InterfaceModifier Layout.
-                    SlotId(2402) => {
+                    SlotId(2398) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11300,7 +11299,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartConstantModifier : Layout start:ConstantModifier Layout.
-                    SlotId(2406) => {
+                    SlotId(2402) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11313,7 +11312,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartInterfaceMethodModifier : Layout start:InterfaceMethodModifier Layout.
-                    SlotId(2410) => {
+                    SlotId(2406) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11326,7 +11325,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartFieldModifier : Layout start:FieldModifier Layout.
-                    SlotId(2414) => {
+                    SlotId(2410) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11339,7 +11338,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartMethodModifier : Layout start:MethodModifier Layout.
-                    SlotId(2418) => {
+                    SlotId(2414) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11352,7 +11351,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartVariableModifier : Layout start:VariableModifier Layout.
-                    SlotId(2422) => {
+                    SlotId(2418) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11365,7 +11364,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartStatement : Layout start:Statement Layout.
-                    SlotId(2426) => {
+                    SlotId(2422) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11378,7 +11377,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartStatementExpression : Layout start:StatementExpression Layout.
-                    SlotId(2430) => {
+                    SlotId(2426) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11391,7 +11390,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartSwitchBlock : Layout start:SwitchBlock Layout.
-                    SlotId(2434) => {
+                    SlotId(2430) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11404,7 +11403,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartSwitchRule : Layout start:SwitchRule Layout.
-                    SlotId(2438) => {
+                    SlotId(2434) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11417,7 +11416,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartSwitchBlockStatementGroup : Layout start:SwitchBlockStatementGroup Layout.
-                    SlotId(2442) => {
+                    SlotId(2438) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11430,7 +11429,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartSwitchLabel : Layout start:SwitchLabel Layout.
-                    SlotId(2446) => {
+                    SlotId(2442) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11443,7 +11442,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartCaseConstant : Layout start:CaseConstant Layout.
-                    SlotId(2450) => {
+                    SlotId(2446) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11456,14 +11455,14 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartGuard : Layout start:Guard Layout.
-                    SlotId(2454) => {
+                    SlotId(2450) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_START_GUARD);
                     }
                     // StartForControl : Layout start:ForControl Layout.
-                    SlotId(2458) => {
+                    SlotId(2454) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11476,7 +11475,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartCatchClause : Layout start:CatchClause Layout.
-                    SlotId(2462) => {
+                    SlotId(2458) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11489,7 +11488,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartCatchType : Layout start:CatchType Layout.
-                    SlotId(2466) => {
+                    SlotId(2462) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11502,7 +11501,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartFinally : Layout start:Finally Layout.
-                    SlotId(2470) => {
+                    SlotId(2466) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11515,7 +11514,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartResourceSpecification : Layout start:ResourceSpecification Layout.
-                    SlotId(2474) => {
+                    SlotId(2470) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11528,7 +11527,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartResource : Layout start:Resource Layout.
-                    SlotId(2478) => {
+                    SlotId(2474) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11541,7 +11540,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartForInit : Layout start:ForInit Layout.
-                    SlotId(2482) => {
+                    SlotId(2478) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11554,7 +11553,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartForUpdate : Layout start:ForUpdate Layout.
-                    SlotId(2486) => {
+                    SlotId(2482) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11567,7 +11566,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartExpression : Layout start:Expression(0) Layout.
-                    SlotId(2490) => {
+                    SlotId(2486) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11580,7 +11579,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartPattern : Layout start:Pattern Layout.
-                    SlotId(2494) => {
+                    SlotId(2490) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11593,7 +11592,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypePattern : Layout start:TypePattern Layout.
-                    SlotId(2498) => {
+                    SlotId(2494) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11606,7 +11605,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartRecordPattern : Layout start:RecordPattern Layout.
-                    SlotId(2502) => {
+                    SlotId(2498) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11619,7 +11618,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartComponentPattern : Layout start:ComponentPattern Layout.
-                    SlotId(2506) => {
+                    SlotId(2502) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11632,7 +11631,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartPrimary : Layout start:Primary Layout.
-                    SlotId(2510) => {
+                    SlotId(2506) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11645,7 +11644,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartQualifiedIdentifier : Layout start:QualifiedIdentifier Layout.
-                    SlotId(2514) => {
+                    SlotId(2510) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11658,7 +11657,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypeName : Layout start:TypeName Layout.
-                    SlotId(2518) => {
+                    SlotId(2514) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11671,7 +11670,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartSuperSuffix : Layout start:SuperSuffix Layout.
-                    SlotId(2522) => {
+                    SlotId(2518) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11684,7 +11683,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartNonWildTypeArguments : Layout start:NonWildTypeArguments Layout.
-                    SlotId(2526) => {
+                    SlotId(2522) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11697,14 +11696,14 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartType : Layout start:Type Layout.
-                    SlotId(2530) => {
+                    SlotId(2526) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_START_TYPE);
                     }
                     // StartPrimitiveType : Layout start:PrimitiveType Layout.
-                    SlotId(2534) => {
+                    SlotId(2530) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11717,7 +11716,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartReferenceType : Layout start:ReferenceType Layout.
-                    SlotId(2538) => {
+                    SlotId(2534) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11730,7 +11729,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartMarkedTypeComponent : Layout start:MarkedTypeComponent Layout.
-                    SlotId(2542) => {
+                    SlotId(2538) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11743,7 +11742,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartMarkedClassType : Layout start:MarkedClassType Layout.
-                    SlotId(2546) => {
+                    SlotId(2542) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11756,7 +11755,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartClassType : Layout start:ClassType Layout.
-                    SlotId(2550) => {
+                    SlotId(2546) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11769,7 +11768,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartClassTypeToInstantiate : Layout start:ClassTypeToInstantiate Layout.
-                    SlotId(2554) => {
+                    SlotId(2550) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11782,7 +11781,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypeArguments : Layout start:TypeArguments Layout.
-                    SlotId(2558) => {
+                    SlotId(2554) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11795,7 +11794,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypeArgument : Layout start:TypeArgument Layout.
-                    SlotId(2562) => {
+                    SlotId(2558) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11808,7 +11807,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartArrayType : Layout start:ArrayType Layout.
-                    SlotId(2566) => {
+                    SlotId(2562) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11821,7 +11820,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartUnannType : Layout start:UnannType Layout.
-                    SlotId(2570) => {
+                    SlotId(2566) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11834,7 +11833,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartUnannPrimitiveType : Layout . start:UnannPrimitiveType Layout
-                    SlotId(2572) => {
+                    SlotId(2568) => {
                         if let Some((j, right_child)) =
                             self.ll1_parse_unann_primitive_type(input_index, None)
                         {
@@ -11858,7 +11857,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         }
                     }
                     // StartUnannPrimitiveType : Layout start:UnannPrimitiveType Layout.
-                    SlotId(2574) => {
+                    SlotId(2570) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11871,7 +11870,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartUnannReferenceType : Layout start:UnannReferenceType Layout.
-                    SlotId(2578) => {
+                    SlotId(2574) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11884,7 +11883,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartUnannClassType : Layout start:UnannClassType Layout.
-                    SlotId(2582) => {
+                    SlotId(2578) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11897,7 +11896,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartUnannArrayType : Layout start:UnannArrayType Layout.
-                    SlotId(2586) => {
+                    SlotId(2582) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11910,7 +11909,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartLiteral : Layout start:Literal Layout.
-                    SlotId(2590) => {
+                    SlotId(2586) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11923,7 +11922,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartSelector : Layout start:Selector Layout.
-                    SlotId(2594) => {
+                    SlotId(2590) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11936,7 +11935,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartMethodInvocation : Layout start:MethodInvocation Layout.
-                    SlotId(2598) => {
+                    SlotId(2594) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11949,7 +11948,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartTypeArgumentsOrDiamond : Layout start:TypeArgumentsOrDiamond Layout.
-                    SlotId(2602) => {
+                    SlotId(2598) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11963,7 +11962,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     }
                     // StartClassInstanceCreationExpression : Layout start:ClassInstanceCreationExpression
                     // Layout.
-                    SlotId(2606) => {
+                    SlotId(2602) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11976,7 +11975,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartArrayCreationExpression : Layout start:ArrayCreationExpression Layout.
-                    SlotId(2610) => {
+                    SlotId(2606) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -11989,18 +11988,18 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartLambda : Layout . start:Lambda(0) Layout
-                    SlotId(2612) => {
+                    SlotId(2608) => {
                         self.create_lambda(result, gss_node_id, slot_id.next(), env, 0);
                     }
                     // StartLambda : Layout start:Lambda(0) Layout.
-                    SlotId(2614) => {
+                    SlotId(2610) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
                         self.pop(gss_node_id, slot_id, result, None, &FOLLOW_SET_START_LAMBDA);
                     }
                     // StartLambdaParameters : Layout start:LambdaParameters Layout.
-                    SlotId(2618) => {
+                    SlotId(2614) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -12013,7 +12012,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartLambdaParameterList : Layout start:LambdaParameterList Layout.
-                    SlotId(2622) => {
+                    SlotId(2618) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -12026,7 +12025,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartConciseLambdaParameter : Layout start:ConciseLambdaParameter Layout.
-                    SlotId(2626) => {
+                    SlotId(2622) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -12039,7 +12038,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartNormalLambdaParameter : Layout start:NormalLambdaParameter Layout.
-                    SlotId(2630) => {
+                    SlotId(2626) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -12052,7 +12051,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartLambdaParameterType : Layout start:LambdaParameterType Layout.
-                    SlotId(2634) => {
+                    SlotId(2630) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -12065,11 +12064,11 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartLambdaBody : Layout . start:LambdaBody(0) Layout
-                    SlotId(2636) => {
+                    SlotId(2632) => {
                         self.create_lambda_body(result, gss_node_id, slot_id.next(), env, 0);
                     }
                     // StartLambdaBody : Layout start:LambdaBody(0) Layout.
-                    SlotId(2638) => {
+                    SlotId(2634) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -12082,7 +12081,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                         );
                     }
                     // StartLayout : start:Layout.
-                    SlotId(2640) => {
+                    SlotId(2636) => {
                         let Some(result) = result else {
                             unreachable!("result cannot be None here.")
                         };
@@ -12358,6 +12357,12 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
     }
     fn start_env(&mut self, start: NonterminalId) -> Option<EnvId> {
         match start {
+            NonterminalId(418) => {
+                let arena = self.vec_arena;
+                let (env_id, env) = self.new_env();
+                env.bind(BINDING_P, 0, arena);
+                Some(env_id)
+            }
             NonterminalId(419) => {
                 let arena = self.vec_arena;
                 let (env_id, env) = self.new_env();
@@ -12365,12 +12370,6 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                 Some(env_id)
             }
             NonterminalId(420) => {
-                let arena = self.vec_arena;
-                let (env_id, env) = self.new_env();
-                env.bind(BINDING_P, 0, arena);
-                Some(env_id)
-            }
-            NonterminalId(421) => {
                 let arena = self.vec_arena;
                 let (env_id, env) = self.new_env();
                 env.bind(BINDING_P, 0, arena);
@@ -12391,9 +12390,9 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
         gss_node_id: GssNodeId,
     ) {
         match nonterminal_id {
-            NonterminalId(419) => self.add_gss_node_expression(input_index, 0, gss_node_id),
-            NonterminalId(420) => self.add_gss_node_lambda(input_index, 0, gss_node_id),
-            NonterminalId(421) => self.add_gss_node_lambda_body(input_index, 0, gss_node_id),
+            NonterminalId(418) => self.add_gss_node_expression(input_index, 0, gss_node_id),
+            NonterminalId(419) => self.add_gss_node_lambda(input_index, 0, gss_node_id),
+            NonterminalId(420) => self.add_gss_node_lambda_body(input_index, 0, gss_node_id),
             _ => self.add_gss_node(nonterminal_id, input_index, gss_node_id),
         }
     }
@@ -12418,25 +12417,25 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
         value: i32,
     ) -> Option<EnvId> {
         let bindings: &[(BindingId, i32)] = match return_slot {
-            SlotId(2764) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2770) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2780) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2790) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2800) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2810) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2820) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2831) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2850) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2860) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2870) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2880) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2890) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2900) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2914) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2924) => &[(BINDING_R_PR, (value) >> 16)],
-            SlotId(2927) => &[(BINDING_R_PR, value)],
-            SlotId(2934) => &[(BINDING_R_PR, value)],
-            SlotId(2937) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2765) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2771) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2781) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2791) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2801) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2811) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2821) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2832) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2851) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2861) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2871) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2881) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2891) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2901) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2915) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2925) => &[(BINDING_R_PR, (value) >> 16)],
+            SlotId(2928) => &[(BINDING_R_PR, value)],
+            SlotId(2935) => &[(BINDING_R_PR, value)],
+            SlotId(2938) => &[(BINDING_R_PR, (value) >> 16)],
             _ => return env,
         };
         let arena = self.vec_arena;
@@ -13813,7 +13812,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     None
                 }
             }
-            SlotId(2645) => {
+            SlotId(2641) => {
                 if self
                     .scanner
                     .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT1_POS0, right_extent)
@@ -13825,7 +13824,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     None
                 }
             }
-            SlotId(2674) => {
+            SlotId(2670) => {
                 if self
                     .scanner
                     .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT4_POS6, right_extent)
@@ -13837,7 +13836,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     None
                 }
             }
-            SlotId(2681) => {
+            SlotId(2677) => {
                 if self
                     .scanner
                     .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT5_POS4, right_extent)
@@ -13849,7 +13848,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     None
                 }
             }
-            SlotId(2693) => {
+            SlotId(2689) => {
                 if self
                     .scanner
                     .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT7_POS0, right_extent)
@@ -13861,7 +13860,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     None
                 }
             }
-            SlotId(2706) => {
+            SlotId(2702) => {
                 if self
                     .scanner
                     .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT8_POS4, right_extent)
@@ -13873,7 +13872,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     None
                 }
             }
-            SlotId(2715) => {
+            SlotId(2711) => {
                 if self
                     .scanner
                     .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT9_POS0, right_extent)
@@ -13885,31 +13884,43 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     None
                 }
             }
-            SlotId(2808) => {
+            SlotId(2716) => {
                 if self
                     .scanner
-                    .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT19_POS4, right_extent)
+                    .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT10_POS0, right_extent)
                 {
                     Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_EXPRESSION_ALT19_POS4,
+                        &FOLLOW_RESTRICTION_EXPRESSION_ALT10_POS0,
                     ))
                 } else {
                     None
                 }
             }
-            SlotId(2839) => {
+            SlotId(2809) => {
                 if self
                     .scanner
-                    .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT22_POS4, right_extent)
+                    .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT20_POS4, right_extent)
                 {
                     Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_EXPRESSION_ALT22_POS4,
+                        &FOLLOW_RESTRICTION_EXPRESSION_ALT20_POS4,
                     ))
                 } else {
                     None
                 }
             }
-            SlotId(2927) => {
+            SlotId(2840) => {
+                if self
+                    .scanner
+                    .match_any(&FOLLOW_RESTRICTION_EXPRESSION_ALT23_POS4, right_extent)
+                {
+                    Some(GLLFailureKind::ForbiddenFollow(
+                        &FOLLOW_RESTRICTION_EXPRESSION_ALT23_POS4,
+                    ))
+                } else {
+                    None
+                }
+            }
+            SlotId(2928) => {
                 if ({
                     self.suppress_failures = true;
                     let layout = self.ll1_parse_layout(right_extent, None);
@@ -13918,10 +13929,10 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                 })
                 .is_some_and(|end| {
                     self.scanner
-                        .match_any(&LAYOUT_AWARE_FOLLOW_RESTRICTION_EXPRESSION_ALT31_POS0, end)
+                        .match_any(&LAYOUT_AWARE_FOLLOW_RESTRICTION_EXPRESSION_ALT32_POS0, end)
                 }) {
                     Some(GLLFailureKind::ForbiddenFollow(
-                        &LAYOUT_AWARE_FOLLOW_RESTRICTION_EXPRESSION_ALT31_POS0,
+                        &LAYOUT_AWARE_FOLLOW_RESTRICTION_EXPRESSION_ALT32_POS0,
                     ))
                 } else {
                     None
@@ -14275,31 +14286,55 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     None
                 }
             }
-            SlotId(1878) => {
+            SlotId(1874) => {
                 if self
                     .scanner
-                    .match_any(&FOLLOW_RESTRICTION_ALT_4_ALT0_POS0, right_extent)
+                    .match_any(&FOLLOW_RESTRICTION_ALT_3_ALT0_POS0, right_extent)
                 {
                     Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_ALT_4_ALT0_POS0,
+                        &FOLLOW_RESTRICTION_ALT_3_ALT0_POS0,
                     ))
                 } else {
                     None
                 }
             }
-            SlotId(1880) => {
+            SlotId(1876) => {
                 if self
                     .scanner
-                    .match_any(&FOLLOW_RESTRICTION_ALT_4_ALT1_POS0, right_extent)
+                    .match_any(&FOLLOW_RESTRICTION_ALT_3_ALT1_POS0, right_extent)
                 {
                     Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_ALT_4_ALT1_POS0,
+                        &FOLLOW_RESTRICTION_ALT_3_ALT1_POS0,
                     ))
                 } else {
                     None
                 }
             }
-            SlotId(1948) => {
+            SlotId(1944) => {
+                if self
+                    .scanner
+                    .match_any(&FOLLOW_RESTRICTION_ALT_11_ALT1_POS0, right_extent)
+                {
+                    Some(GLLFailureKind::ForbiddenFollow(
+                        &FOLLOW_RESTRICTION_ALT_11_ALT1_POS0,
+                    ))
+                } else {
+                    None
+                }
+            }
+            SlotId(1957) => {
+                if self
+                    .scanner
+                    .match_any(&FOLLOW_RESTRICTION_ALT_12_ALT0_POS0, right_extent)
+                {
+                    Some(GLLFailureKind::ForbiddenFollow(
+                        &FOLLOW_RESTRICTION_ALT_12_ALT0_POS0,
+                    ))
+                } else {
+                    None
+                }
+            }
+            SlotId(1959) => {
                 if self
                     .scanner
                     .match_any(&FOLLOW_RESTRICTION_ALT_12_ALT1_POS0, right_extent)
@@ -14314,6 +14349,78 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
             SlotId(1961) => {
                 if self
                     .scanner
+                    .match_any(&FOLLOW_RESTRICTION_ALT_12_ALT2_POS0, right_extent)
+                {
+                    Some(GLLFailureKind::ForbiddenFollow(
+                        &FOLLOW_RESTRICTION_ALT_12_ALT2_POS0,
+                    ))
+                } else {
+                    None
+                }
+            }
+            SlotId(1963) => {
+                if self
+                    .scanner
+                    .match_any(&FOLLOW_RESTRICTION_ALT_12_ALT3_POS0, right_extent)
+                {
+                    Some(GLLFailureKind::ForbiddenFollow(
+                        &FOLLOW_RESTRICTION_ALT_12_ALT3_POS0,
+                    ))
+                } else {
+                    None
+                }
+            }
+            SlotId(1965) => {
+                if self
+                    .scanner
+                    .match_any(&FOLLOW_RESTRICTION_ALT_12_ALT4_POS0, right_extent)
+                {
+                    Some(GLLFailureKind::ForbiddenFollow(
+                        &FOLLOW_RESTRICTION_ALT_12_ALT4_POS0,
+                    ))
+                } else {
+                    None
+                }
+            }
+            SlotId(1967) => {
+                if self
+                    .scanner
+                    .match_any(&FOLLOW_RESTRICTION_ALT_12_ALT5_POS0, right_extent)
+                {
+                    Some(GLLFailureKind::ForbiddenFollow(
+                        &FOLLOW_RESTRICTION_ALT_12_ALT5_POS0,
+                    ))
+                } else {
+                    None
+                }
+            }
+            SlotId(1969) => {
+                if self
+                    .scanner
+                    .match_any(&FOLLOW_RESTRICTION_ALT_12_ALT6_POS0, right_extent)
+                {
+                    Some(GLLFailureKind::ForbiddenFollow(
+                        &FOLLOW_RESTRICTION_ALT_12_ALT6_POS0,
+                    ))
+                } else {
+                    None
+                }
+            }
+            SlotId(1971) => {
+                if self
+                    .scanner
+                    .match_any(&FOLLOW_RESTRICTION_ALT_12_ALT7_POS0, right_extent)
+                {
+                    Some(GLLFailureKind::ForbiddenFollow(
+                        &FOLLOW_RESTRICTION_ALT_12_ALT7_POS0,
+                    ))
+                } else {
+                    None
+                }
+            }
+            SlotId(2022) => {
+                if self
+                    .scanner
                     .match_any(&FOLLOW_RESTRICTION_ALT_13_ALT0_POS0, right_extent)
                 {
                     Some(GLLFailureKind::ForbiddenFollow(
@@ -14323,109 +14430,13 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                     None
                 }
             }
-            SlotId(1963) => {
+            SlotId(2024) => {
                 if self
                     .scanner
                     .match_any(&FOLLOW_RESTRICTION_ALT_13_ALT1_POS0, right_extent)
                 {
                     Some(GLLFailureKind::ForbiddenFollow(
                         &FOLLOW_RESTRICTION_ALT_13_ALT1_POS0,
-                    ))
-                } else {
-                    None
-                }
-            }
-            SlotId(1965) => {
-                if self
-                    .scanner
-                    .match_any(&FOLLOW_RESTRICTION_ALT_13_ALT2_POS0, right_extent)
-                {
-                    Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_ALT_13_ALT2_POS0,
-                    ))
-                } else {
-                    None
-                }
-            }
-            SlotId(1967) => {
-                if self
-                    .scanner
-                    .match_any(&FOLLOW_RESTRICTION_ALT_13_ALT3_POS0, right_extent)
-                {
-                    Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_ALT_13_ALT3_POS0,
-                    ))
-                } else {
-                    None
-                }
-            }
-            SlotId(1969) => {
-                if self
-                    .scanner
-                    .match_any(&FOLLOW_RESTRICTION_ALT_13_ALT4_POS0, right_extent)
-                {
-                    Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_ALT_13_ALT4_POS0,
-                    ))
-                } else {
-                    None
-                }
-            }
-            SlotId(1971) => {
-                if self
-                    .scanner
-                    .match_any(&FOLLOW_RESTRICTION_ALT_13_ALT5_POS0, right_extent)
-                {
-                    Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_ALT_13_ALT5_POS0,
-                    ))
-                } else {
-                    None
-                }
-            }
-            SlotId(1973) => {
-                if self
-                    .scanner
-                    .match_any(&FOLLOW_RESTRICTION_ALT_13_ALT6_POS0, right_extent)
-                {
-                    Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_ALT_13_ALT6_POS0,
-                    ))
-                } else {
-                    None
-                }
-            }
-            SlotId(1975) => {
-                if self
-                    .scanner
-                    .match_any(&FOLLOW_RESTRICTION_ALT_13_ALT7_POS0, right_extent)
-                {
-                    Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_ALT_13_ALT7_POS0,
-                    ))
-                } else {
-                    None
-                }
-            }
-            SlotId(2026) => {
-                if self
-                    .scanner
-                    .match_any(&FOLLOW_RESTRICTION_ALT_14_ALT0_POS0, right_extent)
-                {
-                    Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_ALT_14_ALT0_POS0,
-                    ))
-                } else {
-                    None
-                }
-            }
-            SlotId(2028) => {
-                if self
-                    .scanner
-                    .match_any(&FOLLOW_RESTRICTION_ALT_14_ALT1_POS0, right_extent)
-                {
-                    Some(GLLFailureKind::ForbiddenFollow(
-                        &FOLLOW_RESTRICTION_ALT_14_ALT1_POS0,
                     ))
                 } else {
                     None
@@ -14802,11 +14813,11 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
             SlotId(505) => Some((true, &RETURN_SLOT_LOOKAHEAD_ARRAY_INITIALIZER_ALT0_POS3)),
             // Values : "(" Layout Opt_25 . Layout ")"
             SlotId(519) => Some((true, &RETURN_SLOT_LOOKAHEAD_VALUES_ALT0_POS3)),
-            // ElementValue : (x_pr, x_label)=Expression(0) . [(x_label == NO_LABEL) || ((12582912 >>
+            // ElementValue : (x_pr, x_label)=Expression(0) . [(x_label == NO_LABEL) || ((25165824 >>
             // x_label) & 1 == 0)]
             SlotId(533) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((12582912) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((25165824) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
@@ -14946,11 +14957,11 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
             // Statement : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "for" !>> [$ 0-9 A-Z _ a-z
             // \u{80}-\u{10ffff}] Layout "(" Layout ForControl . Layout ")" Layout Statement
             SlotId(876) => Some((true, &RETURN_SLOT_LOOKAHEAD_STATEMENT_ALT19_POS5)),
-            // StatementExpression : (x_pr, x_label)=Expression(0) . [(x_label == NO_LABEL) || ((786434
+            // StatementExpression : (x_pr, x_label)=Expression(0) . [(x_label == NO_LABEL) || ((1572866
             // >> x_label) & 1 == 0)]
             SlotId(882) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((786434) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((1572866) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
@@ -14978,11 +14989,11 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                 true,
                 &RETURN_SLOT_LOOKAHEAD_SWITCH_BLOCK_STATEMENT_GROUP_ALT0_POS1,
             )),
-            // CaseConstant : (x_pr, x_label)=Expression(0) . [(x_label == NO_LABEL) || ((13108228 >>
+            // CaseConstant : (x_pr, x_label)=Expression(0) . [(x_label == NO_LABEL) || ((26216452 >>
             // x_label) & 1 == 0)]
             SlotId(947) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((13108228) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((26216452) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
@@ -15035,56 +15046,43 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
             // Expression(p: i32) : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "switch" !>> [$ 0-9 A-Z _ a-z
             // \u{80}-\u{10ffff}] Layout "(" Layout Expression(0) . Layout ")" Layout SwitchBlock return
             // (0, 1)
-            SlotId(2649) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT1_POS5)),
+            SlotId(2645) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT1_POS5)),
             // Expression(p: i32) : MarkedClassType . Layout "::" Layout Opt_35 Layout Identifier return
             // (0, 3)
-            SlotId(2659) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT3_POS1)),
+            SlotId(2655) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT3_POS1)),
             // Expression(p: i32) : MarkedClassType Layout "::" Layout Opt_35 . Layout Identifier return
             // (0, 3)
-            SlotId(2663) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT3_POS5)),
+            SlotId(2659) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT3_POS5)),
             // Expression(p: i32) : ClassType . Layout "::" Layout Opt_35 Layout [$ 0-9 A-Z _ a-z
             // \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] return (0, 4)
-            SlotId(2668) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT4_POS1)),
+            SlotId(2664) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT4_POS1)),
             // Expression(p: i32) : ClassType Layout "::" Layout Opt_35 . Layout [$ 0-9 A-Z _ a-z
             // \u{80}-\u{10ffff}] !<< "new" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] return (0, 4)
-            SlotId(2672) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT4_POS5)),
+            SlotId(2668) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT4_POS5)),
             // Expression(p: i32) : ArrayType . Layout "::" Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}]
             // !<< "new" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] return (0, 5)
-            SlotId(2677) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT5_POS1)),
+            SlotId(2673) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT5_POS1)),
             // Expression(p: i32) : ArrayType . Layout "::" Layout Opt_35 Layout Identifier return (0, 6)
-            SlotId(2684) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT6_POS1)),
+            SlotId(2680) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT6_POS1)),
             // Expression(p: i32) : ArrayType Layout "::" Layout Opt_35 . Layout Identifier return (0, 6)
-            SlotId(2688) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT6_POS5)),
+            SlotId(2684) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT6_POS5)),
             // Expression(p: i32) : [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "super" !>> [$ 0-9 A-Z _ a-z
             // \u{80}-\u{10ffff}] Layout "::" Layout Opt_35 . Layout Identifier return (0, 7)
-            SlotId(2697) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT7_POS5)),
+            SlotId(2693) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT7_POS5)),
             // Expression(p: i32) : TypeName . Layout "." Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<<
             // "super" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout "::" Layout Opt_35 Layout
             // Identifier return (0, 8)
-            SlotId(2702) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT8_POS1)),
+            SlotId(2698) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT8_POS1)),
             // Expression(p: i32) : TypeName Layout "." Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<<
             // "super" !>> [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] Layout "::" Layout Opt_35 . Layout
             // Identifier return (0, 8)
-            SlotId(2710) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT8_POS9)),
+            SlotId(2706) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT8_POS9)),
             // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) . [(l_label == NO_LABEL) ||
-            // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "." Layout Selector
-            // return (0, 10)
-            SlotId(2721) => {
+            // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "." Layout Selector
+            // return (0, 11)
+            SlotId(2722) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((1048578) >> ((value) & 65535)) & (1) == 0)) {
-                    return false;
-                }
-                if !((((value) >> 16) == 0) || (((value) >> 16) >= 16)) {
-                    return false;
-                }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT10_POS2))
-            }
-            // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) . [(l_label == NO_LABEL) ||
-            // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "[" Layout
-            // Expression(0) Layout "]" return (0, 11)
-            SlotId(2731) => {
-                let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((1048578) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((2097154) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 16)) {
@@ -15092,15 +15090,12 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                 }
                 Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT11_POS2))
             }
-            // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-            // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "[" Layout
-            // Expression(0) . Layout "]" return (0, 11)
-            SlotId(2737) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT11_POS8)),
             // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) . [(l_label == NO_LABEL) ||
-            // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout Alt_3 return (0, 12)
-            SlotId(2743) => {
+            // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "[" Layout
+            // Expression(0) Layout "]" return (0, 12)
+            SlotId(2732) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((1048578) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((2097154) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 16)) {
@@ -15108,12 +15103,15 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                 }
                 Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT12_POS2))
             }
+            // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
+            // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "[" Layout
+            // Expression(0) . Layout "]" return (0, 12)
+            SlotId(2738) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT12_POS8)),
             // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) . [(l_label == NO_LABEL) ||
-            // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "::" Layout Opt_35
-            // Layout Identifier return (0, 13)
-            SlotId(2751) => {
+            // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout Alt_2 return (0, 13)
+            SlotId(2744) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((1048578) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((2097154) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 16)) {
@@ -15121,311 +15119,324 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                 }
                 Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT13_POS2))
             }
-            // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-            // ((1048578 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "::" Layout Opt_35 .
-            // Layout Identifier return (0, 13)
-            SlotId(2757) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT13_POS8)),
-            // Expression(p: i32) : Alt_4 . Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL)
-            // || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 14)
-            SlotId(2762) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT14_POS1)),
-            // Expression(p: i32) : Alt_4 Layout (r_pr, r_label)=Expression(15) . [(r_label == NO_LABEL)
-            // || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 14)
-            SlotId(2764) => {
+            // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) . [(l_label == NO_LABEL) ||
+            // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "::" Layout Opt_35
+            // Layout Identifier return (0, 14)
+            SlotId(2752) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((2097154) >> ((value) & 65535)) & (1) == 0)) {
+                    return false;
+                }
+                if !((((value) >> 16) == 0) || (((value) >> 16) >= 16)) {
+                    return false;
+                }
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT14_POS2))
+            }
+            // Expression(p: i32) : [16 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
+            // ((2097154 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 16)] Layout "::" Layout Opt_35 .
+            // Layout Identifier return (0, 14)
+            SlotId(2758) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT14_POS8)),
+            // Expression(p: i32) : Alt_3 . Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL)
+            // || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 15)
+            SlotId(2763) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT15_POS1)),
+            // Expression(p: i32) : Alt_3 Layout (r_pr, r_label)=Expression(15) . [(r_label == NO_LABEL)
+            // || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 15)
+            SlotId(2765) => {
+                let value = return_value.expect("a bound call returns a value");
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
-            // Expression(p: i32) : Alt_5 Layout (r_pr, r_label)=Expression(15) . [(r_label == NO_LABEL)
-            // || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 15)
-            SlotId(2770) => {
+            // Expression(p: i32) : Alt_4 Layout (r_pr, r_label)=Expression(15) . [(r_label == NO_LABEL)
+            // || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 : min(r_pr, 15), 16)
+            SlotId(2771) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : "(" Layout PrimitiveType . Layout ")" Layout (r_pr,
-            // r_label)=Expression(15) [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return
-            // ((r_pr == 0) ? 15 : min(r_pr, 15), 16)
-            SlotId(2776) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT16_POS3)),
+            // r_label)=Expression(15) [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return
+            // ((r_pr == 0) ? 15 : min(r_pr, 15), 17)
+            SlotId(2777) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT17_POS3)),
             // Expression(p: i32) : "(" Layout PrimitiveType Layout ")" Layout (r_pr,
-            // r_label)=Expression(15) . [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)]
-            // return ((r_pr == 0) ? 15 : min(r_pr, 15), 16)
-            SlotId(2780) => {
+            // r_label)=Expression(15) . [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)]
+            // return ((r_pr == 0) ? 15 : min(r_pr, 15), 17)
+            SlotId(2781) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : "(" Layout Plus_45 . Layout ")" Layout (r_pr, r_label)=Expression(15)
-            // [(r_label == NO_LABEL) || ((16384 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 :
-            // min(r_pr, 15), 17)
-            SlotId(2786) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT17_POS3)),
+            // [(r_label == NO_LABEL) || ((32768 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 :
+            // min(r_pr, 15), 18)
+            SlotId(2787) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT18_POS3)),
             // Expression(p: i32) : "(" Layout Plus_45 Layout ")" Layout (r_pr, r_label)=Expression(15) .
-            // [(r_label == NO_LABEL) || ((16384 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 :
-            // min(r_pr, 15), 17)
-            SlotId(2790) => {
+            // [(r_label == NO_LABEL) || ((32768 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 15 :
+            // min(r_pr, 15), 18)
+            SlotId(2791) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((16384) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((32768) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : [14 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >=
-            // 14)] Layout Alt_6 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) ||
-            // ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 14 : min(r_pr, 14), NO_LABEL)
-            SlotId(2795) => {
+            // 14)] Layout Alt_5 Layout (r_pr, r_label)=Expression(15) [(r_label == NO_LABEL) ||
+            // ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 14 : min(r_pr, 14), NO_LABEL)
+            SlotId(2796) => {
                 let value = return_value.expect("a bound call returns a value");
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 14)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT18_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT19_POS2))
             }
             // Expression(p: i32) : [14 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 14)]
-            // Layout Alt_6 Layout (r_pr, r_label)=Expression(15) . [(r_label == NO_LABEL) || ((8388608
+            // Layout Alt_5 Layout (r_pr, r_label)=Expression(15) . [(r_label == NO_LABEL) || ((16777216
             // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 14 : min(r_pr, 14), NO_LABEL)
-            SlotId(2800) => {
+            SlotId(2801) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : [13 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >=
-            // 13)] Layout Alt_7 !>> Plus !>> Minus Layout (r_pr, r_label)=Expression(14) [(r_label ==
-            // NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
-            // 18)
-            SlotId(2805) => {
+            // 13)] Layout Alt_6 !>> Plus !>> Minus Layout (r_pr, r_label)=Expression(14) [(r_label ==
+            // NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
+            // 19)
+            SlotId(2806) => {
                 let value = return_value.expect("a bound call returns a value");
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 13)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT19_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT20_POS2))
             }
             // Expression(p: i32) : [13 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 13)]
-            // Layout Alt_7 !>> Plus !>> Minus Layout (r_pr, r_label)=Expression(14) . [(r_label ==
-            // NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
-            // 18)
-            SlotId(2810) => {
+            // Layout Alt_6 !>> Plus !>> Minus Layout (r_pr, r_label)=Expression(14) . [(r_label ==
+            // NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 13 : min(r_pr, 13),
+            // 19)
+            SlotId(2811) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : [12 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >=
-            // 12)] Layout Alt_8 Layout (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) ||
-            // ((8388608 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 12 : min(r_pr, 12), NO_LABEL)
-            SlotId(2815) => {
+            // 12)] Layout Alt_7 Layout (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) ||
+            // ((16777216 >> r_label) & 1 == 0)] return ((r_pr == 0) ? 12 : min(r_pr, 12), NO_LABEL)
+            SlotId(2816) => {
                 let value = return_value.expect("a bound call returns a value");
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 12)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT20_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT21_POS2))
             }
             // Expression(p: i32) : [12 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 12)]
-            // Layout Alt_8 . Layout (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) || ((8388608
+            // Layout Alt_7 . Layout (r_pr, r_label)=Expression(13) [(r_label == NO_LABEL) || ((16777216
             // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 12 : min(r_pr, 12), NO_LABEL)
-            SlotId(2818) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT20_POS5)),
+            SlotId(2819) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT21_POS5)),
             // Expression(p: i32) : [12 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 12)]
-            // Layout Alt_8 Layout (r_pr, r_label)=Expression(13) . [(r_label == NO_LABEL) || ((8388608
+            // Layout Alt_7 Layout (r_pr, r_label)=Expression(13) . [(r_label == NO_LABEL) || ((16777216
             // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 12 : min(r_pr, 12), NO_LABEL)
-            SlotId(2820) => {
+            SlotId(2821) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : [11 >= p] (l_pr, l_label)=Expression(p) . [(l_label == NO_LABEL) ||
-            // ((1048576 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_9 Layout (r_pr,
-            // r_label)=Expression(12) [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)] return
-            // ((r_pr == 0) ? 11 : min(r_pr, 11), 19)
-            SlotId(2825) => {
+            // ((2097152 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_8 Layout (r_pr,
+            // r_label)=Expression(12) [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)] return
+            // ((r_pr == 0) ? 11 : min(r_pr, 11), 20)
+            SlotId(2826) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((1048576) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((2097152) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 11)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT21_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT22_POS2))
             }
             // Expression(p: i32) : [11 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-            // ((1048576 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_9 . Layout
-            // (r_pr, r_label)=Expression(12) [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)]
-            // return ((r_pr == 0) ? 11 : min(r_pr, 11), 19)
-            SlotId(2829) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT21_POS6)),
+            // ((2097152 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_8 . Layout
+            // (r_pr, r_label)=Expression(12) [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)]
+            // return ((r_pr == 0) ? 11 : min(r_pr, 11), 20)
+            SlotId(2830) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT22_POS6)),
             // Expression(p: i32) : [11 >= p] (l_pr, l_label)=Expression(p) [(l_label == NO_LABEL) ||
-            // ((1048576 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_9 Layout (r_pr,
-            // r_label)=Expression(12) . [(r_label == NO_LABEL) || ((8388608 >> r_label) & 1 == 0)]
-            // return ((r_pr == 0) ? 11 : min(r_pr, 11), 19)
-            SlotId(2831) => {
+            // ((2097152 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 11)] Layout Alt_8 Layout (r_pr,
+            // r_label)=Expression(12) . [(r_label == NO_LABEL) || ((16777216 >> r_label) & 1 == 0)]
+            // return ((r_pr == 0) ? 11 : min(r_pr, 11), 20)
+            SlotId(2832) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : [10 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >=
             // 10)] Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "instanceof" !>> [$ 0-9 A-Z _ a-z
-            // \u{80}-\u{10ffff}] Layout Alt_10 return (0, 20)
-            SlotId(2836) => {
+            // \u{80}-\u{10ffff}] Layout Alt_9 return (0, 21)
+            SlotId(2837) => {
                 let value = return_value.expect("a bound call returns a value");
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 10)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT22_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT23_POS2))
             }
             // Expression(p: i32) : [9 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >= 9)]
-            // Layout Alt_11 Layout (r_pr, r_label)=Expression(10) [(r_label == NO_LABEL) || ((8388608 >>
-            // r_label) & 1 == 0)] return ((r_pr == 0) ? 9 : min(r_pr, 9), NO_LABEL)
-            SlotId(2845) => {
+            // Layout Alt_10 Layout (r_pr, r_label)=Expression(10) [(r_label == NO_LABEL) || ((16777216
+            // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 9 : min(r_pr, 9), NO_LABEL)
+            SlotId(2846) => {
                 let value = return_value.expect("a bound call returns a value");
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 9)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT23_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT24_POS2))
             }
             // Expression(p: i32) : [9 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 9)]
-            // Layout Alt_11 Layout (r_pr, r_label)=Expression(10) . [(r_label == NO_LABEL) || ((8388608
+            // Layout Alt_10 Layout (r_pr, r_label)=Expression(10) . [(r_label == NO_LABEL) || ((16777216
             // >> r_label) & 1 == 0)] return ((r_pr == 0) ? 9 : min(r_pr, 9), NO_LABEL)
-            SlotId(2850) => {
+            SlotId(2851) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : [8 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >= 8)]
-            // Layout "&" Layout (r_pr, r_label)=Expression(9) [(r_label == NO_LABEL) || ((8388608 >>
+            // Layout "&" Layout (r_pr, r_label)=Expression(9) [(r_label == NO_LABEL) || ((16777216 >>
             // r_label) & 1 == 0)] return ((r_pr == 0) ? 8 : min(r_pr, 8), NO_LABEL)
-            SlotId(2855) => {
+            SlotId(2856) => {
                 let value = return_value.expect("a bound call returns a value");
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 8)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT24_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT25_POS2))
             }
             // Expression(p: i32) : [8 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 8)]
-            // Layout "&" Layout (r_pr, r_label)=Expression(9) . [(r_label == NO_LABEL) || ((8388608 >>
+            // Layout "&" Layout (r_pr, r_label)=Expression(9) . [(r_label == NO_LABEL) || ((16777216 >>
             // r_label) & 1 == 0)] return ((r_pr == 0) ? 8 : min(r_pr, 8), NO_LABEL)
-            SlotId(2860) => {
+            SlotId(2861) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : [7 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >= 7)]
-            // Layout "^" Layout (r_pr, r_label)=Expression(8) [(r_label == NO_LABEL) || ((8388608 >>
+            // Layout "^" Layout (r_pr, r_label)=Expression(8) [(r_label == NO_LABEL) || ((16777216 >>
             // r_label) & 1 == 0)] return ((r_pr == 0) ? 7 : min(r_pr, 7), NO_LABEL)
-            SlotId(2865) => {
+            SlotId(2866) => {
                 let value = return_value.expect("a bound call returns a value");
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 7)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT25_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT26_POS2))
             }
             // Expression(p: i32) : [7 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 7)]
-            // Layout "^" Layout (r_pr, r_label)=Expression(8) . [(r_label == NO_LABEL) || ((8388608 >>
+            // Layout "^" Layout (r_pr, r_label)=Expression(8) . [(r_label == NO_LABEL) || ((16777216 >>
             // r_label) & 1 == 0)] return ((r_pr == 0) ? 7 : min(r_pr, 7), NO_LABEL)
-            SlotId(2870) => {
+            SlotId(2871) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : [6 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >= 6)]
-            // Layout "|" Layout (r_pr, r_label)=Expression(7) [(r_label == NO_LABEL) || ((8388608 >>
+            // Layout "|" Layout (r_pr, r_label)=Expression(7) [(r_label == NO_LABEL) || ((16777216 >>
             // r_label) & 1 == 0)] return ((r_pr == 0) ? 6 : min(r_pr, 6), NO_LABEL)
-            SlotId(2875) => {
+            SlotId(2876) => {
                 let value = return_value.expect("a bound call returns a value");
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 6)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT26_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT27_POS2))
             }
             // Expression(p: i32) : [6 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 6)]
-            // Layout "|" Layout (r_pr, r_label)=Expression(7) . [(r_label == NO_LABEL) || ((8388608 >>
+            // Layout "|" Layout (r_pr, r_label)=Expression(7) . [(r_label == NO_LABEL) || ((16777216 >>
             // r_label) & 1 == 0)] return ((r_pr == 0) ? 6 : min(r_pr, 6), NO_LABEL)
-            SlotId(2880) => {
+            SlotId(2881) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : [5 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >= 5)]
-            // Layout "&&" Layout (r_pr, r_label)=Expression(6) [(r_label == NO_LABEL) || ((8388608 >>
+            // Layout "&&" Layout (r_pr, r_label)=Expression(6) [(r_label == NO_LABEL) || ((16777216 >>
             // r_label) & 1 == 0)] return ((r_pr == 0) ? 5 : min(r_pr, 5), NO_LABEL)
-            SlotId(2885) => {
+            SlotId(2886) => {
                 let value = return_value.expect("a bound call returns a value");
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 5)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT27_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT28_POS2))
             }
             // Expression(p: i32) : [5 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 5)]
-            // Layout "&&" Layout (r_pr, r_label)=Expression(6) . [(r_label == NO_LABEL) || ((8388608 >>
+            // Layout "&&" Layout (r_pr, r_label)=Expression(6) . [(r_label == NO_LABEL) || ((16777216 >>
             // r_label) & 1 == 0)] return ((r_pr == 0) ? 5 : min(r_pr, 5), NO_LABEL)
-            SlotId(2890) => {
+            SlotId(2891) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 None
             }
             // Expression(p: i32) : [4 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >= 4)]
-            // Layout "||" Layout (r_pr, r_label)=Expression(5) [(r_label == NO_LABEL) || ((8388608 >>
+            // Layout "||" Layout (r_pr, r_label)=Expression(5) [(r_label == NO_LABEL) || ((16777216 >>
             // r_label) & 1 == 0)] return ((r_pr == 0) ? 4 : min(r_pr, 4), NO_LABEL)
-            SlotId(2895) => {
-                let value = return_value.expect("a bound call returns a value");
-                if !((((value) >> 16) == 0) || (((value) >> 16) >= 4)) {
-                    return false;
-                }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT28_POS2))
-            }
-            // Expression(p: i32) : [4 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
-            // Layout "||" Layout (r_pr, r_label)=Expression(5) . [(r_label == NO_LABEL) || ((8388608 >>
-            // r_label) & 1 == 0)] return ((r_pr == 0) ? 4 : min(r_pr, 4), NO_LABEL)
-            SlotId(2900) => {
-                let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((8388608) >> ((value) & 65535)) & (1) == 0)) {
-                    return false;
-                }
-                None
-            }
-            // Expression(p: i32) : [3 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >= 4)]
-            // Layout "?" Layout Expression(0) Layout ":" Layout (r_pr, r_label)=Expression(3) return
-            // ((r_pr == 0) ? 3 : min(r_pr, 3), 21)
-            SlotId(2905) => {
+            SlotId(2896) => {
                 let value = return_value.expect("a bound call returns a value");
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 4)) {
                     return false;
                 }
                 Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT29_POS2))
             }
+            // Expression(p: i32) : [4 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
+            // Layout "||" Layout (r_pr, r_label)=Expression(5) . [(r_label == NO_LABEL) || ((16777216 >>
+            // r_label) & 1 == 0)] return ((r_pr == 0) ? 4 : min(r_pr, 4), NO_LABEL)
+            SlotId(2901) => {
+                let value = return_value.expect("a bound call returns a value");
+                if !((((value) & 65535) == 31) || (((16777216) >> ((value) & 65535)) & (1) == 0)) {
+                    return false;
+                }
+                None
+            }
+            // Expression(p: i32) : [3 >= p] (l_pr, l_label)=Expression(p) . [(l_pr == 0) || (l_pr >= 4)]
+            // Layout "?" Layout Expression(0) Layout ":" Layout (r_pr, r_label)=Expression(3) return
+            // ((r_pr == 0) ? 3 : min(r_pr, 3), 22)
+            SlotId(2906) => {
+                let value = return_value.expect("a bound call returns a value");
+                if !((((value) >> 16) == 0) || (((value) >> 16) >= 4)) {
+                    return false;
+                }
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT30_POS2))
+            }
             // Expression(p: i32) : [3 >= p] (l_pr, l_label)=Expression(p) [(l_pr == 0) || (l_pr >= 4)]
             // Layout "?" Layout Expression(0) . Layout ":" Layout (r_pr, r_label)=Expression(3) return
-            // ((r_pr == 0) ? 3 : min(r_pr, 3), 21)
-            SlotId(2910) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT29_POS7)),
+            // ((r_pr == 0) ? 3 : min(r_pr, 3), 22)
+            SlotId(2911) => Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT30_POS7)),
             // Expression(p: i32) : [2 >= p] (l_pr, l_label)=Expression(p) . [(l_label == NO_LABEL) ||
-            // ((1572864 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 3)] Layout AssignmentOperator
-            // Layout (r_pr, r_label)=Expression(2) return ((r_pr == 0) ? 2 : min(r_pr, 2), 22)
-            SlotId(2918) => {
+            // ((3145728 >> l_label) & 1 == 0)] [(l_pr == 0) || (l_pr >= 3)] Layout AssignmentOperator
+            // Layout (r_pr, r_label)=Expression(2) return ((r_pr == 0) ? 2 : min(r_pr, 2), 23)
+            SlotId(2919) => {
                 let value = return_value.expect("a bound call returns a value");
-                if !((((value) & 65535) == 31) || (((1572864) >> ((value) & 65535)) & (1) == 0)) {
+                if !((((value) & 65535) == 31) || (((3145728) >> ((value) & 65535)) & (1) == 0)) {
                     return false;
                 }
                 if !((((value) >> 16) == 0) || (((value) >> 16) >= 3)) {
                     return false;
                 }
-                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT30_POS2))
+                Some((true, &RETURN_SLOT_LOOKAHEAD_EXPRESSION_ALT31_POS2))
             }
             // TypePattern : Star_14 . Layout LocalVariableType Layout VariableDeclaratorId
             SlotId(1040) => Some((true, &RETURN_SLOT_LOOKAHEAD_TYPE_PATTERN_ALT0_POS1)),
@@ -15438,7 +15449,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
             // Primary : Opt_36 . Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "this" !>> [$ 0-9 A-Z _
             // a-z \u{80}-\u{10ffff}]
             SlotId(1062) => Some((true, &RETURN_SLOT_LOOKAHEAD_PRIMARY_ALT2_POS1)),
-            // Primary : Alt_12 . Layout "." Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "class" !>>
+            // Primary : Alt_11 . Layout "." Layout [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}] !<< "class" !>>
             // [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}]
             SlotId(1070) => Some((true, &RETURN_SLOT_LOOKAHEAD_PRIMARY_ALT4_POS1)),
             // Primary : "(" Layout Expression(0) . Layout ")"
@@ -15452,7 +15463,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                 true,
                 &RETURN_SLOT_LOOKAHEAD_NON_WILD_TYPE_ARGUMENTS_ALT0_POS3,
             )),
-            // PrimitiveType : Star_4 . Layout Alt_13
+            // PrimitiveType : Star_4 . Layout Alt_12
             SlotId(1106) => Some((true, &RETURN_SLOT_LOOKAHEAD_PRIMITIVE_TYPE_ALT0_POS1)),
             // MarkedTypeComponent : Plus_4 . Layout TypeIdentifier Layout Opt_35
             SlotId(1114) => Some((true, &RETURN_SLOT_LOOKAHEAD_MARKED_TYPE_COMPONENT_ALT0_POS1)),
@@ -15469,13 +15480,13 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
             SlotId(1146) => Some((true, &RETURN_SLOT_LOOKAHEAD_TYPE_ARGUMENTS_ALT0_POS3)),
             // TypeArgument : wildCardTypeArgument:Star_4 . Layout "?" Layout Opt_38
             SlotId(1152) => Some((true, &RETURN_SLOT_LOOKAHEAD_TYPE_ARGUMENT_ALT1_POS1)),
-            // ArrayType : Alt_15 . Layout Plus_16
+            // ArrayType : Alt_14 . Layout Plus_16
             SlotId(1158) => Some((true, &RETURN_SLOT_LOOKAHEAD_ARRAY_TYPE_ALT0_POS1)),
             // UnannClassType : Star_31 . Layout TypeIdentifier
             SlotId(1186) => Some((true, &RETURN_SLOT_LOOKAHEAD_UNANN_CLASS_TYPE_ALT0_POS1)),
             // UnannClassType : Plus_41 . Layout MarkedTypeComponent Layout Star_32
             SlotId(1196) => Some((true, &RETURN_SLOT_LOOKAHEAD_UNANN_CLASS_TYPE_ALT2_POS1)),
-            // UnannArrayType : Alt_16 . Layout Plus_16
+            // UnannArrayType : Alt_15 . Layout Plus_16
             SlotId(1202) => Some((true, &RETURN_SLOT_LOOKAHEAD_UNANN_ARRAY_TYPE_ALT0_POS1)),
             // Selector : Opt_15 . Layout Identifier Layout Arguments
             SlotId(1222) => Some((true, &RETURN_SLOT_LOOKAHEAD_SELECTOR_ALT1_POS1)),
@@ -15499,23 +15510,23 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
                 true,
                 &RETURN_SLOT_LOOKAHEAD_CLASS_INSTANCE_CREATION_EXPRESSION_ALT0_POS3,
             )),
-            // ArrayCreationExpression : Alt_17 . Layout Plus_51 Layout Star_13 !>> OpenBracket
+            // ArrayCreationExpression : Alt_16 . Layout Plus_51 Layout Star_13 !>> OpenBracket
             SlotId(1262) => Some((
                 true,
                 &RETURN_SLOT_LOOKAHEAD_ARRAY_CREATION_EXPRESSION_ALT0_POS1,
             )),
-            // ArrayCreationExpression : Alt_18 . Layout Plus_16 Layout ArrayInitializer
+            // ArrayCreationExpression : Alt_17 . Layout Plus_16 Layout ArrayInitializer
             SlotId(1268) => Some((
                 true,
                 &RETURN_SLOT_LOOKAHEAD_ARRAY_CREATION_EXPRESSION_ALT1_POS1,
             )),
-            // ArrayCreationExpression : Alt_18 Layout Plus_16 . Layout ArrayInitializer
+            // ArrayCreationExpression : Alt_17 Layout Plus_16 . Layout ArrayInitializer
             SlotId(1270) => Some((
                 true,
                 &RETURN_SLOT_LOOKAHEAD_ARRAY_CREATION_EXPRESSION_ALT1_POS3,
             )),
             // Lambda(p: i32) : LambdaParameters . Layout "->" Layout r_pr=LambdaBody(p) return r_pr
-            SlotId(2930) => Some((true, &RETURN_SLOT_LOOKAHEAD_LAMBDA_ALT0_POS1)),
+            SlotId(2931) => Some((true, &RETURN_SLOT_LOOKAHEAD_LAMBDA_ALT0_POS1)),
             // LambdaParameters : "(" Layout Opt_39 . Layout ")"
             SlotId(1276) => Some((true, &RETURN_SLOT_LOOKAHEAD_LAMBDA_PARAMETERS_ALT0_POS3)),
             // NormalLambdaParameter : Star_14 . Layout LambdaParameterType Layout VariableDeclaratorId
@@ -15649,41 +15660,41 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
             // Plus_44 : Plus_44 . Layout "," Layout StatementExpression
             SlotId(1859) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_44_ALT0_POS1)),
             // Plus_45 : Plus_45 . Layout "&" Layout ReferenceType
-            SlotId(1890) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_45_ALT0_POS1)),
+            SlotId(1886) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_45_ALT0_POS1)),
             // Plus_46 : Plus_46 . Layout "," Layout ComponentPattern
-            SlotId(1930) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_46_ALT0_POS1)),
+            SlotId(1926) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_46_ALT0_POS1)),
             // Opt_36 : TypeName . Layout "."
-            SlotId(1941) => Some((true, &RETURN_SLOT_LOOKAHEAD_OPT_36_ALT0_POS1)),
+            SlotId(1937) => Some((true, &RETURN_SLOT_LOOKAHEAD_OPT_36_ALT0_POS1)),
             // Plus_47 : Plus_47 . Layout "." Layout Identifier
-            SlotId(1950) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_47_ALT0_POS1)),
+            SlotId(1946) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_47_ALT0_POS1)),
             // Plus_48 : Plus_48 . Layout "." Layout Star_4 Layout TypeIdentifier Layout Opt_35
-            SlotId(1977) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_48_ALT0_POS1)),
+            SlotId(1973) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_48_ALT0_POS1)),
             // Plus_48 : Plus_48 Layout "." Layout Star_4 . Layout TypeIdentifier Layout Opt_35
-            SlotId(1981) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_48_ALT0_POS5)),
+            SlotId(1977) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_48_ALT0_POS5)),
             // Plus_48 : "." Layout Star_4 . Layout TypeIdentifier Layout Opt_35
-            SlotId(1989) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_48_ALT1_POS3)),
+            SlotId(1985) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_48_ALT1_POS3)),
             // Plus_49 : Plus_49 . Layout "." Layout Star_4 Layout Identifier
-            SlotId(1998) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_49_ALT0_POS1)),
+            SlotId(1994) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_49_ALT0_POS1)),
             // Plus_49 : Plus_49 Layout "." Layout Star_4 . Layout Identifier
-            SlotId(2002) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_49_ALT0_POS5)),
+            SlotId(1998) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_49_ALT0_POS5)),
             // Plus_49 : "." Layout Star_4 . Layout Identifier
-            SlotId(2008) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_49_ALT1_POS3)),
+            SlotId(2004) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_49_ALT1_POS3)),
             // Plus_50 : Plus_50 . Layout "," Layout TypeArgument
-            SlotId(2018) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_50_ALT0_POS1)),
+            SlotId(2014) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_50_ALT0_POS1)),
             // Plus_51 : Plus_51 . Layout Star_4 Layout "[" Layout Expression(0) Layout "]"
-            SlotId(2047) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_51_ALT0_POS1)),
+            SlotId(2043) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_51_ALT0_POS1)),
             // Plus_51 : Plus_51 Layout Star_4 . Layout "[" Layout Expression(0) Layout "]"
-            SlotId(2049) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_51_ALT0_POS3)),
+            SlotId(2045) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_51_ALT0_POS3)),
             // Plus_51 : Plus_51 Layout Star_4 Layout "[" Layout Expression(0) . Layout "]"
-            SlotId(2053) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_51_ALT0_POS7)),
+            SlotId(2049) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_51_ALT0_POS7)),
             // Plus_51 : Star_4 . Layout "[" Layout Expression(0) Layout "]"
-            SlotId(2057) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_51_ALT1_POS1)),
+            SlotId(2053) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_51_ALT1_POS1)),
             // Plus_51 : Star_4 Layout "[" Layout Expression(0) . Layout "]"
-            SlotId(2061) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_51_ALT1_POS5)),
+            SlotId(2057) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_51_ALT1_POS5)),
             // Plus_52 : Plus_52 . Layout "," Layout NormalLambdaParameter
-            SlotId(2072) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_52_ALT0_POS1)),
+            SlotId(2068) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_52_ALT0_POS1)),
             // Plus_53 : Plus_53 . Layout "," Layout ConciseLambdaParameter
-            SlotId(2080) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_53_ALT0_POS1)),
+            SlotId(2076) => Some((true, &RETURN_SLOT_LOOKAHEAD_PLUS_53_ALT0_POS1)),
             _ => None,
         };
         if let Some(failure) = self.post_conditions(return_slot, left_extent, right_extent) {
@@ -17251,7 +17262,7 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         };
         // If there is already a GSS node for this call, add an edge.
         if let Some(existing_gss_node_id) = self.get_gss_node_expression(i, p) {
-            record!(self, GSSNodeFound, NonterminalId(419), i);
+            record!(self, GSSNodeFound, NonterminalId(418), i);
             self.add_edge_to_existing_gss_node(
                 existing_gss_node_id,
                 gss_node_id,
@@ -17263,14 +17274,14 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         }
         let alternatives = self.predict(&PREDICTION_EXPRESSION, i);
         if !alternatives.is_empty() {
-            record!(self, GSSNodeNotFound, NonterminalId(419), i);
-            let new_gss_node_id = self.new_gss_node(NonterminalId(419), i);
+            record!(self, GSSNodeNotFound, NonterminalId(418), i);
+            let new_gss_node_id = self.new_gss_node(NonterminalId(418), i);
             self.add_gss_edge(new_gss_node_id, gss_node_id, sppf_node_id, return_slot, env);
             let arena = self.vec_arena;
             let (env_id, env) = self.new_env();
             env.bind(BINDING_P, p, arena);
             self.add_first_descriptors(
-                NonterminalId(419),
+                NonterminalId(418),
                 i,
                 new_gss_node_id,
                 Some(env_id),
@@ -17307,7 +17318,7 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         };
         // If there is already a GSS node for this call, add an edge.
         if let Some(existing_gss_node_id) = self.get_gss_node_lambda(i, p) {
-            record!(self, GSSNodeFound, NonterminalId(420), i);
+            record!(self, GSSNodeFound, NonterminalId(419), i);
             self.add_edge_to_existing_gss_node(
                 existing_gss_node_id,
                 gss_node_id,
@@ -17319,14 +17330,14 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         }
         let alternatives = self.predict(&PREDICTION_LAMBDA, i);
         if !alternatives.is_empty() {
-            record!(self, GSSNodeNotFound, NonterminalId(420), i);
-            let new_gss_node_id = self.new_gss_node(NonterminalId(420), i);
+            record!(self, GSSNodeNotFound, NonterminalId(419), i);
+            let new_gss_node_id = self.new_gss_node(NonterminalId(419), i);
             self.add_gss_edge(new_gss_node_id, gss_node_id, sppf_node_id, return_slot, env);
             let arena = self.vec_arena;
             let (env_id, env) = self.new_env();
             env.bind(BINDING_P, p, arena);
             self.add_first_descriptors(
-                NonterminalId(420),
+                NonterminalId(419),
                 i,
                 new_gss_node_id,
                 Some(env_id),
@@ -17363,7 +17374,7 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         };
         // If there is already a GSS node for this call, add an edge.
         if let Some(existing_gss_node_id) = self.get_gss_node_lambda_body(i, p) {
-            record!(self, GSSNodeFound, NonterminalId(421), i);
+            record!(self, GSSNodeFound, NonterminalId(420), i);
             self.add_edge_to_existing_gss_node(
                 existing_gss_node_id,
                 gss_node_id,
@@ -17375,14 +17386,14 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         }
         let alternatives = self.predict(&PREDICTION_LAMBDA_BODY, i);
         if !alternatives.is_empty() {
-            record!(self, GSSNodeNotFound, NonterminalId(421), i);
-            let new_gss_node_id = self.new_gss_node(NonterminalId(421), i);
+            record!(self, GSSNodeNotFound, NonterminalId(420), i);
+            let new_gss_node_id = self.new_gss_node(NonterminalId(420), i);
             self.add_gss_edge(new_gss_node_id, gss_node_id, sppf_node_id, return_slot, env);
             let arena = self.vec_arena;
             let (env_id, env) = self.new_env();
             env.bind(BINDING_P, p, arena);
             self.add_first_descriptors(
-                NonterminalId(421),
+                NonterminalId(420),
                 i,
                 new_gss_node_id,
                 Some(env_id),
@@ -18118,36 +18129,36 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         }
     }
     #[inline(never)]
-    fn ll1_parse_alt_3(
+    fn ll1_parse_alt_2(
         &mut self,
         i: u32,
         failure_context: Option<SlotId>,
     ) -> Option<(u32, SPPFNodeId)> {
         #[cfg(feature = "instrument")]
-        self.ll1_call_log.push((NonterminalId(247), i));
-        let result = self.ll1_body_alt_3(i);
+        self.ll1_call_log.push((NonterminalId(246), i));
+        let result = self.ll1_body_alt_2(i);
         if result.is_none() {
             if let Some(slot_id) = failure_context {
                 self.add_failure(
                     i,
                     slot_id,
                     None,
-                    GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_3),
+                    GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_2),
                 );
             }
         }
         result
     }
     #[inline(always)]
-    fn ll1_body_alt_3(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
-        let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_3.terminals, i)?;
+    fn ll1_body_alt_2(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
+        let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_2.terminals, i)?;
         match matched {
             TerminalId(131) => {
                 let mut j = i;
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(131), start, SlotId(1874), None)?;
+                        self.match_terminal(TerminalId(131), start, SlotId(1870), None)?;
                     j = end;
                     node
                 };
@@ -18156,8 +18167,8 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(247),
-                        return_slot: SlotId(1874),
+                        nonterminal_id: NonterminalId(246),
+                        return_slot: SlotId(1870),
                         span: Span {
                             left_extent,
                             right_extent: j,
@@ -18172,7 +18183,7 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(132), start, SlotId(1876), None)?;
+                        self.match_terminal(TerminalId(132), start, SlotId(1872), None)?;
                     j = end;
                     node
                 };
@@ -18181,8 +18192,86 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(247),
-                        return_slot: SlotId(1876),
+                        nonterminal_id: NonterminalId(246),
+                        return_slot: SlotId(1872),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            _ => unreachable!("LL(1) dispatch covers every terminal in FIRST_SET"),
+        }
+    }
+    #[inline(never)]
+    fn ll1_parse_alt_4(
+        &mut self,
+        i: u32,
+        failure_context: Option<SlotId>,
+    ) -> Option<(u32, SPPFNodeId)> {
+        #[cfg(feature = "instrument")]
+        self.ll1_call_log.push((NonterminalId(248), i));
+        let result = self.ll1_body_alt_4(i);
+        if result.is_none() {
+            if let Some(slot_id) = failure_context {
+                self.add_failure(
+                    i,
+                    slot_id,
+                    None,
+                    GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_4),
+                );
+            }
+        }
+        result
+    }
+    #[inline(always)]
+    fn ll1_body_alt_4(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
+        let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_4.terminals, i)?;
+        match matched {
+            TerminalId(135) => {
+                let mut j = i;
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(135), start, SlotId(1882), None)?;
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(248),
+                        return_slot: SlotId(1882),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            TerminalId(136) => {
+                let mut j = i;
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(136), start, SlotId(1884), None)?;
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(248),
+                        return_slot: SlotId(1884),
                         span: Span {
                             left_extent,
                             right_extent: j,
@@ -18202,7 +18291,7 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         failure_context: Option<SlotId>,
     ) -> Option<(u32, SPPFNodeId)> {
         #[cfg(feature = "instrument")]
-        self.ll1_call_log.push((NonterminalId(249), i));
+        self.ll1_call_log.push((NonterminalId(250), i));
         let result = self.ll1_body_alt_5(i);
         if result.is_none() {
             if let Some(slot_id) = failure_context {
@@ -18220,12 +18309,12 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
     fn ll1_body_alt_5(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
         let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_5.terminals, i)?;
         match matched {
-            TerminalId(135) => {
+            TerminalId(73) => {
                 let mut j = i;
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(135), start, SlotId(1886), None)?;
+                        self.match_terminal(TerminalId(73), start, SlotId(1894), None)?;
                     j = end;
                     node
                 };
@@ -18234,8 +18323,8 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(249),
-                        return_slot: SlotId(1886),
+                        nonterminal_id: NonterminalId(250),
+                        return_slot: SlotId(1894),
                         span: Span {
                             left_extent,
                             right_extent: j,
@@ -18245,12 +18334,12 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                     }),
                 ))
             }
-            TerminalId(136) => {
+            TerminalId(137) => {
                 let mut j = i;
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(136), start, SlotId(1888), None)?;
+                        self.match_terminal(TerminalId(137), start, SlotId(1896), None)?;
                     j = end;
                     node
                 };
@@ -18259,8 +18348,33 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(249),
-                        return_slot: SlotId(1888),
+                        nonterminal_id: NonterminalId(250),
+                        return_slot: SlotId(1896),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            TerminalId(138) => {
+                let mut j = i;
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(138), start, SlotId(1898), None)?;
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(250),
+                        return_slot: SlotId(1898),
                         span: Span {
                             left_extent,
                             right_extent: j,
@@ -18298,37 +18412,12 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
     fn ll1_body_alt_6(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
         let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_6.terminals, i)?;
         match matched {
-            TerminalId(73) => {
+            TerminalId(133) => {
                 let mut j = i;
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(73), start, SlotId(1898), None)?;
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(251),
-                        return_slot: SlotId(1898),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            TerminalId(137) => {
-                let mut j = i;
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(137), start, SlotId(1900), None)?;
+                        self.match_terminal(TerminalId(133), start, SlotId(1900), None)?;
                     j = end;
                     node
                 };
@@ -18348,12 +18437,12 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                     }),
                 ))
             }
-            TerminalId(138) => {
+            TerminalId(134) => {
                 let mut j = i;
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(138), start, SlotId(1902), None)?;
+                        self.match_terminal(TerminalId(134), start, SlotId(1902), None)?;
                     j = end;
                     node
                 };
@@ -18377,114 +18466,36 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         }
     }
     #[inline(never)]
-    fn ll1_parse_alt_7(
+    fn ll1_parse_alt_10(
         &mut self,
         i: u32,
         failure_context: Option<SlotId>,
     ) -> Option<(u32, SPPFNodeId)> {
         #[cfg(feature = "instrument")]
-        self.ll1_call_log.push((NonterminalId(252), i));
-        let result = self.ll1_body_alt_7(i);
+        self.ll1_call_log.push((NonterminalId(255), i));
+        let result = self.ll1_body_alt_10(i);
         if result.is_none() {
             if let Some(slot_id) = failure_context {
                 self.add_failure(
                     i,
                     slot_id,
                     None,
-                    GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_7),
+                    GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_10),
                 );
             }
         }
         result
     }
     #[inline(always)]
-    fn ll1_body_alt_7(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
-        let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_7.terminals, i)?;
-        match matched {
-            TerminalId(133) => {
-                let mut j = i;
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(133), start, SlotId(1904), None)?;
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(252),
-                        return_slot: SlotId(1904),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            TerminalId(134) => {
-                let mut j = i;
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(134), start, SlotId(1906), None)?;
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(252),
-                        return_slot: SlotId(1906),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            _ => unreachable!("LL(1) dispatch covers every terminal in FIRST_SET"),
-        }
-    }
-    #[inline(never)]
-    fn ll1_parse_alt_11(
-        &mut self,
-        i: u32,
-        failure_context: Option<SlotId>,
-    ) -> Option<(u32, SPPFNodeId)> {
-        #[cfg(feature = "instrument")]
-        self.ll1_call_log.push((NonterminalId(256), i));
-        let result = self.ll1_body_alt_11(i);
-        if result.is_none() {
-            if let Some(slot_id) = failure_context {
-                self.add_failure(
-                    i,
-                    slot_id,
-                    None,
-                    GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_11),
-                );
-            }
-        }
-        result
-    }
-    #[inline(always)]
-    fn ll1_body_alt_11(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
-        let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_11.terminals, i)?;
+    fn ll1_body_alt_10(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
+        let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_10.terminals, i)?;
         match matched {
             TerminalId(145) => {
                 let mut j = i;
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(145), start, SlotId(1926), None)?;
+                        self.match_terminal(TerminalId(145), start, SlotId(1922), None)?;
                     j = end;
                     node
                 };
@@ -18493,8 +18504,8 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(256),
-                        return_slot: SlotId(1926),
+                        nonterminal_id: NonterminalId(255),
+                        return_slot: SlotId(1922),
                         span: Span {
                             left_extent,
                             right_extent: j,
@@ -18509,7 +18520,7 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(146), start, SlotId(1928), None)?;
+                        self.match_terminal(TerminalId(146), start, SlotId(1924), None)?;
                     j = end;
                     node
                 };
@@ -18518,8 +18529,292 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(256),
-                        return_slot: SlotId(1928),
+                        nonterminal_id: NonterminalId(255),
+                        return_slot: SlotId(1924),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            _ => unreachable!("LL(1) dispatch covers every terminal in FIRST_SET"),
+        }
+    }
+    #[inline(never)]
+    fn ll1_parse_alt_12(
+        &mut self,
+        i: u32,
+        failure_context: Option<SlotId>,
+    ) -> Option<(u32, SPPFNodeId)> {
+        #[cfg(feature = "instrument")]
+        self.ll1_call_log.push((NonterminalId(262), i));
+        let result = self.ll1_body_alt_12(i);
+        if result.is_none() {
+            if let Some(slot_id) = failure_context {
+                self.add_failure(
+                    i,
+                    slot_id,
+                    None,
+                    GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_12),
+                );
+            }
+        }
+        result
+    }
+    #[inline(always)]
+    fn ll1_body_alt_12(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
+        let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_12.terminals, i)?;
+        match matched {
+            TerminalId(151) => {
+                let mut j = i;
+                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
+                    return None;
+                }
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(151), start, SlotId(1957), None)?;
+                    if let Some(failure) = self.post_conditions(SlotId(1957), start, end) {
+                        self.add_failure(end, SlotId(1957), None, failure);
+                        return None;
+                    }
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(262),
+                        return_slot: SlotId(1957),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            TerminalId(152) => {
+                let mut j = i;
+                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
+                    return None;
+                }
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(152), start, SlotId(1959), None)?;
+                    if let Some(failure) = self.post_conditions(SlotId(1959), start, end) {
+                        self.add_failure(end, SlotId(1959), None, failure);
+                        return None;
+                    }
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(262),
+                        return_slot: SlotId(1959),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            TerminalId(153) => {
+                let mut j = i;
+                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
+                    return None;
+                }
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(153), start, SlotId(1961), None)?;
+                    if let Some(failure) = self.post_conditions(SlotId(1961), start, end) {
+                        self.add_failure(end, SlotId(1961), None, failure);
+                        return None;
+                    }
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(262),
+                        return_slot: SlotId(1961),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            TerminalId(154) => {
+                let mut j = i;
+                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
+                    return None;
+                }
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(154), start, SlotId(1963), None)?;
+                    if let Some(failure) = self.post_conditions(SlotId(1963), start, end) {
+                        self.add_failure(end, SlotId(1963), None, failure);
+                        return None;
+                    }
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(262),
+                        return_slot: SlotId(1963),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            TerminalId(155) => {
+                let mut j = i;
+                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
+                    return None;
+                }
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(155), start, SlotId(1965), None)?;
+                    if let Some(failure) = self.post_conditions(SlotId(1965), start, end) {
+                        self.add_failure(end, SlotId(1965), None, failure);
+                        return None;
+                    }
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(262),
+                        return_slot: SlotId(1965),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            TerminalId(156) => {
+                let mut j = i;
+                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
+                    return None;
+                }
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(156), start, SlotId(1967), None)?;
+                    if let Some(failure) = self.post_conditions(SlotId(1967), start, end) {
+                        self.add_failure(end, SlotId(1967), None, failure);
+                        return None;
+                    }
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(262),
+                        return_slot: SlotId(1967),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            TerminalId(157) => {
+                let mut j = i;
+                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
+                    return None;
+                }
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(157), start, SlotId(1969), None)?;
+                    if let Some(failure) = self.post_conditions(SlotId(1969), start, end) {
+                        self.add_failure(end, SlotId(1969), None, failure);
+                        return None;
+                    }
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(262),
+                        return_slot: SlotId(1969),
+                        span: Span {
+                            left_extent,
+                            right_extent: j,
+                        },
+                        child: current,
+                        ambiguous: false,
+                    }),
+                ))
+            }
+            TerminalId(158) => {
+                let mut j = i;
+                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
+                    return None;
+                }
+                let right_child = {
+                    let start = j;
+                    let (end, node) =
+                        self.match_terminal(TerminalId(158), start, SlotId(1971), None)?;
+                    if let Some(failure) = self.post_conditions(SlotId(1971), start, end) {
+                        self.add_failure(end, SlotId(1971), None, failure);
+                        return None;
+                    }
+                    j = end;
+                    node
+                };
+                let left_extent = i;
+                let current = right_child;
+                Some((
+                    j,
+                    self.add_nonterminal_node(NonterminalNode {
+                        nonterminal_id: NonterminalId(262),
+                        return_slot: SlotId(1971),
                         span: Span {
                             left_extent,
                             right_extent: j,
@@ -18539,7 +18834,7 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         failure_context: Option<SlotId>,
     ) -> Option<(u32, SPPFNodeId)> {
         #[cfg(feature = "instrument")]
-        self.ll1_call_log.push((NonterminalId(263), i));
+        self.ll1_call_log.push((NonterminalId(269), i));
         let result = self.ll1_body_alt_13(i);
         if result.is_none() {
             if let Some(slot_id) = failure_context {
@@ -18557,290 +18852,6 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
     fn ll1_body_alt_13(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
         let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_13.terminals, i)?;
         match matched {
-            TerminalId(151) => {
-                let mut j = i;
-                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
-                    return None;
-                }
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(151), start, SlotId(1961), None)?;
-                    if let Some(failure) = self.post_conditions(SlotId(1961), start, end) {
-                        self.add_failure(end, SlotId(1961), None, failure);
-                        return None;
-                    }
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(263),
-                        return_slot: SlotId(1961),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            TerminalId(152) => {
-                let mut j = i;
-                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
-                    return None;
-                }
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(152), start, SlotId(1963), None)?;
-                    if let Some(failure) = self.post_conditions(SlotId(1963), start, end) {
-                        self.add_failure(end, SlotId(1963), None, failure);
-                        return None;
-                    }
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(263),
-                        return_slot: SlotId(1963),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            TerminalId(153) => {
-                let mut j = i;
-                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
-                    return None;
-                }
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(153), start, SlotId(1965), None)?;
-                    if let Some(failure) = self.post_conditions(SlotId(1965), start, end) {
-                        self.add_failure(end, SlotId(1965), None, failure);
-                        return None;
-                    }
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(263),
-                        return_slot: SlotId(1965),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            TerminalId(154) => {
-                let mut j = i;
-                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
-                    return None;
-                }
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(154), start, SlotId(1967), None)?;
-                    if let Some(failure) = self.post_conditions(SlotId(1967), start, end) {
-                        self.add_failure(end, SlotId(1967), None, failure);
-                        return None;
-                    }
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(263),
-                        return_slot: SlotId(1967),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            TerminalId(155) => {
-                let mut j = i;
-                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
-                    return None;
-                }
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(155), start, SlotId(1969), None)?;
-                    if let Some(failure) = self.post_conditions(SlotId(1969), start, end) {
-                        self.add_failure(end, SlotId(1969), None, failure);
-                        return None;
-                    }
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(263),
-                        return_slot: SlotId(1969),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            TerminalId(156) => {
-                let mut j = i;
-                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
-                    return None;
-                }
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(156), start, SlotId(1971), None)?;
-                    if let Some(failure) = self.post_conditions(SlotId(1971), start, end) {
-                        self.add_failure(end, SlotId(1971), None, failure);
-                        return None;
-                    }
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(263),
-                        return_slot: SlotId(1971),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            TerminalId(157) => {
-                let mut j = i;
-                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
-                    return None;
-                }
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(157), start, SlotId(1973), None)?;
-                    if let Some(failure) = self.post_conditions(SlotId(1973), start, end) {
-                        self.add_failure(end, SlotId(1973), None, failure);
-                        return None;
-                    }
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(263),
-                        return_slot: SlotId(1973),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            TerminalId(158) => {
-                let mut j = i;
-                if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
-                    return None;
-                }
-                let right_child = {
-                    let start = j;
-                    let (end, node) =
-                        self.match_terminal(TerminalId(158), start, SlotId(1975), None)?;
-                    if let Some(failure) = self.post_conditions(SlotId(1975), start, end) {
-                        self.add_failure(end, SlotId(1975), None, failure);
-                        return None;
-                    }
-                    j = end;
-                    node
-                };
-                let left_extent = i;
-                let current = right_child;
-                Some((
-                    j,
-                    self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(263),
-                        return_slot: SlotId(1975),
-                        span: Span {
-                            left_extent,
-                            right_extent: j,
-                        },
-                        child: current,
-                        ambiguous: false,
-                    }),
-                ))
-            }
-            _ => unreachable!("LL(1) dispatch covers every terminal in FIRST_SET"),
-        }
-    }
-    #[inline(never)]
-    fn ll1_parse_alt_14(
-        &mut self,
-        i: u32,
-        failure_context: Option<SlotId>,
-    ) -> Option<(u32, SPPFNodeId)> {
-        #[cfg(feature = "instrument")]
-        self.ll1_call_log.push((NonterminalId(270), i));
-        let result = self.ll1_body_alt_14(i);
-        if result.is_none() {
-            if let Some(slot_id) = failure_context {
-                self.add_failure(
-                    i,
-                    slot_id,
-                    None,
-                    GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_14),
-                );
-            }
-        }
-        result
-    }
-    #[inline(always)]
-    fn ll1_body_alt_14(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
-        let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_14.terminals, i)?;
-        match matched {
             TerminalId(75) => {
                 let mut j = i;
                 if !(j == 0 || self.scanner.match_token(TerminalId(159), j - 1).is_none()) {
@@ -18849,9 +18860,9 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(75), start, SlotId(2026), None)?;
-                    if let Some(failure) = self.post_conditions(SlotId(2026), start, end) {
-                        self.add_failure(end, SlotId(2026), None, failure);
+                        self.match_terminal(TerminalId(75), start, SlotId(2022), None)?;
+                    if let Some(failure) = self.post_conditions(SlotId(2022), start, end) {
+                        self.add_failure(end, SlotId(2022), None, failure);
                         return None;
                     }
                     j = end;
@@ -18862,8 +18873,8 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(270),
-                        return_slot: SlotId(2026),
+                        nonterminal_id: NonterminalId(269),
+                        return_slot: SlotId(2022),
                         span: Span {
                             left_extent,
                             right_extent: j,
@@ -18881,9 +18892,9 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(90), start, SlotId(2028), None)?;
-                    if let Some(failure) = self.post_conditions(SlotId(2028), start, end) {
-                        self.add_failure(end, SlotId(2028), None, failure);
+                        self.match_terminal(TerminalId(90), start, SlotId(2024), None)?;
+                    if let Some(failure) = self.post_conditions(SlotId(2024), start, end) {
+                        self.add_failure(end, SlotId(2024), None, failure);
                         return None;
                     }
                     j = end;
@@ -18894,8 +18905,8 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(270),
-                        return_slot: SlotId(2028),
+                        nonterminal_id: NonterminalId(269),
+                        return_slot: SlotId(2024),
                         span: Span {
                             left_extent,
                             right_extent: j,
@@ -18909,36 +18920,36 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         }
     }
     #[inline(always)]
-    fn ll1_parse_alt_19(
+    fn ll1_parse_alt_18(
         &mut self,
         i: u32,
         failure_context: Option<SlotId>,
     ) -> Option<(u32, SPPFNodeId)> {
         #[cfg(feature = "instrument")]
-        self.ll1_call_log.push((NonterminalId(280), i));
-        let result = self.ll1_body_alt_19(i);
+        self.ll1_call_log.push((NonterminalId(279), i));
+        let result = self.ll1_body_alt_18(i);
         if result.is_none() {
             if let Some(slot_id) = failure_context {
                 self.add_failure(
                     i,
                     slot_id,
                     None,
-                    GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_19),
+                    GLLFailureKind::UnexpectedToken(&FIRST_SET_ALT_18),
                 );
             }
         }
         result
     }
     #[inline(always)]
-    fn ll1_body_alt_19(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
-        let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_19.terminals, i)?;
+    fn ll1_body_alt_18(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
+        let (matched, _) = self.scanner.longest_match(FIRST_SET_ALT_18.terminals, i)?;
         match matched {
             TerminalId(50) => {
                 let mut j = i;
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(50), start, SlotId(2088), None)?;
+                        self.match_terminal(TerminalId(50), start, SlotId(2084), None)?;
                     j = end;
                     node
                 };
@@ -18947,8 +18958,8 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(280),
-                        return_slot: SlotId(2088),
+                        nonterminal_id: NonterminalId(279),
+                        return_slot: SlotId(2084),
                         span: Span {
                             left_extent,
                             right_extent: j,
@@ -18963,7 +18974,7 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 let right_child = {
                     let start = j;
                     let (end, node) =
-                        self.match_terminal(TerminalId(51), start, SlotId(2090), None)?;
+                        self.match_terminal(TerminalId(51), start, SlotId(2086), None)?;
                     j = end;
                     node
                 };
@@ -18972,8 +18983,8 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(280),
-                        return_slot: SlotId(2090),
+                        nonterminal_id: NonterminalId(279),
+                        return_slot: SlotId(2086),
                         span: Span {
                             left_extent,
                             right_extent: j,
@@ -18993,7 +19004,7 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         failure_context: Option<SlotId>,
     ) -> Option<(u32, SPPFNodeId)> {
         #[cfg(feature = "instrument")]
-        self.ll1_call_log.push((NonterminalId(281), i));
+        self.ll1_call_log.push((NonterminalId(280), i));
         let result = self.ll1_body_plus_54(i);
         if result.is_none() {
             if let Some(slot_id) = failure_context {
@@ -19010,12 +19021,12 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
     #[inline(always)]
     fn ll1_body_plus_54(&mut self, i: u32) -> Option<(u32, SPPFNodeId)> {
         let left_extent = i;
-        let (base_pos_0, base_node_0) = self.ll1_parse_alt_19(i, None)?;
+        let (base_pos_0, base_node_0) = self.ll1_parse_alt_18(i, None)?;
         let mut current = base_node_0;
         let mut j = base_pos_0;
         current = self.add_nonterminal_node(NonterminalNode {
-            nonterminal_id: NonterminalId(281),
-            return_slot: SlotId(2095),
+            nonterminal_id: NonterminalId(280),
+            return_slot: SlotId(2091),
             span: Span {
                 left_extent,
                 right_extent: j,
@@ -19025,20 +19036,20 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         });
         #[allow(clippy::while_let_loop)]
         loop {
-            let Some((pos_0, node_0)) = self.ll1_parse_alt_19(j, None) else {
+            let Some((pos_0, node_0)) = self.ll1_parse_alt_18(j, None) else {
                 break;
             };
             j = pos_0;
             current = self.create_intermediate_node_ll1(
-                SlotId(2093),
+                SlotId(2089),
                 left_extent,
                 pos_0,
                 current,
                 node_0,
             );
             current = self.add_nonterminal_node(NonterminalNode {
-                nonterminal_id: NonterminalId(281),
-                return_slot: SlotId(2093),
+                nonterminal_id: NonterminalId(280),
+                return_slot: SlotId(2089),
                 span: Span {
                     left_extent,
                     right_extent: j,
@@ -19056,15 +19067,15 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
         _failure_context: Option<SlotId>,
     ) -> Option<(u32, SPPFNodeId)> {
         #[cfg(feature = "instrument")]
-        self.ll1_call_log.push((NonterminalId(282), i));
+        self.ll1_call_log.push((NonterminalId(281), i));
         let Some((matched, _)) = self.scanner.longest_match(FIRST_SET_STAR_34.terminals, i) else {
             return {
                 let epsilon_node_id = self.get_or_create_epsilon_node(i);
                 Some((
                     i,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(282),
-                        return_slot: SlotId(2098),
+                        nonterminal_id: NonterminalId(281),
+                        return_slot: SlotId(2094),
                         span: Span {
                             left_extent: i,
                             right_extent: i,
@@ -19080,7 +19091,7 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 let mut j = i;
                 let right_child = {
                     let start = j;
-                    let (end, node) = self.ll1_parse_plus_54(start, Some(SlotId(2097)))?;
+                    let (end, node) = self.ll1_parse_plus_54(start, Some(SlotId(2093)))?;
                     j = end;
                     node
                 };
@@ -19089,8 +19100,8 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
                 Some((
                     j,
                     self.add_nonterminal_node(NonterminalNode {
-                        nonterminal_id: NonterminalId(282),
-                        return_slot: SlotId(2097),
+                        nonterminal_id: NonterminalId(281),
+                        return_slot: SlotId(2093),
                         span: Span {
                             left_extent,
                             right_extent: j,

@@ -1014,28 +1014,26 @@ pub enum ParseTree<'a> {
     Plus44(&'a Plus44<'a>),
     // TypeArguments?
     Opt35(&'a Opt35<'a>),
-    // (ClassInstanceCreationExpression | ArrayCreationExpression)
-    Alt2(&'a Alt2<'a>),
     // ("++" | "--")
-    Alt3(&'a Alt3<'a>),
+    Alt2(&'a Alt2<'a>),
     // ("+" | "-" | "++" | "--")
-    Alt4(&'a Alt4<'a>),
+    Alt3(&'a Alt3<'a>),
     // ("!" | "~")
-    Alt5(&'a Alt5<'a>),
+    Alt4(&'a Alt4<'a>),
     // {ReferenceType "&"}+
     Plus45(&'a Plus45<'a>),
     // ("*" | "/" | "%")
-    Alt6(&'a Alt6<'a>),
+    Alt5(&'a Alt5<'a>),
     // ("+" | "-")
-    Alt7(&'a Alt7<'a>),
+    Alt6(&'a Alt6<'a>),
     // ("<<" | ">>" | ">>>")
-    Alt8(&'a Alt8<'a>),
+    Alt7(&'a Alt7<'a>),
     // ("<" | ">" | "<=" | ">=")
-    Alt9(&'a Alt9<'a>),
+    Alt8(&'a Alt8<'a>),
     // (ReferenceType | Pattern)
-    Alt10(&'a Alt10<'a>),
+    Alt9(&'a Alt9<'a>),
     // ("==" | "!=")
-    Alt11(&'a Alt11<'a>),
+    Alt10(&'a Alt10<'a>),
     // {ComponentPattern ","}+
     Plus46(&'a Plus46<'a>),
     // {ComponentPattern ","}*
@@ -1043,13 +1041,13 @@ pub enum ParseTree<'a> {
     // (TypeName ".")?
     Opt36(&'a Opt36<'a>),
     // (Type | "void")
-    Alt12(&'a Alt12<'a>),
+    Alt11(&'a Alt11<'a>),
     // {Identifier "."}+
     Plus47(&'a Plus47<'a>),
     // (Identifier ".")*
     Star31(&'a Star31<'a>),
     // ("byte" | "short" | "char" | "int" | "long" | "float" | "double" | "boolean")
-    Alt13(&'a Alt13<'a>),
+    Alt12(&'a Alt12<'a>),
     // ("." Annotation* TypeIdentifier TypeArguments?)+
     Plus48(&'a Plus48<'a>),
     // ("." Annotation* TypeIdentifier TypeArguments?)*
@@ -1063,19 +1061,19 @@ pub enum ParseTree<'a> {
     // {TypeArgument ","}+
     Plus50(&'a Plus50<'a>),
     // ("extends" | "super")
-    Alt14(&'a Alt14<'a>),
+    Alt13(&'a Alt13<'a>),
     // (("extends" | "super") ReferenceType)?
     Opt38(&'a Opt38<'a>),
     // (ClassType | PrimitiveType)
-    Alt15(&'a Alt15<'a>),
+    Alt14(&'a Alt14<'a>),
     // (UnannClassType | UnannPrimitiveType)
-    Alt16(&'a Alt16<'a>),
+    Alt15(&'a Alt15<'a>),
     // (PrimitiveType | ReferenceType)
-    Alt17(&'a Alt17<'a>),
+    Alt16(&'a Alt16<'a>),
     // (Annotation* "[" Expression "]")+
     Plus51(&'a Plus51<'a>),
     // (PrimitiveType | ClassType)
-    Alt18(&'a Alt18<'a>),
+    Alt17(&'a Alt17<'a>),
     // LambdaParameterList?
     Opt39(&'a Opt39<'a>),
     // {NormalLambdaParameter ","}+
@@ -1083,7 +1081,7 @@ pub enum ParseTree<'a> {
     // {ConciseLambdaParameter ","}+
     Plus53(&'a Plus53<'a>),
     // (WhiteSpace | Comment)
-    Alt19(&'a Alt19<'a>),
+    Alt18(&'a Alt18<'a>),
     // (WhiteSpace | Comment)+
     Plus54(&'a Plus54<'a>),
     // (WhiteSpace | Comment)*
@@ -1347,42 +1345,59 @@ impl<'a> ParseTree<'a> {
             ParseTree::Alt2(node) => node.display_name(),
             ParseTree::Alt3(node) => node.display_name(),
             ParseTree::Alt4(node) => node.display_name(),
-            ParseTree::Alt5(node) => node.display_name(),
             ParseTree::Plus45(node) => node.display_name(),
+            ParseTree::Alt5(node) => node.display_name(),
             ParseTree::Alt6(node) => node.display_name(),
             ParseTree::Alt7(node) => node.display_name(),
             ParseTree::Alt8(node) => node.display_name(),
             ParseTree::Alt9(node) => node.display_name(),
             ParseTree::Alt10(node) => node.display_name(),
-            ParseTree::Alt11(node) => node.display_name(),
             ParseTree::Plus46(node) => node.display_name(),
             ParseTree::Star30(node) => node.display_name(),
             ParseTree::Opt36(node) => node.display_name(),
-            ParseTree::Alt12(node) => node.display_name(),
+            ParseTree::Alt11(node) => node.display_name(),
             ParseTree::Plus47(node) => node.display_name(),
             ParseTree::Star31(node) => node.display_name(),
-            ParseTree::Alt13(node) => node.display_name(),
+            ParseTree::Alt12(node) => node.display_name(),
             ParseTree::Plus48(node) => node.display_name(),
             ParseTree::Star32(node) => node.display_name(),
             ParseTree::Plus49(node) => node.display_name(),
             ParseTree::Star33(node) => node.display_name(),
             ParseTree::Opt37(node) => node.display_name(),
             ParseTree::Plus50(node) => node.display_name(),
-            ParseTree::Alt14(node) => node.display_name(),
+            ParseTree::Alt13(node) => node.display_name(),
             ParseTree::Opt38(node) => node.display_name(),
+            ParseTree::Alt14(node) => node.display_name(),
             ParseTree::Alt15(node) => node.display_name(),
             ParseTree::Alt16(node) => node.display_name(),
-            ParseTree::Alt17(node) => node.display_name(),
             ParseTree::Plus51(node) => node.display_name(),
-            ParseTree::Alt18(node) => node.display_name(),
+            ParseTree::Alt17(node) => node.display_name(),
             ParseTree::Opt39(node) => node.display_name(),
             ParseTree::Plus52(node) => node.display_name(),
             ParseTree::Plus53(node) => node.display_name(),
-            ParseTree::Alt19(node) => node.display_name(),
+            ParseTree::Alt18(node) => node.display_name(),
             ParseTree::Plus54(node) => node.display_name(),
             ParseTree::Star34(node) => node.display_name(),
             ParseTree::Start(start) => start.display_name(),
             ParseTree::Token(token) => token.kind.name(),
+        }
+    }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            ParseTree::ModuleDirective(node) => node.alternative_label(),
+            ParseTree::ImportDeclaration(node) => node.alternative_label(),
+            ParseTree::Statement(node) => node.alternative_label(),
+            ParseTree::SwitchBlock(node) => node.alternative_label(),
+            ParseTree::SwitchRule(node) => node.alternative_label(),
+            ParseTree::SwitchLabel(node) => node.alternative_label(),
+            ParseTree::CaseConstant(node) => node.alternative_label(),
+            ParseTree::ForControl(node) => node.alternative_label(),
+            ParseTree::Expression(node) => node.alternative_label(),
+            ParseTree::Primary(node) => node.alternative_label(),
+            ParseTree::TypeArgument(node) => node.alternative_label(),
+            ParseTree::Literal(node) => node.alternative_label(),
+            ParseTree::Selector(node) => node.alternative_label(),
+            _ => None,
         }
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
@@ -1639,38 +1654,37 @@ impl<'a> ParseTree<'a> {
             ParseTree::Alt2(node) => node.child(index),
             ParseTree::Alt3(node) => node.child(index),
             ParseTree::Alt4(node) => node.child(index),
-            ParseTree::Alt5(node) => node.child(index),
             ParseTree::Plus45(node) => node.child(index),
+            ParseTree::Alt5(node) => node.child(index),
             ParseTree::Alt6(node) => node.child(index),
             ParseTree::Alt7(node) => node.child(index),
             ParseTree::Alt8(node) => node.child(index),
             ParseTree::Alt9(node) => node.child(index),
             ParseTree::Alt10(node) => node.child(index),
-            ParseTree::Alt11(node) => node.child(index),
             ParseTree::Plus46(node) => node.child(index),
             ParseTree::Star30(node) => node.child(index),
             ParseTree::Opt36(node) => node.child(index),
-            ParseTree::Alt12(node) => node.child(index),
+            ParseTree::Alt11(node) => node.child(index),
             ParseTree::Plus47(node) => node.child(index),
             ParseTree::Star31(node) => node.child(index),
-            ParseTree::Alt13(node) => node.child(index),
+            ParseTree::Alt12(node) => node.child(index),
             ParseTree::Plus48(node) => node.child(index),
             ParseTree::Star32(node) => node.child(index),
             ParseTree::Plus49(node) => node.child(index),
             ParseTree::Star33(node) => node.child(index),
             ParseTree::Opt37(node) => node.child(index),
             ParseTree::Plus50(node) => node.child(index),
-            ParseTree::Alt14(node) => node.child(index),
+            ParseTree::Alt13(node) => node.child(index),
             ParseTree::Opt38(node) => node.child(index),
+            ParseTree::Alt14(node) => node.child(index),
             ParseTree::Alt15(node) => node.child(index),
             ParseTree::Alt16(node) => node.child(index),
-            ParseTree::Alt17(node) => node.child(index),
             ParseTree::Plus51(node) => node.child(index),
-            ParseTree::Alt18(node) => node.child(index),
+            ParseTree::Alt17(node) => node.child(index),
             ParseTree::Opt39(node) => node.child(index),
             ParseTree::Plus52(node) => node.child(index),
             ParseTree::Plus53(node) => node.child(index),
-            ParseTree::Alt19(node) => node.child(index),
+            ParseTree::Alt18(node) => node.child(index),
             ParseTree::Plus54(node) => node.child(index),
             ParseTree::Star34(node) => node.child(index),
             ParseTree::Start(start) => start.child(index),
@@ -1931,38 +1945,37 @@ impl<'a> ParseTree<'a> {
             ParseTree::Alt2(node) => node.child_count(),
             ParseTree::Alt3(node) => node.child_count(),
             ParseTree::Alt4(node) => node.child_count(),
-            ParseTree::Alt5(node) => node.child_count(),
             ParseTree::Plus45(node) => node.child_count(),
+            ParseTree::Alt5(node) => node.child_count(),
             ParseTree::Alt6(node) => node.child_count(),
             ParseTree::Alt7(node) => node.child_count(),
             ParseTree::Alt8(node) => node.child_count(),
             ParseTree::Alt9(node) => node.child_count(),
             ParseTree::Alt10(node) => node.child_count(),
-            ParseTree::Alt11(node) => node.child_count(),
             ParseTree::Plus46(node) => node.child_count(),
             ParseTree::Star30(node) => node.child_count(),
             ParseTree::Opt36(node) => node.child_count(),
-            ParseTree::Alt12(node) => node.child_count(),
+            ParseTree::Alt11(node) => node.child_count(),
             ParseTree::Plus47(node) => node.child_count(),
             ParseTree::Star31(node) => node.child_count(),
-            ParseTree::Alt13(node) => node.child_count(),
+            ParseTree::Alt12(node) => node.child_count(),
             ParseTree::Plus48(node) => node.child_count(),
             ParseTree::Star32(node) => node.child_count(),
             ParseTree::Plus49(node) => node.child_count(),
             ParseTree::Star33(node) => node.child_count(),
             ParseTree::Opt37(node) => node.child_count(),
             ParseTree::Plus50(node) => node.child_count(),
-            ParseTree::Alt14(node) => node.child_count(),
+            ParseTree::Alt13(node) => node.child_count(),
             ParseTree::Opt38(node) => node.child_count(),
+            ParseTree::Alt14(node) => node.child_count(),
             ParseTree::Alt15(node) => node.child_count(),
             ParseTree::Alt16(node) => node.child_count(),
-            ParseTree::Alt17(node) => node.child_count(),
             ParseTree::Plus51(node) => node.child_count(),
-            ParseTree::Alt18(node) => node.child_count(),
+            ParseTree::Alt17(node) => node.child_count(),
             ParseTree::Opt39(node) => node.child_count(),
             ParseTree::Plus52(node) => node.child_count(),
             ParseTree::Plus53(node) => node.child_count(),
-            ParseTree::Alt19(node) => node.child_count(),
+            ParseTree::Alt18(node) => node.child_count(),
             ParseTree::Plus54(node) => node.child_count(),
             ParseTree::Star34(node) => node.child_count(),
             ParseTree::Start(start) => start.child_count(),
@@ -2223,38 +2236,37 @@ impl<'a> ParseTree<'a> {
             ParseTree::Alt2(node) => node.span(),
             ParseTree::Alt3(node) => node.span(),
             ParseTree::Alt4(node) => node.span(),
-            ParseTree::Alt5(node) => node.span(),
             ParseTree::Plus45(node) => node.span(),
+            ParseTree::Alt5(node) => node.span(),
             ParseTree::Alt6(node) => node.span(),
             ParseTree::Alt7(node) => node.span(),
             ParseTree::Alt8(node) => node.span(),
             ParseTree::Alt9(node) => node.span(),
             ParseTree::Alt10(node) => node.span(),
-            ParseTree::Alt11(node) => node.span(),
             ParseTree::Plus46(node) => node.span(),
             ParseTree::Star30(node) => node.span(),
             ParseTree::Opt36(node) => node.span(),
-            ParseTree::Alt12(node) => node.span(),
+            ParseTree::Alt11(node) => node.span(),
             ParseTree::Plus47(node) => node.span(),
             ParseTree::Star31(node) => node.span(),
-            ParseTree::Alt13(node) => node.span(),
+            ParseTree::Alt12(node) => node.span(),
             ParseTree::Plus48(node) => node.span(),
             ParseTree::Star32(node) => node.span(),
             ParseTree::Plus49(node) => node.span(),
             ParseTree::Star33(node) => node.span(),
             ParseTree::Opt37(node) => node.span(),
             ParseTree::Plus50(node) => node.span(),
-            ParseTree::Alt14(node) => node.span(),
+            ParseTree::Alt13(node) => node.span(),
             ParseTree::Opt38(node) => node.span(),
+            ParseTree::Alt14(node) => node.span(),
             ParseTree::Alt15(node) => node.span(),
             ParseTree::Alt16(node) => node.span(),
-            ParseTree::Alt17(node) => node.span(),
             ParseTree::Plus51(node) => node.span(),
-            ParseTree::Alt18(node) => node.span(),
+            ParseTree::Alt17(node) => node.span(),
             ParseTree::Opt39(node) => node.span(),
             ParseTree::Plus52(node) => node.span(),
             ParseTree::Plus53(node) => node.span(),
-            ParseTree::Alt19(node) => node.span(),
+            ParseTree::Alt18(node) => node.span(),
             ParseTree::Plus54(node) => node.span(),
             ParseTree::Star34(node) => node.span(),
             ParseTree::Start(start) => start.span(),
@@ -2567,38 +2579,37 @@ impl<'a> ParseTree<'a> {
             ParseTree::Alt2(node) => matches!(node, Alt2::Amb(_)),
             ParseTree::Alt3(node) => matches!(node, Alt3::Amb(_)),
             ParseTree::Alt4(node) => matches!(node, Alt4::Amb(_)),
-            ParseTree::Alt5(node) => matches!(node, Alt5::Amb(_)),
             ParseTree::Plus45(node) => matches!(node, Plus45::Amb(_)),
+            ParseTree::Alt5(node) => matches!(node, Alt5::Amb(_)),
             ParseTree::Alt6(node) => matches!(node, Alt6::Amb(_)),
             ParseTree::Alt7(node) => matches!(node, Alt7::Amb(_)),
             ParseTree::Alt8(node) => matches!(node, Alt8::Amb(_)),
             ParseTree::Alt9(node) => matches!(node, Alt9::Amb(_)),
             ParseTree::Alt10(node) => matches!(node, Alt10::Amb(_)),
-            ParseTree::Alt11(node) => matches!(node, Alt11::Amb(_)),
             ParseTree::Plus46(node) => matches!(node, Plus46::Amb(_)),
             ParseTree::Star30(node) => matches!(node, Star30::Amb(_)),
             ParseTree::Opt36(node) => matches!(node, Opt36::Amb(_)),
-            ParseTree::Alt12(node) => matches!(node, Alt12::Amb(_)),
+            ParseTree::Alt11(node) => matches!(node, Alt11::Amb(_)),
             ParseTree::Plus47(node) => matches!(node, Plus47::Amb(_)),
             ParseTree::Star31(node) => matches!(node, Star31::Amb(_)),
-            ParseTree::Alt13(node) => matches!(node, Alt13::Amb(_)),
+            ParseTree::Alt12(node) => matches!(node, Alt12::Amb(_)),
             ParseTree::Plus48(node) => matches!(node, Plus48::Amb(_)),
             ParseTree::Star32(node) => matches!(node, Star32::Amb(_)),
             ParseTree::Plus49(node) => matches!(node, Plus49::Amb(_)),
             ParseTree::Star33(node) => matches!(node, Star33::Amb(_)),
             ParseTree::Opt37(node) => matches!(node, Opt37::Amb(_)),
             ParseTree::Plus50(node) => matches!(node, Plus50::Amb(_)),
-            ParseTree::Alt14(node) => matches!(node, Alt14::Amb(_)),
+            ParseTree::Alt13(node) => matches!(node, Alt13::Amb(_)),
             ParseTree::Opt38(node) => matches!(node, Opt38::Amb(_)),
+            ParseTree::Alt14(node) => matches!(node, Alt14::Amb(_)),
             ParseTree::Alt15(node) => matches!(node, Alt15::Amb(_)),
             ParseTree::Alt16(node) => matches!(node, Alt16::Amb(_)),
-            ParseTree::Alt17(node) => matches!(node, Alt17::Amb(_)),
             ParseTree::Plus51(node) => matches!(node, Plus51::Amb(_)),
-            ParseTree::Alt18(node) => matches!(node, Alt18::Amb(_)),
+            ParseTree::Alt17(node) => matches!(node, Alt17::Amb(_)),
             ParseTree::Opt39(node) => matches!(node, Opt39::Amb(_)),
             ParseTree::Plus52(node) => matches!(node, Plus52::Amb(_)),
             ParseTree::Plus53(node) => matches!(node, Plus53::Amb(_)),
-            ParseTree::Alt19(node) => matches!(node, Alt19::Amb(_)),
+            ParseTree::Alt18(node) => matches!(node, Alt18::Amb(_)),
             ParseTree::Plus54(node) => matches!(node, Plus54::Amb(_)),
             ParseTree::Star34(node) => matches!(node, Star34::Amb(_)),
             ParseTree::Start(_) | ParseTree::Token(_) => false,
@@ -2861,38 +2872,37 @@ impl<'a> ParseTree<'a> {
             ParseTree::Alt2(node) => Some(*node as *const _ as usize),
             ParseTree::Alt3(node) => Some(*node as *const _ as usize),
             ParseTree::Alt4(node) => Some(*node as *const _ as usize),
-            ParseTree::Alt5(node) => Some(*node as *const _ as usize),
             ParseTree::Plus45(node) => Some(*node as *const _ as usize),
+            ParseTree::Alt5(node) => Some(*node as *const _ as usize),
             ParseTree::Alt6(node) => Some(*node as *const _ as usize),
             ParseTree::Alt7(node) => Some(*node as *const _ as usize),
             ParseTree::Alt8(node) => Some(*node as *const _ as usize),
             ParseTree::Alt9(node) => Some(*node as *const _ as usize),
             ParseTree::Alt10(node) => Some(*node as *const _ as usize),
-            ParseTree::Alt11(node) => Some(*node as *const _ as usize),
             ParseTree::Plus46(node) => Some(*node as *const _ as usize),
             ParseTree::Star30(node) => Some(*node as *const _ as usize),
             ParseTree::Opt36(node) => Some(*node as *const _ as usize),
-            ParseTree::Alt12(node) => Some(*node as *const _ as usize),
+            ParseTree::Alt11(node) => Some(*node as *const _ as usize),
             ParseTree::Plus47(node) => Some(*node as *const _ as usize),
             ParseTree::Star31(node) => Some(*node as *const _ as usize),
-            ParseTree::Alt13(node) => Some(*node as *const _ as usize),
+            ParseTree::Alt12(node) => Some(*node as *const _ as usize),
             ParseTree::Plus48(node) => Some(*node as *const _ as usize),
             ParseTree::Star32(node) => Some(*node as *const _ as usize),
             ParseTree::Plus49(node) => Some(*node as *const _ as usize),
             ParseTree::Star33(node) => Some(*node as *const _ as usize),
             ParseTree::Opt37(node) => Some(*node as *const _ as usize),
             ParseTree::Plus50(node) => Some(*node as *const _ as usize),
-            ParseTree::Alt14(node) => Some(*node as *const _ as usize),
+            ParseTree::Alt13(node) => Some(*node as *const _ as usize),
             ParseTree::Opt38(node) => Some(*node as *const _ as usize),
+            ParseTree::Alt14(node) => Some(*node as *const _ as usize),
             ParseTree::Alt15(node) => Some(*node as *const _ as usize),
             ParseTree::Alt16(node) => Some(*node as *const _ as usize),
-            ParseTree::Alt17(node) => Some(*node as *const _ as usize),
             ParseTree::Plus51(node) => Some(*node as *const _ as usize),
-            ParseTree::Alt18(node) => Some(*node as *const _ as usize),
+            ParseTree::Alt17(node) => Some(*node as *const _ as usize),
             ParseTree::Opt39(node) => Some(*node as *const _ as usize),
             ParseTree::Plus52(node) => Some(*node as *const _ as usize),
             ParseTree::Plus53(node) => Some(*node as *const _ as usize),
-            ParseTree::Alt19(node) => Some(*node as *const _ as usize),
+            ParseTree::Alt18(node) => Some(*node as *const _ as usize),
             ParseTree::Plus54(node) => Some(*node as *const _ as usize),
             ParseTree::Star34(node) => Some(*node as *const _ as usize),
             ParseTree::Start(start) => Some(*start as *const _ as usize),
@@ -3169,38 +3179,37 @@ impl<'a> ParseTree<'a> {
             ParseTree::Alt2(_) => Some(grammar::ALT_2),
             ParseTree::Alt3(_) => Some(grammar::ALT_3),
             ParseTree::Alt4(_) => Some(grammar::ALT_4),
-            ParseTree::Alt5(_) => Some(grammar::ALT_5),
             ParseTree::Plus45(_) => Some(grammar::PLUS_45),
+            ParseTree::Alt5(_) => Some(grammar::ALT_5),
             ParseTree::Alt6(_) => Some(grammar::ALT_6),
             ParseTree::Alt7(_) => Some(grammar::ALT_7),
             ParseTree::Alt8(_) => Some(grammar::ALT_8),
             ParseTree::Alt9(_) => Some(grammar::ALT_9),
             ParseTree::Alt10(_) => Some(grammar::ALT_10),
-            ParseTree::Alt11(_) => Some(grammar::ALT_11),
             ParseTree::Plus46(_) => Some(grammar::PLUS_46),
             ParseTree::Star30(_) => Some(grammar::STAR_30),
             ParseTree::Opt36(_) => Some(grammar::OPT_36),
-            ParseTree::Alt12(_) => Some(grammar::ALT_12),
+            ParseTree::Alt11(_) => Some(grammar::ALT_11),
             ParseTree::Plus47(_) => Some(grammar::PLUS_47),
             ParseTree::Star31(_) => Some(grammar::STAR_31),
-            ParseTree::Alt13(_) => Some(grammar::ALT_13),
+            ParseTree::Alt12(_) => Some(grammar::ALT_12),
             ParseTree::Plus48(_) => Some(grammar::PLUS_48),
             ParseTree::Star32(_) => Some(grammar::STAR_32),
             ParseTree::Plus49(_) => Some(grammar::PLUS_49),
             ParseTree::Star33(_) => Some(grammar::STAR_33),
             ParseTree::Opt37(_) => Some(grammar::OPT_37),
             ParseTree::Plus50(_) => Some(grammar::PLUS_50),
-            ParseTree::Alt14(_) => Some(grammar::ALT_14),
+            ParseTree::Alt13(_) => Some(grammar::ALT_13),
             ParseTree::Opt38(_) => Some(grammar::OPT_38),
+            ParseTree::Alt14(_) => Some(grammar::ALT_14),
             ParseTree::Alt15(_) => Some(grammar::ALT_15),
             ParseTree::Alt16(_) => Some(grammar::ALT_16),
-            ParseTree::Alt17(_) => Some(grammar::ALT_17),
             ParseTree::Plus51(_) => Some(grammar::PLUS_51),
-            ParseTree::Alt18(_) => Some(grammar::ALT_18),
+            ParseTree::Alt17(_) => Some(grammar::ALT_17),
             ParseTree::Opt39(_) => Some(grammar::OPT_39),
             ParseTree::Plus52(_) => Some(grammar::PLUS_52),
             ParseTree::Plus53(_) => Some(grammar::PLUS_53),
-            ParseTree::Alt19(_) => Some(grammar::ALT_19),
+            ParseTree::Alt18(_) => Some(grammar::ALT_18),
             ParseTree::Plus54(_) => Some(grammar::PLUS_54),
             ParseTree::Star34(_) => Some(grammar::STAR_34),
             ParseTree::Start(_) | ParseTree::Token(_) => None,
@@ -3460,38 +3469,37 @@ impl<'a> ParseTree<'a> {
             ParseTree::Alt2(node) => node.origin(),
             ParseTree::Alt3(node) => node.origin(),
             ParseTree::Alt4(node) => node.origin(),
-            ParseTree::Alt5(node) => node.origin(),
             ParseTree::Plus45(node) => node.origin(),
+            ParseTree::Alt5(node) => node.origin(),
             ParseTree::Alt6(node) => node.origin(),
             ParseTree::Alt7(node) => node.origin(),
             ParseTree::Alt8(node) => node.origin(),
             ParseTree::Alt9(node) => node.origin(),
             ParseTree::Alt10(node) => node.origin(),
-            ParseTree::Alt11(node) => node.origin(),
             ParseTree::Plus46(node) => node.origin(),
             ParseTree::Star30(node) => node.origin(),
             ParseTree::Opt36(node) => node.origin(),
-            ParseTree::Alt12(node) => node.origin(),
+            ParseTree::Alt11(node) => node.origin(),
             ParseTree::Plus47(node) => node.origin(),
             ParseTree::Star31(node) => node.origin(),
-            ParseTree::Alt13(node) => node.origin(),
+            ParseTree::Alt12(node) => node.origin(),
             ParseTree::Plus48(node) => node.origin(),
             ParseTree::Star32(node) => node.origin(),
             ParseTree::Plus49(node) => node.origin(),
             ParseTree::Star33(node) => node.origin(),
             ParseTree::Opt37(node) => node.origin(),
             ParseTree::Plus50(node) => node.origin(),
-            ParseTree::Alt14(node) => node.origin(),
+            ParseTree::Alt13(node) => node.origin(),
             ParseTree::Opt38(node) => node.origin(),
+            ParseTree::Alt14(node) => node.origin(),
             ParseTree::Alt15(node) => node.origin(),
             ParseTree::Alt16(node) => node.origin(),
-            ParseTree::Alt17(node) => node.origin(),
             ParseTree::Plus51(node) => node.origin(),
-            ParseTree::Alt18(node) => node.origin(),
+            ParseTree::Alt17(node) => node.origin(),
             ParseTree::Opt39(node) => node.origin(),
             ParseTree::Plus52(node) => node.origin(),
             ParseTree::Plus53(node) => node.origin(),
-            ParseTree::Alt19(node) => node.origin(),
+            ParseTree::Alt18(node) => node.origin(),
             ParseTree::Plus54(node) => node.origin(),
             ParseTree::Star34(node) => node.origin(),
             ParseTree::Start(start) => start.origin(),
@@ -5026,15 +5034,15 @@ impl<'a> ParseTree<'a> {
             _ => Self::unexpected_node(),
         }
     }
-    pub(crate) fn unwrap_alt_5(self) -> &'a Alt5<'a> {
-        match self {
-            ParseTree::Alt5(node) => node,
-            _ => Self::unexpected_node(),
-        }
-    }
     pub(crate) fn unwrap_plus_45(self) -> &'a Plus45<'a> {
         match self {
             ParseTree::Plus45(node) => node,
+            _ => Self::unexpected_node(),
+        }
+    }
+    pub(crate) fn unwrap_alt_5(self) -> &'a Alt5<'a> {
+        match self {
+            ParseTree::Alt5(node) => node,
             _ => Self::unexpected_node(),
         }
     }
@@ -5068,12 +5076,6 @@ impl<'a> ParseTree<'a> {
             _ => Self::unexpected_node(),
         }
     }
-    pub(crate) fn unwrap_alt_11(self) -> &'a Alt11<'a> {
-        match self {
-            ParseTree::Alt11(node) => node,
-            _ => Self::unexpected_node(),
-        }
-    }
     pub(crate) fn unwrap_plus_46(self) -> &'a Plus46<'a> {
         match self {
             ParseTree::Plus46(node) => node,
@@ -5092,9 +5094,9 @@ impl<'a> ParseTree<'a> {
             _ => Self::unexpected_node(),
         }
     }
-    pub(crate) fn unwrap_alt_12(self) -> &'a Alt12<'a> {
+    pub(crate) fn unwrap_alt_11(self) -> &'a Alt11<'a> {
         match self {
-            ParseTree::Alt12(node) => node,
+            ParseTree::Alt11(node) => node,
             _ => Self::unexpected_node(),
         }
     }
@@ -5110,9 +5112,9 @@ impl<'a> ParseTree<'a> {
             _ => Self::unexpected_node(),
         }
     }
-    pub(crate) fn unwrap_alt_13(self) -> &'a Alt13<'a> {
+    pub(crate) fn unwrap_alt_12(self) -> &'a Alt12<'a> {
         match self {
-            ParseTree::Alt13(node) => node,
+            ParseTree::Alt12(node) => node,
             _ => Self::unexpected_node(),
         }
     }
@@ -5152,15 +5154,21 @@ impl<'a> ParseTree<'a> {
             _ => Self::unexpected_node(),
         }
     }
-    pub(crate) fn unwrap_alt_14(self) -> &'a Alt14<'a> {
+    pub(crate) fn unwrap_alt_13(self) -> &'a Alt13<'a> {
         match self {
-            ParseTree::Alt14(node) => node,
+            ParseTree::Alt13(node) => node,
             _ => Self::unexpected_node(),
         }
     }
     pub(crate) fn unwrap_opt_38(self) -> &'a Opt38<'a> {
         match self {
             ParseTree::Opt38(node) => node,
+            _ => Self::unexpected_node(),
+        }
+    }
+    pub(crate) fn unwrap_alt_14(self) -> &'a Alt14<'a> {
+        match self {
+            ParseTree::Alt14(node) => node,
             _ => Self::unexpected_node(),
         }
     }
@@ -5176,21 +5184,15 @@ impl<'a> ParseTree<'a> {
             _ => Self::unexpected_node(),
         }
     }
-    pub(crate) fn unwrap_alt_17(self) -> &'a Alt17<'a> {
-        match self {
-            ParseTree::Alt17(node) => node,
-            _ => Self::unexpected_node(),
-        }
-    }
     pub(crate) fn unwrap_plus_51(self) -> &'a Plus51<'a> {
         match self {
             ParseTree::Plus51(node) => node,
             _ => Self::unexpected_node(),
         }
     }
-    pub(crate) fn unwrap_alt_18(self) -> &'a Alt18<'a> {
+    pub(crate) fn unwrap_alt_17(self) -> &'a Alt17<'a> {
         match self {
-            ParseTree::Alt18(node) => node,
+            ParseTree::Alt17(node) => node,
             _ => Self::unexpected_node(),
         }
     }
@@ -5212,9 +5214,9 @@ impl<'a> ParseTree<'a> {
             _ => Self::unexpected_node(),
         }
     }
-    pub(crate) fn unwrap_alt_19(self) -> &'a Alt19<'a> {
+    pub(crate) fn unwrap_alt_18(self) -> &'a Alt18<'a> {
         match self {
-            ParseTree::Alt19(node) => node,
+            ParseTree::Alt18(node) => node,
             _ => Self::unexpected_node(),
         }
     }
@@ -7378,9 +7380,8 @@ pub enum Expression<'a> {
         primary: &'a Primary<'a>,
         span: Span,
     },
-    // Expression = "switch" Layout "(" Layout Expression Layout ")" Layout SwitchBlock
-    // #SwitchExpression
-    SwitchExpression {
+    // Expression = "switch" Layout "(" Layout Expression Layout ")" Layout SwitchBlock #Switch
+    Switch {
         lit_0: Token,
         layout_1: &'a Layout<'a>,
         lit_2: Token,
@@ -7467,11 +7468,18 @@ pub enum Expression<'a> {
         identifier: Token,
         span: Span,
     },
-    // Expression = "new" Layout (ClassInstanceCreationExpression | ArrayCreationExpression) #New
-    New {
+    // Expression = "new" Layout ClassInstanceCreationExpression #ClassInstanceCreation
+    ClassInstanceCreation {
         lit_0: Token,
         layout: &'a Layout<'a>,
-        alt_2: &'a Alt2<'a>,
+        class_instance_creation_expression: &'a ClassInstanceCreationExpression<'a>,
+        span: Span,
+    },
+    // Expression = "new" Layout ArrayCreationExpression #ArrayCreation
+    ArrayCreation {
+        lit_0: Token,
+        layout: &'a Layout<'a>,
+        array_creation_expression: &'a ArrayCreationExpression<'a>,
         span: Span,
     },
     // Expression = Expression Layout "." Layout Selector #FieldAccess
@@ -7498,7 +7506,7 @@ pub enum Expression<'a> {
     Postfix {
         expression: &'a Expression<'a>,
         layout: &'a Layout<'a>,
-        alt_3: &'a Alt3<'a>,
+        alt_2: &'a Alt2<'a>,
         span: Span,
     },
     // Expression = Expression Layout "::" Layout TypeArguments? Layout Identifier #MethodRef
@@ -7514,14 +7522,14 @@ pub enum Expression<'a> {
     },
     // Expression = ("+" | "-" | "++" | "--") Layout Expression #Prefix
     Prefix {
-        alt_4: &'a Alt4<'a>,
+        alt_3: &'a Alt3<'a>,
         layout: &'a Layout<'a>,
         expression: &'a Expression<'a>,
         span: Span,
     },
     // Expression = ("!" | "~") Layout Expression #Complement
     Complement {
-        alt_5: &'a Alt5<'a>,
+        alt_4: &'a Alt4<'a>,
         layout: &'a Layout<'a>,
         expression: &'a Expression<'a>,
         span: Span,
@@ -7549,10 +7557,10 @@ pub enum Expression<'a> {
         span: Span,
     },
     // Expression = Expression Layout ("*" | "/" | "%") Layout Expression
-    Alt18 {
+    Alt19 {
         expression_0: &'a Expression<'a>,
         layout_1: &'a Layout<'a>,
-        alt_6: &'a Alt6<'a>,
+        alt_5: &'a Alt5<'a>,
         layout_3: &'a Layout<'a>,
         expression_4: &'a Expression<'a>,
         span: Span,
@@ -7561,16 +7569,16 @@ pub enum Expression<'a> {
     Additive {
         expression_0: &'a Expression<'a>,
         layout_1: &'a Layout<'a>,
-        alt_7: &'a Alt7<'a>,
+        alt_6: &'a Alt6<'a>,
         layout_3: &'a Layout<'a>,
         expression_4: &'a Expression<'a>,
         span: Span,
     },
     // Expression = Expression Layout ("<<" | ">>" | ">>>") Layout Expression
-    Alt20 {
+    Alt21 {
         expression_0: &'a Expression<'a>,
         layout_1: &'a Layout<'a>,
-        alt_8: &'a Alt8<'a>,
+        alt_7: &'a Alt7<'a>,
         layout_3: &'a Layout<'a>,
         expression_4: &'a Expression<'a>,
         span: Span,
@@ -7579,7 +7587,7 @@ pub enum Expression<'a> {
     Comparison {
         expression_0: &'a Expression<'a>,
         layout_1: &'a Layout<'a>,
-        alt_9: &'a Alt9<'a>,
+        alt_8: &'a Alt8<'a>,
         layout_3: &'a Layout<'a>,
         expression_4: &'a Expression<'a>,
         span: Span,
@@ -7590,28 +7598,19 @@ pub enum Expression<'a> {
         layout_1: &'a Layout<'a>,
         lit_2: Token,
         layout_3: &'a Layout<'a>,
-        alt_10: &'a Alt10<'a>,
+        alt_9: &'a Alt9<'a>,
         span: Span,
     },
     // Expression = Expression Layout ("==" | "!=") Layout Expression
-    Alt23 {
+    Alt24 {
         expression_0: &'a Expression<'a>,
         layout_1: &'a Layout<'a>,
-        alt_11: &'a Alt11<'a>,
+        alt_10: &'a Alt10<'a>,
         layout_3: &'a Layout<'a>,
         expression_4: &'a Expression<'a>,
         span: Span,
     },
     // Expression = Expression Layout "&" Layout Expression
-    Alt24 {
-        expression_0: &'a Expression<'a>,
-        layout_1: &'a Layout<'a>,
-        lit_2: Token,
-        layout_3: &'a Layout<'a>,
-        expression_4: &'a Expression<'a>,
-        span: Span,
-    },
-    // Expression = Expression Layout "^" Layout Expression
     Alt25 {
         expression_0: &'a Expression<'a>,
         layout_1: &'a Layout<'a>,
@@ -7620,7 +7619,7 @@ pub enum Expression<'a> {
         expression_4: &'a Expression<'a>,
         span: Span,
     },
-    // Expression = Expression Layout "|" Layout Expression
+    // Expression = Expression Layout "^" Layout Expression
     Alt26 {
         expression_0: &'a Expression<'a>,
         layout_1: &'a Layout<'a>,
@@ -7629,7 +7628,7 @@ pub enum Expression<'a> {
         expression_4: &'a Expression<'a>,
         span: Span,
     },
-    // Expression = Expression Layout "&&" Layout Expression
+    // Expression = Expression Layout "|" Layout Expression
     Alt27 {
         expression_0: &'a Expression<'a>,
         layout_1: &'a Layout<'a>,
@@ -7638,8 +7637,17 @@ pub enum Expression<'a> {
         expression_4: &'a Expression<'a>,
         span: Span,
     },
-    // Expression = Expression Layout "||" Layout Expression
+    // Expression = Expression Layout "&&" Layout Expression
     Alt28 {
+        expression_0: &'a Expression<'a>,
+        layout_1: &'a Layout<'a>,
+        lit_2: Token,
+        layout_3: &'a Layout<'a>,
+        expression_4: &'a Expression<'a>,
+        span: Span,
+    },
+    // Expression = Expression Layout "||" Layout Expression
+    Alt29 {
         expression_0: &'a Expression<'a>,
         layout_1: &'a Layout<'a>,
         lit_2: Token,
@@ -7761,7 +7769,7 @@ pub enum Primary<'a> {
     },
     // Primary = (Type | "void") Layout "." Layout "class" #Type
     Type {
-        alt_12: &'a Alt12<'a>,
+        alt_11: &'a Alt11<'a>,
         layout_1: &'a Layout<'a>,
         lit_2: Token,
         layout_3: &'a Layout<'a>,
@@ -7848,7 +7856,7 @@ pub enum PrimitiveType<'a> {
     Alt0 {
         annotations: &'a Star4<'a>,
         layout: &'a Layout<'a>,
-        alt_13: &'a Alt13<'a>,
+        alt_12: &'a Alt12<'a>,
         span: Span,
     },
     Amb(&'a [ParseTree<'a>]),
@@ -7969,7 +7977,7 @@ pub enum TypeArgument<'a> {
 #[derive(Debug)]
 pub enum ArrayType<'a> {
     Alt0 {
-        alt_15: &'a Alt15<'a>,
+        alt_14: &'a Alt14<'a>,
         layout: &'a Layout<'a>,
         plus_16: &'a Plus16<'a>,
         span: Span,
@@ -8059,7 +8067,7 @@ pub enum UnannClassType<'a> {
 #[derive(Debug)]
 pub enum UnannArrayType<'a> {
     Alt0 {
-        alt_16: &'a Alt16<'a>,
+        alt_15: &'a Alt15<'a>,
         layout: &'a Layout<'a>,
         plus_16: &'a Plus16<'a>,
         span: Span,
@@ -8194,7 +8202,7 @@ pub enum ArrayCreationExpression<'a> {
     // ArrayCreationExpression = (PrimitiveType | ReferenceType) Layout (Annotation* "["
     // Expression "]")+ Layout (Annotation* "[" "]")*
     Alt0 {
-        alt_17: &'a Alt17<'a>,
+        alt_16: &'a Alt16<'a>,
         layout_1: &'a Layout<'a>,
         plus_51: &'a Plus51<'a>,
         layout_3: &'a Layout<'a>,
@@ -8204,7 +8212,7 @@ pub enum ArrayCreationExpression<'a> {
     // ArrayCreationExpression = (PrimitiveType | ClassType) Layout (Annotation* "[" "]")+ Layout
     // ArrayInitializer
     Alt1 {
-        alt_18: &'a Alt18<'a>,
+        alt_17: &'a Alt17<'a>,
         layout_1: &'a Layout<'a>,
         plus_16: &'a Plus16<'a>,
         layout_3: &'a Layout<'a>,
@@ -10063,49 +10071,34 @@ pub enum Opt35<'a> {
     },
     Amb(&'a [ParseTree<'a>]),
 }
-// (ClassInstanceCreationExpression | ArrayCreationExpression)
-#[derive(Debug)]
-pub enum Alt2<'a> {
-    // Alt_2 = ClassInstanceCreationExpression
-    Alt0 {
-        class_instance_creation_expression: &'a ClassInstanceCreationExpression<'a>,
-        span: Span,
-    },
-    // Alt_2 = ArrayCreationExpression
-    Alt1 {
-        array_creation_expression: &'a ArrayCreationExpression<'a>,
-        span: Span,
-    },
-    Amb(&'a [ParseTree<'a>]),
-}
 // ("++" | "--")
 #[derive(Debug)]
-pub enum Alt3<'a> {
-    // Alt_3 = "++"
+pub enum Alt2<'a> {
+    // Alt_2 = "++"
     Alt0 { lit_0: Token, span: Span },
-    // Alt_3 = "--"
+    // Alt_2 = "--"
     Alt1 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
 // ("+" | "-" | "++" | "--")
 #[derive(Debug)]
-pub enum Alt4<'a> {
-    // Alt_4 = "+"
+pub enum Alt3<'a> {
+    // Alt_3 = "+"
     Alt0 { lit_0: Token, span: Span },
-    // Alt_4 = "-"
+    // Alt_3 = "-"
     Alt1 { lit_0: Token, span: Span },
-    // Alt_4 = "++"
+    // Alt_3 = "++"
     Alt2 { lit_0: Token, span: Span },
-    // Alt_4 = "--"
+    // Alt_3 = "--"
     Alt3 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
 // ("!" | "~")
 #[derive(Debug)]
-pub enum Alt5<'a> {
-    // Alt_5 = "!"
+pub enum Alt4<'a> {
+    // Alt_4 = "!"
     Alt0 { lit_0: Token, span: Span },
-    // Alt_5 = "~"
+    // Alt_4 = "~"
     Alt1 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
@@ -10130,57 +10123,57 @@ pub enum Plus45<'a> {
 }
 // ("*" | "/" | "%")
 #[derive(Debug)]
-pub enum Alt6<'a> {
-    // Alt_6 = "*"
+pub enum Alt5<'a> {
+    // Alt_5 = "*"
     Alt0 { lit_0: Token, span: Span },
-    // Alt_6 = "/"
+    // Alt_5 = "/"
     Alt1 { lit_0: Token, span: Span },
-    // Alt_6 = "%"
+    // Alt_5 = "%"
     Alt2 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
 // ("+" | "-")
 #[derive(Debug)]
-pub enum Alt7<'a> {
-    // Alt_7 = "+"
+pub enum Alt6<'a> {
+    // Alt_6 = "+"
     Alt0 { lit_0: Token, span: Span },
-    // Alt_7 = "-"
+    // Alt_6 = "-"
     Alt1 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
 // ("<<" | ">>" | ">>>")
 #[derive(Debug)]
-pub enum Alt8<'a> {
-    // Alt_8 = "<<"
+pub enum Alt7<'a> {
+    // Alt_7 = "<<"
     Alt0 { lit_0: Token, span: Span },
-    // Alt_8 = ">>"
+    // Alt_7 = ">>"
     Alt1 { lit_0: Token, span: Span },
-    // Alt_8 = ">>>"
+    // Alt_7 = ">>>"
     Alt2 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
 // ("<" | ">" | "<=" | ">=")
 #[derive(Debug)]
-pub enum Alt9<'a> {
-    // Alt_9 = "<"
+pub enum Alt8<'a> {
+    // Alt_8 = "<"
     Alt0 { lit_0: Token, span: Span },
-    // Alt_9 = ">"
+    // Alt_8 = ">"
     Alt1 { lit_0: Token, span: Span },
-    // Alt_9 = "<="
+    // Alt_8 = "<="
     Alt2 { lit_0: Token, span: Span },
-    // Alt_9 = ">="
+    // Alt_8 = ">="
     Alt3 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
 // (ReferenceType | Pattern)
 #[derive(Debug)]
-pub enum Alt10<'a> {
-    // Alt_10 = ReferenceType
+pub enum Alt9<'a> {
+    // Alt_9 = ReferenceType
     Alt0 {
         reference_type: &'a ReferenceType<'a>,
         span: Span,
     },
-    // Alt_10 = Pattern
+    // Alt_9 = Pattern
     Alt1 {
         pattern: &'a Pattern<'a>,
         span: Span,
@@ -10189,10 +10182,10 @@ pub enum Alt10<'a> {
 }
 // ("==" | "!=")
 #[derive(Debug)]
-pub enum Alt11<'a> {
-    // Alt_11 = "=="
+pub enum Alt10<'a> {
+    // Alt_10 = "=="
     Alt0 { lit_0: Token, span: Span },
-    // Alt_11 = "!="
+    // Alt_10 = "!="
     Alt1 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
@@ -10247,10 +10240,10 @@ pub enum Opt36<'a> {
 }
 // (Type | "void")
 #[derive(Debug)]
-pub enum Alt12<'a> {
-    // Alt_12 = Type
+pub enum Alt11<'a> {
+    // Alt_11 = Type
     Alt0 { r#type: &'a Type<'a>, span: Span },
-    // Alt_12 = "void"
+    // Alt_11 = "void"
     Alt1 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
@@ -10284,22 +10277,22 @@ pub enum Star31<'a> {
 }
 // ("byte" | "short" | "char" | "int" | "long" | "float" | "double" | "boolean")
 #[derive(Debug)]
-pub enum Alt13<'a> {
-    // Alt_13 = "byte"
+pub enum Alt12<'a> {
+    // Alt_12 = "byte"
     Alt0 { lit_0: Token, span: Span },
-    // Alt_13 = "short"
+    // Alt_12 = "short"
     Alt1 { lit_0: Token, span: Span },
-    // Alt_13 = "char"
+    // Alt_12 = "char"
     Alt2 { lit_0: Token, span: Span },
-    // Alt_13 = "int"
+    // Alt_12 = "int"
     Alt3 { lit_0: Token, span: Span },
-    // Alt_13 = "long"
+    // Alt_12 = "long"
     Alt4 { lit_0: Token, span: Span },
-    // Alt_13 = "float"
+    // Alt_12 = "float"
     Alt5 { lit_0: Token, span: Span },
-    // Alt_13 = "double"
+    // Alt_12 = "double"
     Alt6 { lit_0: Token, span: Span },
-    // Alt_13 = "boolean"
+    // Alt_12 = "boolean"
     Alt7 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
@@ -10411,10 +10404,10 @@ pub enum Plus50<'a> {
 }
 // ("extends" | "super")
 #[derive(Debug)]
-pub enum Alt14<'a> {
-    // Alt_14 = "extends"
+pub enum Alt13<'a> {
+    // Alt_13 = "extends"
     Alt0 { lit_0: Token, span: Span },
-    // Alt_14 = "super"
+    // Alt_13 = "super"
     Alt1 { lit_0: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
@@ -10423,7 +10416,7 @@ pub enum Alt14<'a> {
 pub enum Opt38<'a> {
     // Opt_38 = ("extends" | "super") Layout ReferenceType
     Alt0 {
-        alt_14: &'a Alt14<'a>,
+        alt_13: &'a Alt13<'a>,
         layout: &'a Layout<'a>,
         reference_type: &'a ReferenceType<'a>,
         span: Span,
@@ -10436,13 +10429,13 @@ pub enum Opt38<'a> {
 }
 // (ClassType | PrimitiveType)
 #[derive(Debug)]
-pub enum Alt15<'a> {
-    // Alt_15 = ClassType
+pub enum Alt14<'a> {
+    // Alt_14 = ClassType
     Alt0 {
         class_type: &'a ClassType<'a>,
         span: Span,
     },
-    // Alt_15 = PrimitiveType
+    // Alt_14 = PrimitiveType
     Alt1 {
         primitive_type: &'a PrimitiveType<'a>,
         span: Span,
@@ -10451,13 +10444,13 @@ pub enum Alt15<'a> {
 }
 // (UnannClassType | UnannPrimitiveType)
 #[derive(Debug)]
-pub enum Alt16<'a> {
-    // Alt_16 = UnannClassType
+pub enum Alt15<'a> {
+    // Alt_15 = UnannClassType
     Alt0 {
         unann_class_type: &'a UnannClassType<'a>,
         span: Span,
     },
-    // Alt_16 = UnannPrimitiveType
+    // Alt_15 = UnannPrimitiveType
     Alt1 {
         unann_primitive_type: &'a UnannPrimitiveType<'a>,
         span: Span,
@@ -10466,13 +10459,13 @@ pub enum Alt16<'a> {
 }
 // (PrimitiveType | ReferenceType)
 #[derive(Debug)]
-pub enum Alt17<'a> {
-    // Alt_17 = PrimitiveType
+pub enum Alt16<'a> {
+    // Alt_16 = PrimitiveType
     Alt0 {
         primitive_type: &'a PrimitiveType<'a>,
         span: Span,
     },
-    // Alt_17 = ReferenceType
+    // Alt_16 = ReferenceType
     Alt1 {
         reference_type: &'a ReferenceType<'a>,
         span: Span,
@@ -10511,13 +10504,13 @@ pub enum Plus51<'a> {
 }
 // (PrimitiveType | ClassType)
 #[derive(Debug)]
-pub enum Alt18<'a> {
-    // Alt_18 = PrimitiveType
+pub enum Alt17<'a> {
+    // Alt_17 = PrimitiveType
     Alt0 {
         primitive_type: &'a PrimitiveType<'a>,
         span: Span,
     },
-    // Alt_18 = ClassType
+    // Alt_17 = ClassType
     Alt1 {
         class_type: &'a ClassType<'a>,
         span: Span,
@@ -10578,10 +10571,10 @@ pub enum Plus53<'a> {
 }
 // (WhiteSpace | Comment)
 #[derive(Debug)]
-pub enum Alt19<'a> {
-    // Alt_19 = WhiteSpace
+pub enum Alt18<'a> {
+    // Alt_18 = WhiteSpace
     Alt0 { white_space: Token, span: Span },
-    // Alt_19 = Comment
+    // Alt_18 = Comment
     Alt1 { comment: Token, span: Span },
     Amb(&'a [ParseTree<'a>]),
 }
@@ -10591,12 +10584,12 @@ pub enum Plus54<'a> {
     // Plus_54 = (WhiteSpace | Comment)+ (WhiteSpace | Comment)
     Alt0 {
         plus_54: &'a Plus54<'a>,
-        alt_19: &'a Alt19<'a>,
+        alt_18: &'a Alt18<'a>,
         span: Span,
     },
     // Plus_54 = (WhiteSpace | Comment)
     Alt1 {
-        alt_19: &'a Alt19<'a>,
+        alt_18: &'a Alt18<'a>,
         span: Span,
     },
     Amb(&'a [ParseTree<'a>]),
@@ -11305,6 +11298,16 @@ impl<'a> ModuleDirective<'a> {
             _ => "ModuleDirective",
         }
     }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            ModuleDirective::Requires { .. } => Some("Requires"),
+            ModuleDirective::Exports { .. } => Some("Exports"),
+            ModuleDirective::Opens { .. } => Some("Opens"),
+            ModuleDirective::Uses { .. } => Some("Uses"),
+            ModuleDirective::Provides { .. } => Some("Provides"),
+            _ => None,
+        }
+    }
     pub fn origin(&self) -> Option<Origin> {
         None
     }
@@ -11609,6 +11612,16 @@ impl<'a> ImportDeclaration<'a> {
         match self {
             ImportDeclaration::Amb(_) => "Amb",
             _ => "ImportDeclaration",
+        }
+    }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            ImportDeclaration::SingleType { .. } => Some("SingleType"),
+            ImportDeclaration::TypeImportOnDemand { .. } => Some("TypeImportOnDemand"),
+            ImportDeclaration::SingleStaticImport { .. } => Some("SingleStaticImport"),
+            ImportDeclaration::StaticImportOnDemand { .. } => Some("StaticImportOnDemand"),
+            ImportDeclaration::SingleModuleImport { .. } => Some("SingleModuleImport"),
+            _ => None,
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -17386,6 +17399,31 @@ impl<'a> Statement<'a> {
             _ => "Statement",
         }
     }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            Statement::Block { .. } => Some("Block"),
+            Statement::Empty { .. } => Some("Empty"),
+            Statement::Expression { .. } => Some("Expression"),
+            Statement::Assert { .. } => Some("Assert"),
+            Statement::Switch { .. } => Some("Switch"),
+            Statement::Do { .. } => Some("Do"),
+            Statement::Break { .. } => Some("Break"),
+            Statement::Continue { .. } => Some("Continue"),
+            Statement::Return { .. } => Some("Return"),
+            Statement::Synchronized { .. } => Some("Synchronized"),
+            Statement::Throw { .. } => Some("Throw"),
+            Statement::Yield { .. } => Some("Yield"),
+            Statement::Try { .. } => Some("Try"),
+            Statement::TryFinally { .. } => Some("TryFinally"),
+            Statement::TryWithResourcesStmt { .. } => Some("TryWithResourcesStmt"),
+            Statement::Label { .. } => Some("Label"),
+            Statement::If { .. } => Some("If"),
+            Statement::IfElse { .. } => Some("IfElse"),
+            Statement::While { .. } => Some("While"),
+            Statement::For { .. } => Some("For"),
+            _ => None,
+        }
+    }
     pub fn origin(&self) -> Option<Origin> {
         None
     }
@@ -17480,6 +17518,13 @@ impl<'a> SwitchBlock<'a> {
             _ => "SwitchBlock",
         }
     }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            SwitchBlock::Rules { .. } => Some("Rules"),
+            SwitchBlock::Groups { .. } => Some("Groups"),
+            _ => None,
+        }
+    }
     pub fn origin(&self) -> Option<Origin> {
         None
     }
@@ -17545,6 +17590,14 @@ impl<'a> SwitchRule<'a> {
         match self {
             SwitchRule::Amb(_) => "Amb",
             _ => "SwitchRule",
+        }
+    }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            SwitchRule::Expression { .. } => Some("Expression"),
+            SwitchRule::Block { .. } => Some("Block"),
+            SwitchRule::Throw { .. } => Some("Throw"),
+            _ => None,
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -17670,6 +17723,15 @@ impl<'a> SwitchLabel<'a> {
             _ => "SwitchLabel",
         }
     }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            SwitchLabel::Case { .. } => Some("Case"),
+            SwitchLabel::NullDefault { .. } => Some("NullDefault"),
+            SwitchLabel::Pattern { .. } => Some("Pattern"),
+            SwitchLabel::Default { .. } => Some("Default"),
+            _ => None,
+        }
+    }
     pub fn origin(&self) -> Option<Origin> {
         None
     }
@@ -17709,6 +17771,12 @@ impl<'a> CaseConstant<'a> {
         match self {
             CaseConstant::Amb(_) => "Amb",
             _ => "CaseConstant",
+        }
+    }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            CaseConstant::QualifiedName { .. } => Some("QualifiedName"),
+            _ => None,
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -17832,6 +17900,13 @@ impl<'a> ForControl<'a> {
         match self {
             ForControl::Amb(_) => "Amb",
             _ => "ForControl",
+        }
+    }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            ForControl::Traditional { .. } => Some("Traditional"),
+            ForControl::Enhanced { .. } => Some("Enhanced"),
+            _ => None,
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -18343,20 +18418,18 @@ impl<'a> Expression<'a> {
         match (self, index) {
             (Expression::Primary { primary, .. }, 0) => Some(ParseTree::Primary(primary)),
             (Expression::Primary { .. }, _) => None,
-            (Expression::SwitchExpression { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Expression::SwitchExpression { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
-            (Expression::SwitchExpression { lit_2, .. }, 2) => Some(ParseTree::Token(*lit_2)),
-            (Expression::SwitchExpression { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
-            (Expression::SwitchExpression { expression, .. }, 4) => {
-                Some(ParseTree::Expression(expression))
-            }
-            (Expression::SwitchExpression { layout_5, .. }, 5) => Some(ParseTree::Layout(layout_5)),
-            (Expression::SwitchExpression { lit_6, .. }, 6) => Some(ParseTree::Token(*lit_6)),
-            (Expression::SwitchExpression { layout_7, .. }, 7) => Some(ParseTree::Layout(layout_7)),
-            (Expression::SwitchExpression { switch_block, .. }, 8) => {
+            (Expression::Switch { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Expression::Switch { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
+            (Expression::Switch { lit_2, .. }, 2) => Some(ParseTree::Token(*lit_2)),
+            (Expression::Switch { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
+            (Expression::Switch { expression, .. }, 4) => Some(ParseTree::Expression(expression)),
+            (Expression::Switch { layout_5, .. }, 5) => Some(ParseTree::Layout(layout_5)),
+            (Expression::Switch { lit_6, .. }, 6) => Some(ParseTree::Token(*lit_6)),
+            (Expression::Switch { layout_7, .. }, 7) => Some(ParseTree::Layout(layout_7)),
+            (Expression::Switch { switch_block, .. }, 8) => {
                 Some(ParseTree::SwitchBlock(switch_block))
             }
-            (Expression::SwitchExpression { .. }, _) => None,
+            (Expression::Switch { .. }, _) => None,
             (
                 Expression::MethodInvocation {
                     method_invocation, ..
@@ -18465,10 +18538,32 @@ impl<'a> Expression<'a> {
                 Some(ParseTree::Token(*identifier))
             }
             (Expression::QualifiedSuperMethodRef { .. }, _) => None,
-            (Expression::New { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Expression::New { layout, .. }, 1) => Some(ParseTree::Layout(layout)),
-            (Expression::New { alt_2, .. }, 2) => Some(ParseTree::Alt2(alt_2)),
-            (Expression::New { .. }, _) => None,
+            (Expression::ClassInstanceCreation { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Expression::ClassInstanceCreation { layout, .. }, 1) => {
+                Some(ParseTree::Layout(layout))
+            }
+            (
+                Expression::ClassInstanceCreation {
+                    class_instance_creation_expression,
+                    ..
+                },
+                2,
+            ) => Some(ParseTree::ClassInstanceCreationExpression(
+                class_instance_creation_expression,
+            )),
+            (Expression::ClassInstanceCreation { .. }, _) => None,
+            (Expression::ArrayCreation { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Expression::ArrayCreation { layout, .. }, 1) => Some(ParseTree::Layout(layout)),
+            (
+                Expression::ArrayCreation {
+                    array_creation_expression,
+                    ..
+                },
+                2,
+            ) => Some(ParseTree::ArrayCreationExpression(
+                array_creation_expression,
+            )),
+            (Expression::ArrayCreation { .. }, _) => None,
             (Expression::FieldAccess { expression, .. }, 0) => {
                 Some(ParseTree::Expression(expression))
             }
@@ -18491,7 +18586,7 @@ impl<'a> Expression<'a> {
             (Expression::ArrayAccess { .. }, _) => None,
             (Expression::Postfix { expression, .. }, 0) => Some(ParseTree::Expression(expression)),
             (Expression::Postfix { layout, .. }, 1) => Some(ParseTree::Layout(layout)),
-            (Expression::Postfix { alt_3, .. }, 2) => Some(ParseTree::Alt3(alt_3)),
+            (Expression::Postfix { alt_2, .. }, 2) => Some(ParseTree::Alt2(alt_2)),
             (Expression::Postfix { .. }, _) => None,
             (Expression::MethodRef { expression, .. }, 0) => {
                 Some(ParseTree::Expression(expression))
@@ -18505,11 +18600,11 @@ impl<'a> Expression<'a> {
             (Expression::MethodRef { layout_5, .. }, 5) => Some(ParseTree::Layout(layout_5)),
             (Expression::MethodRef { identifier, .. }, 6) => Some(ParseTree::Token(*identifier)),
             (Expression::MethodRef { .. }, _) => None,
-            (Expression::Prefix { alt_4, .. }, 0) => Some(ParseTree::Alt4(alt_4)),
+            (Expression::Prefix { alt_3, .. }, 0) => Some(ParseTree::Alt3(alt_3)),
             (Expression::Prefix { layout, .. }, 1) => Some(ParseTree::Layout(layout)),
             (Expression::Prefix { expression, .. }, 2) => Some(ParseTree::Expression(expression)),
             (Expression::Prefix { .. }, _) => None,
-            (Expression::Complement { alt_5, .. }, 0) => Some(ParseTree::Alt5(alt_5)),
+            (Expression::Complement { alt_4, .. }, 0) => Some(ParseTree::Alt4(alt_4)),
             (Expression::Complement { layout, .. }, 1) => Some(ParseTree::Layout(layout)),
             (Expression::Complement { expression, .. }, 2) => {
                 Some(ParseTree::Expression(expression))
@@ -18540,41 +18635,41 @@ impl<'a> Expression<'a> {
             (Expression::RefCast { layout_5, .. }, 5) => Some(ParseTree::Layout(layout_5)),
             (Expression::RefCast { expression, .. }, 6) => Some(ParseTree::Expression(expression)),
             (Expression::RefCast { .. }, _) => None,
-            (Expression::Alt18 { expression_0, .. }, 0) => {
+            (Expression::Alt19 { expression_0, .. }, 0) => {
                 Some(ParseTree::Expression(expression_0))
             }
-            (Expression::Alt18 { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
-            (Expression::Alt18 { alt_6, .. }, 2) => Some(ParseTree::Alt6(alt_6)),
-            (Expression::Alt18 { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
-            (Expression::Alt18 { expression_4, .. }, 4) => {
+            (Expression::Alt19 { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
+            (Expression::Alt19 { alt_5, .. }, 2) => Some(ParseTree::Alt5(alt_5)),
+            (Expression::Alt19 { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
+            (Expression::Alt19 { expression_4, .. }, 4) => {
                 Some(ParseTree::Expression(expression_4))
             }
-            (Expression::Alt18 { .. }, _) => None,
+            (Expression::Alt19 { .. }, _) => None,
             (Expression::Additive { expression_0, .. }, 0) => {
                 Some(ParseTree::Expression(expression_0))
             }
             (Expression::Additive { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
-            (Expression::Additive { alt_7, .. }, 2) => Some(ParseTree::Alt7(alt_7)),
+            (Expression::Additive { alt_6, .. }, 2) => Some(ParseTree::Alt6(alt_6)),
             (Expression::Additive { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
             (Expression::Additive { expression_4, .. }, 4) => {
                 Some(ParseTree::Expression(expression_4))
             }
             (Expression::Additive { .. }, _) => None,
-            (Expression::Alt20 { expression_0, .. }, 0) => {
+            (Expression::Alt21 { expression_0, .. }, 0) => {
                 Some(ParseTree::Expression(expression_0))
             }
-            (Expression::Alt20 { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
-            (Expression::Alt20 { alt_8, .. }, 2) => Some(ParseTree::Alt8(alt_8)),
-            (Expression::Alt20 { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
-            (Expression::Alt20 { expression_4, .. }, 4) => {
+            (Expression::Alt21 { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
+            (Expression::Alt21 { alt_7, .. }, 2) => Some(ParseTree::Alt7(alt_7)),
+            (Expression::Alt21 { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
+            (Expression::Alt21 { expression_4, .. }, 4) => {
                 Some(ParseTree::Expression(expression_4))
             }
-            (Expression::Alt20 { .. }, _) => None,
+            (Expression::Alt21 { .. }, _) => None,
             (Expression::Comparison { expression_0, .. }, 0) => {
                 Some(ParseTree::Expression(expression_0))
             }
             (Expression::Comparison { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
-            (Expression::Comparison { alt_9, .. }, 2) => Some(ParseTree::Alt9(alt_9)),
+            (Expression::Comparison { alt_8, .. }, 2) => Some(ParseTree::Alt8(alt_8)),
             (Expression::Comparison { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
             (Expression::Comparison { expression_4, .. }, 4) => {
                 Some(ParseTree::Expression(expression_4))
@@ -18586,23 +18681,13 @@ impl<'a> Expression<'a> {
             (Expression::InstanceOf { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
             (Expression::InstanceOf { lit_2, .. }, 2) => Some(ParseTree::Token(*lit_2)),
             (Expression::InstanceOf { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
-            (Expression::InstanceOf { alt_10, .. }, 4) => Some(ParseTree::Alt10(alt_10)),
+            (Expression::InstanceOf { alt_9, .. }, 4) => Some(ParseTree::Alt9(alt_9)),
             (Expression::InstanceOf { .. }, _) => None,
-            (Expression::Alt23 { expression_0, .. }, 0) => {
-                Some(ParseTree::Expression(expression_0))
-            }
-            (Expression::Alt23 { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
-            (Expression::Alt23 { alt_11, .. }, 2) => Some(ParseTree::Alt11(alt_11)),
-            (Expression::Alt23 { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
-            (Expression::Alt23 { expression_4, .. }, 4) => {
-                Some(ParseTree::Expression(expression_4))
-            }
-            (Expression::Alt23 { .. }, _) => None,
             (Expression::Alt24 { expression_0, .. }, 0) => {
                 Some(ParseTree::Expression(expression_0))
             }
             (Expression::Alt24 { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
-            (Expression::Alt24 { lit_2, .. }, 2) => Some(ParseTree::Token(*lit_2)),
+            (Expression::Alt24 { alt_10, .. }, 2) => Some(ParseTree::Alt10(alt_10)),
             (Expression::Alt24 { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
             (Expression::Alt24 { expression_4, .. }, 4) => {
                 Some(ParseTree::Expression(expression_4))
@@ -18648,6 +18733,16 @@ impl<'a> Expression<'a> {
                 Some(ParseTree::Expression(expression_4))
             }
             (Expression::Alt28 { .. }, _) => None,
+            (Expression::Alt29 { expression_0, .. }, 0) => {
+                Some(ParseTree::Expression(expression_0))
+            }
+            (Expression::Alt29 { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
+            (Expression::Alt29 { lit_2, .. }, 2) => Some(ParseTree::Token(*lit_2)),
+            (Expression::Alt29 { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
+            (Expression::Alt29 { expression_4, .. }, 4) => {
+                Some(ParseTree::Expression(expression_4))
+            }
+            (Expression::Alt29 { .. }, _) => None,
             (Expression::Conditional { expression_0, .. }, 0) => {
                 Some(ParseTree::Expression(expression_0))
             }
@@ -18688,7 +18783,7 @@ impl<'a> Expression<'a> {
     pub(crate) fn child_count(&self) -> usize {
         match self {
             Expression::Primary { .. } => 1usize,
-            Expression::SwitchExpression { .. } => 9usize,
+            Expression::Switch { .. } => 9usize,
             Expression::MethodInvocation { .. } => 1usize,
             Expression::TypeMethodRef { .. } => 7usize,
             Expression::ConstructorRef { .. } => 7usize,
@@ -18696,7 +18791,8 @@ impl<'a> Expression<'a> {
             Expression::ArrayMethodRef { .. } => 7usize,
             Expression::SuperMethodRef { .. } => 7usize,
             Expression::QualifiedSuperMethodRef { .. } => 11usize,
-            Expression::New { .. } => 3usize,
+            Expression::ClassInstanceCreation { .. } => 3usize,
+            Expression::ArrayCreation { .. } => 3usize,
             Expression::FieldAccess { .. } => 5usize,
             Expression::ArrayAccess { .. } => 7usize,
             Expression::Postfix { .. } => 3usize,
@@ -18705,17 +18801,17 @@ impl<'a> Expression<'a> {
             Expression::Complement { .. } => 3usize,
             Expression::PrimitiveCast { .. } => 7usize,
             Expression::RefCast { .. } => 7usize,
-            Expression::Alt18 { .. } => 5usize,
+            Expression::Alt19 { .. } => 5usize,
             Expression::Additive { .. } => 5usize,
-            Expression::Alt20 { .. } => 5usize,
+            Expression::Alt21 { .. } => 5usize,
             Expression::Comparison { .. } => 5usize,
             Expression::InstanceOf { .. } => 5usize,
-            Expression::Alt23 { .. } => 5usize,
             Expression::Alt24 { .. } => 5usize,
             Expression::Alt25 { .. } => 5usize,
             Expression::Alt26 { .. } => 5usize,
             Expression::Alt27 { .. } => 5usize,
             Expression::Alt28 { .. } => 5usize,
+            Expression::Alt29 { .. } => 5usize,
             Expression::Conditional { .. } => 9usize,
             Expression::Assignment { .. } => 5usize,
             Expression::Lambda { .. } => 1usize,
@@ -18725,7 +18821,7 @@ impl<'a> Expression<'a> {
     pub fn span(&self) -> Span {
         match self {
             Expression::Primary { span, .. } => *span,
-            Expression::SwitchExpression { span, .. } => *span,
+            Expression::Switch { span, .. } => *span,
             Expression::MethodInvocation { span, .. } => *span,
             Expression::TypeMethodRef { span, .. } => *span,
             Expression::ConstructorRef { span, .. } => *span,
@@ -18733,7 +18829,8 @@ impl<'a> Expression<'a> {
             Expression::ArrayMethodRef { span, .. } => *span,
             Expression::SuperMethodRef { span, .. } => *span,
             Expression::QualifiedSuperMethodRef { span, .. } => *span,
-            Expression::New { span, .. } => *span,
+            Expression::ClassInstanceCreation { span, .. } => *span,
+            Expression::ArrayCreation { span, .. } => *span,
             Expression::FieldAccess { span, .. } => *span,
             Expression::ArrayAccess { span, .. } => *span,
             Expression::Postfix { span, .. } => *span,
@@ -18742,17 +18839,17 @@ impl<'a> Expression<'a> {
             Expression::Complement { span, .. } => *span,
             Expression::PrimitiveCast { span, .. } => *span,
             Expression::RefCast { span, .. } => *span,
-            Expression::Alt18 { span, .. } => *span,
+            Expression::Alt19 { span, .. } => *span,
             Expression::Additive { span, .. } => *span,
-            Expression::Alt20 { span, .. } => *span,
+            Expression::Alt21 { span, .. } => *span,
             Expression::Comparison { span, .. } => *span,
             Expression::InstanceOf { span, .. } => *span,
-            Expression::Alt23 { span, .. } => *span,
             Expression::Alt24 { span, .. } => *span,
             Expression::Alt25 { span, .. } => *span,
             Expression::Alt26 { span, .. } => *span,
             Expression::Alt27 { span, .. } => *span,
             Expression::Alt28 { span, .. } => *span,
+            Expression::Alt29 { span, .. } => *span,
             Expression::Conditional { span, .. } => *span,
             Expression::Assignment { span, .. } => *span,
             Expression::Lambda { span, .. } => *span,
@@ -18763,6 +18860,36 @@ impl<'a> Expression<'a> {
         match self {
             Expression::Amb(_) => "Amb",
             _ => "Expression",
+        }
+    }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            Expression::Primary { .. } => Some("Primary"),
+            Expression::Switch { .. } => Some("Switch"),
+            Expression::MethodInvocation { .. } => Some("MethodInvocation"),
+            Expression::TypeMethodRef { .. } => Some("TypeMethodRef"),
+            Expression::ConstructorRef { .. } => Some("ConstructorRef"),
+            Expression::ArrayConstructorRef { .. } => Some("ArrayConstructorRef"),
+            Expression::ArrayMethodRef { .. } => Some("ArrayMethodRef"),
+            Expression::SuperMethodRef { .. } => Some("SuperMethodRef"),
+            Expression::QualifiedSuperMethodRef { .. } => Some("QualifiedSuperMethodRef"),
+            Expression::ClassInstanceCreation { .. } => Some("ClassInstanceCreation"),
+            Expression::ArrayCreation { .. } => Some("ArrayCreation"),
+            Expression::FieldAccess { .. } => Some("FieldAccess"),
+            Expression::ArrayAccess { .. } => Some("ArrayAccess"),
+            Expression::Postfix { .. } => Some("Postfix"),
+            Expression::MethodRef { .. } => Some("MethodRef"),
+            Expression::Prefix { .. } => Some("Prefix"),
+            Expression::Complement { .. } => Some("Complement"),
+            Expression::PrimitiveCast { .. } => Some("PrimitiveCast"),
+            Expression::RefCast { .. } => Some("RefCast"),
+            Expression::Additive { .. } => Some("Additive"),
+            Expression::Comparison { .. } => Some("Comparison"),
+            Expression::InstanceOf { .. } => Some("InstanceOf"),
+            Expression::Conditional { .. } => Some("Conditional"),
+            Expression::Assignment { .. } => Some("Assignment"),
+            Expression::Lambda { .. } => Some("Lambda"),
+            _ => None,
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -19045,7 +19172,7 @@ impl<'a> Primary<'a> {
             (Primary::Super { layout, .. }, 1) => Some(ParseTree::Layout(layout)),
             (Primary::Super { super_suffix, .. }, 2) => Some(ParseTree::SuperSuffix(super_suffix)),
             (Primary::Super { .. }, _) => None,
-            (Primary::Type { alt_12, .. }, 0) => Some(ParseTree::Alt12(alt_12)),
+            (Primary::Type { alt_11, .. }, 0) => Some(ParseTree::Alt11(alt_11)),
             (Primary::Type { layout_1, .. }, 1) => Some(ParseTree::Layout(layout_1)),
             (Primary::Type { lit_2, .. }, 2) => Some(ParseTree::Token(*lit_2)),
             (Primary::Type { layout_3, .. }, 3) => Some(ParseTree::Layout(layout_3)),
@@ -19086,6 +19213,17 @@ impl<'a> Primary<'a> {
         match self {
             Primary::Amb(_) => "Amb",
             _ => "Primary",
+        }
+    }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            Primary::Literal { .. } => Some("Literal"),
+            Primary::Identifier { .. } => Some("Identifier"),
+            Primary::This { .. } => Some("This"),
+            Primary::Super { .. } => Some("Super"),
+            Primary::Type { .. } => Some("Type"),
+            Primary::Expression { .. } => Some("Expression"),
+            _ => None,
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -19399,7 +19537,7 @@ impl<'a> PrimitiveType<'a> {
         match (self, index) {
             (PrimitiveType::Alt0 { annotations, .. }, 0) => Some(ParseTree::Star4(annotations)),
             (PrimitiveType::Alt0 { layout, .. }, 1) => Some(ParseTree::Layout(layout)),
-            (PrimitiveType::Alt0 { alt_13, .. }, 2) => Some(ParseTree::Alt13(alt_13)),
+            (PrimitiveType::Alt0 { alt_12, .. }, 2) => Some(ParseTree::Alt12(alt_12)),
             (PrimitiveType::Alt0 { .. }, _) => None,
             (PrimitiveType::Amb(alts), _) => alts.get(index).copied(),
         }
@@ -19437,9 +19575,9 @@ impl<'a> PrimitiveType<'a> {
             PrimitiveType::Amb(_) => panic!("PrimitiveType is ambiguous"),
         }
     }
-    pub fn alt_13(&self) -> &'a Alt13<'a> {
+    pub fn alt_12(&self) -> &'a Alt12<'a> {
         match self {
-            PrimitiveType::Alt0 { alt_13, .. } => alt_13,
+            PrimitiveType::Alt0 { alt_12, .. } => alt_12,
             PrimitiveType::Amb(_) => panic!("PrimitiveType is ambiguous"),
         }
     }
@@ -19873,6 +20011,13 @@ impl<'a> TypeArgument<'a> {
             _ => "TypeArgument",
         }
     }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            TypeArgument::Simple { .. } => Some("Simple"),
+            TypeArgument::WildCard { .. } => Some("WildCard"),
+            _ => None,
+        }
+    }
     pub fn origin(&self) -> Option<Origin> {
         None
     }
@@ -19883,7 +20028,7 @@ impl<'a> ArrayType<'a> {
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (ArrayType::Alt0 { alt_15, .. }, 0) => Some(ParseTree::Alt15(alt_15)),
+            (ArrayType::Alt0 { alt_14, .. }, 0) => Some(ParseTree::Alt14(alt_14)),
             (ArrayType::Alt0 { layout, .. }, 1) => Some(ParseTree::Layout(layout)),
             (ArrayType::Alt0 { plus_16, .. }, 2) => Some(ParseTree::Plus16(plus_16)),
             (ArrayType::Alt0 { .. }, _) => None,
@@ -19911,9 +20056,9 @@ impl<'a> ArrayType<'a> {
     pub fn origin(&self) -> Option<Origin> {
         None
     }
-    pub fn alt_15(&self) -> &'a Alt15<'a> {
+    pub fn alt_14(&self) -> &'a Alt14<'a> {
         match self {
-            ArrayType::Alt0 { alt_15, .. } => alt_15,
+            ArrayType::Alt0 { alt_14, .. } => alt_14,
             ArrayType::Amb(_) => panic!("ArrayType is ambiguous"),
         }
     }
@@ -20162,7 +20307,7 @@ impl<'a> UnannArrayType<'a> {
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (UnannArrayType::Alt0 { alt_16, .. }, 0) => Some(ParseTree::Alt16(alt_16)),
+            (UnannArrayType::Alt0 { alt_15, .. }, 0) => Some(ParseTree::Alt15(alt_15)),
             (UnannArrayType::Alt0 { layout, .. }, 1) => Some(ParseTree::Layout(layout)),
             (UnannArrayType::Alt0 { plus_16, .. }, 2) => Some(ParseTree::Plus16(plus_16)),
             (UnannArrayType::Alt0 { .. }, _) => None,
@@ -20190,9 +20335,9 @@ impl<'a> UnannArrayType<'a> {
     pub fn origin(&self) -> Option<Origin> {
         None
     }
-    pub fn alt_16(&self) -> &'a Alt16<'a> {
+    pub fn alt_15(&self) -> &'a Alt15<'a> {
         match self {
-            UnannArrayType::Alt0 { alt_16, .. } => alt_16,
+            UnannArrayType::Alt0 { alt_15, .. } => alt_15,
             UnannArrayType::Amb(_) => panic!("UnannArrayType is ambiguous"),
         }
     }
@@ -20283,6 +20428,18 @@ impl<'a> Literal<'a> {
             _ => "Literal",
         }
     }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            Literal::Integer { .. } => Some("Integer"),
+            Literal::Float { .. } => Some("Float"),
+            Literal::Boolean { .. } => Some("Boolean"),
+            Literal::Character { .. } => Some("Character"),
+            Literal::String { .. } => Some("String"),
+            Literal::TextBlock { .. } => Some("TextBlock"),
+            Literal::Null { .. } => Some("Null"),
+            _ => None,
+        }
+    }
     pub fn origin(&self) -> Option<Origin> {
         None
     }
@@ -20354,6 +20511,15 @@ impl<'a> Selector<'a> {
         match self {
             Selector::Amb(_) => "Amb",
             _ => "Selector",
+        }
+    }
+    pub fn alternative_label(&self) -> Option<&'static str> {
+        match self {
+            Selector::Identifier { .. } => Some("Identifier"),
+            Selector::Method { .. } => Some("Method"),
+            Selector::Super { .. } => Some("Super"),
+            Selector::New { .. } => Some("New"),
+            _ => None,
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -20585,7 +20751,7 @@ impl<'a> ArrayCreationExpression<'a> {
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (ArrayCreationExpression::Alt0 { alt_17, .. }, 0) => Some(ParseTree::Alt17(alt_17)),
+            (ArrayCreationExpression::Alt0 { alt_16, .. }, 0) => Some(ParseTree::Alt16(alt_16)),
             (ArrayCreationExpression::Alt0 { layout_1, .. }, 1) => {
                 Some(ParseTree::Layout(layout_1))
             }
@@ -20595,7 +20761,7 @@ impl<'a> ArrayCreationExpression<'a> {
             }
             (ArrayCreationExpression::Alt0 { star_13, .. }, 4) => Some(ParseTree::Star13(star_13)),
             (ArrayCreationExpression::Alt0 { .. }, _) => None,
-            (ArrayCreationExpression::Alt1 { alt_18, .. }, 0) => Some(ParseTree::Alt18(alt_18)),
+            (ArrayCreationExpression::Alt1 { alt_17, .. }, 0) => Some(ParseTree::Alt17(alt_17)),
             (ArrayCreationExpression::Alt1 { layout_1, .. }, 1) => {
                 Some(ParseTree::Layout(layout_1))
             }
@@ -27414,25 +27580,9 @@ impl<'a> Alt2<'a> {
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (
-                Alt2::Alt0 {
-                    class_instance_creation_expression,
-                    ..
-                },
-                0,
-            ) => Some(ParseTree::ClassInstanceCreationExpression(
-                class_instance_creation_expression,
-            )),
+            (Alt2::Alt0 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
             (Alt2::Alt0 { .. }, _) => None,
-            (
-                Alt2::Alt1 {
-                    array_creation_expression,
-                    ..
-                },
-                0,
-            ) => Some(ParseTree::ArrayCreationExpression(
-                array_creation_expression,
-            )),
+            (Alt2::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
             (Alt2::Alt1 { .. }, _) => None,
             (Alt2::Amb(alts), _) => alts.get(index).copied(),
         }
@@ -27454,7 +27604,7 @@ impl<'a> Alt2<'a> {
     pub fn display_name(&self) -> &'static str {
         match self {
             Alt2::Amb(_) => "Amb",
-            _ => "(ClassInstanceCreationExpression | ArrayCreationExpression)",
+            _ => "(\"++\" | \"--\")",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -27474,6 +27624,10 @@ impl<'a> Alt3<'a> {
             (Alt3::Alt0 { .. }, _) => None,
             (Alt3::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
             (Alt3::Alt1 { .. }, _) => None,
+            (Alt3::Alt2 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt3::Alt2 { .. }, _) => None,
+            (Alt3::Alt3 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt3::Alt3 { .. }, _) => None,
             (Alt3::Amb(alts), _) => alts.get(index).copied(),
         }
     }
@@ -27481,6 +27635,8 @@ impl<'a> Alt3<'a> {
         match self {
             Alt3::Alt0 { .. } => 1usize,
             Alt3::Alt1 { .. } => 1usize,
+            Alt3::Alt2 { .. } => 1usize,
+            Alt3::Alt3 { .. } => 1usize,
             Alt3::Amb(alts) => alts.len(),
         }
     }
@@ -27488,13 +27644,15 @@ impl<'a> Alt3<'a> {
         match self {
             Alt3::Alt0 { span, .. } => *span,
             Alt3::Alt1 { span, .. } => *span,
+            Alt3::Alt2 { span, .. } => *span,
+            Alt3::Alt3 { span, .. } => *span,
             Alt3::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
             Alt3::Amb(_) => "Amb",
-            _ => "(\"++\" | \"--\")",
+            _ => "(\"+\" | \"-\" | \"++\" | \"--\")",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -27514,10 +27672,6 @@ impl<'a> Alt4<'a> {
             (Alt4::Alt0 { .. }, _) => None,
             (Alt4::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
             (Alt4::Alt1 { .. }, _) => None,
-            (Alt4::Alt2 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt4::Alt2 { .. }, _) => None,
-            (Alt4::Alt3 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt4::Alt3 { .. }, _) => None,
             (Alt4::Amb(alts), _) => alts.get(index).copied(),
         }
     }
@@ -27525,8 +27679,6 @@ impl<'a> Alt4<'a> {
         match self {
             Alt4::Alt0 { .. } => 1usize,
             Alt4::Alt1 { .. } => 1usize,
-            Alt4::Alt2 { .. } => 1usize,
-            Alt4::Alt3 { .. } => 1usize,
             Alt4::Amb(alts) => alts.len(),
         }
     }
@@ -27534,60 +27686,18 @@ impl<'a> Alt4<'a> {
         match self {
             Alt4::Alt0 { span, .. } => *span,
             Alt4::Alt1 { span, .. } => *span,
-            Alt4::Alt2 { span, .. } => *span,
-            Alt4::Alt3 { span, .. } => *span,
             Alt4::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
             Alt4::Amb(_) => "Amb",
-            _ => "(\"+\" | \"-\" | \"++\" | \"--\")",
-        }
-    }
-    pub fn origin(&self) -> Option<Origin> {
-        match self {
-            Alt4::Amb(_) => None,
-            _ => Some(Origin::Alt),
-        }
-    }
-}
-impl<'a> Alt5<'a> {
-    pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
-        ParseTree::Alt5(self)
-    }
-    pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
-        match (self, index) {
-            (Alt5::Alt0 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt5::Alt0 { .. }, _) => None,
-            (Alt5::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt5::Alt1 { .. }, _) => None,
-            (Alt5::Amb(alts), _) => alts.get(index).copied(),
-        }
-    }
-    pub(crate) fn child_count(&self) -> usize {
-        match self {
-            Alt5::Alt0 { .. } => 1usize,
-            Alt5::Alt1 { .. } => 1usize,
-            Alt5::Amb(alts) => alts.len(),
-        }
-    }
-    pub fn span(&self) -> Span {
-        match self {
-            Alt5::Alt0 { span, .. } => *span,
-            Alt5::Alt1 { span, .. } => *span,
-            Alt5::Amb(alts) => alts[0].span(),
-        }
-    }
-    pub fn display_name(&self) -> &'static str {
-        match self {
-            Alt5::Amb(_) => "Amb",
             _ => "(\"!\" | \"~\")",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
         match self {
-            Alt5::Amb(_) => None,
+            Alt4::Amb(_) => None,
             _ => Some(Origin::Alt),
         }
     }
@@ -27657,6 +27767,50 @@ impl<'a> Plus45<'a> {
             })
     }
 }
+impl<'a> Alt5<'a> {
+    pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
+        ParseTree::Alt5(self)
+    }
+    pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
+        match (self, index) {
+            (Alt5::Alt0 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt5::Alt0 { .. }, _) => None,
+            (Alt5::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt5::Alt1 { .. }, _) => None,
+            (Alt5::Alt2 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt5::Alt2 { .. }, _) => None,
+            (Alt5::Amb(alts), _) => alts.get(index).copied(),
+        }
+    }
+    pub(crate) fn child_count(&self) -> usize {
+        match self {
+            Alt5::Alt0 { .. } => 1usize,
+            Alt5::Alt1 { .. } => 1usize,
+            Alt5::Alt2 { .. } => 1usize,
+            Alt5::Amb(alts) => alts.len(),
+        }
+    }
+    pub fn span(&self) -> Span {
+        match self {
+            Alt5::Alt0 { span, .. } => *span,
+            Alt5::Alt1 { span, .. } => *span,
+            Alt5::Alt2 { span, .. } => *span,
+            Alt5::Amb(alts) => alts[0].span(),
+        }
+    }
+    pub fn display_name(&self) -> &'static str {
+        match self {
+            Alt5::Amb(_) => "Amb",
+            _ => "(\"*\" | \"/\" | \"%\")",
+        }
+    }
+    pub fn origin(&self) -> Option<Origin> {
+        match self {
+            Alt5::Amb(_) => None,
+            _ => Some(Origin::Alt),
+        }
+    }
+}
 impl<'a> Alt6<'a> {
     pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
         ParseTree::Alt6(self)
@@ -27667,8 +27821,6 @@ impl<'a> Alt6<'a> {
             (Alt6::Alt0 { .. }, _) => None,
             (Alt6::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
             (Alt6::Alt1 { .. }, _) => None,
-            (Alt6::Alt2 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt6::Alt2 { .. }, _) => None,
             (Alt6::Amb(alts), _) => alts.get(index).copied(),
         }
     }
@@ -27676,7 +27828,6 @@ impl<'a> Alt6<'a> {
         match self {
             Alt6::Alt0 { .. } => 1usize,
             Alt6::Alt1 { .. } => 1usize,
-            Alt6::Alt2 { .. } => 1usize,
             Alt6::Amb(alts) => alts.len(),
         }
     }
@@ -27684,14 +27835,13 @@ impl<'a> Alt6<'a> {
         match self {
             Alt6::Alt0 { span, .. } => *span,
             Alt6::Alt1 { span, .. } => *span,
-            Alt6::Alt2 { span, .. } => *span,
             Alt6::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
             Alt6::Amb(_) => "Amb",
-            _ => "(\"*\" | \"/\" | \"%\")",
+            _ => "(\"+\" | \"-\")",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -27711,6 +27861,8 @@ impl<'a> Alt7<'a> {
             (Alt7::Alt0 { .. }, _) => None,
             (Alt7::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
             (Alt7::Alt1 { .. }, _) => None,
+            (Alt7::Alt2 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt7::Alt2 { .. }, _) => None,
             (Alt7::Amb(alts), _) => alts.get(index).copied(),
         }
     }
@@ -27718,6 +27870,7 @@ impl<'a> Alt7<'a> {
         match self {
             Alt7::Alt0 { .. } => 1usize,
             Alt7::Alt1 { .. } => 1usize,
+            Alt7::Alt2 { .. } => 1usize,
             Alt7::Amb(alts) => alts.len(),
         }
     }
@@ -27725,13 +27878,14 @@ impl<'a> Alt7<'a> {
         match self {
             Alt7::Alt0 { span, .. } => *span,
             Alt7::Alt1 { span, .. } => *span,
+            Alt7::Alt2 { span, .. } => *span,
             Alt7::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
             Alt7::Amb(_) => "Amb",
-            _ => "(\"+\" | \"-\")",
+            _ => "(\"<<\" | \">>\" | \">>>\")",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -27753,6 +27907,8 @@ impl<'a> Alt8<'a> {
             (Alt8::Alt1 { .. }, _) => None,
             (Alt8::Alt2 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
             (Alt8::Alt2 { .. }, _) => None,
+            (Alt8::Alt3 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt8::Alt3 { .. }, _) => None,
             (Alt8::Amb(alts), _) => alts.get(index).copied(),
         }
     }
@@ -27761,6 +27917,7 @@ impl<'a> Alt8<'a> {
             Alt8::Alt0 { .. } => 1usize,
             Alt8::Alt1 { .. } => 1usize,
             Alt8::Alt2 { .. } => 1usize,
+            Alt8::Alt3 { .. } => 1usize,
             Alt8::Amb(alts) => alts.len(),
         }
     }
@@ -27769,13 +27926,14 @@ impl<'a> Alt8<'a> {
             Alt8::Alt0 { span, .. } => *span,
             Alt8::Alt1 { span, .. } => *span,
             Alt8::Alt2 { span, .. } => *span,
+            Alt8::Alt3 { span, .. } => *span,
             Alt8::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
             Alt8::Amb(_) => "Amb",
-            _ => "(\"<<\" | \">>\" | \">>>\")",
+            _ => "(\"<\" | \">\" | \"<=\" | \">=\")",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -27791,14 +27949,12 @@ impl<'a> Alt9<'a> {
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (Alt9::Alt0 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt9::Alt0 { reference_type, .. }, 0) => {
+                Some(ParseTree::ReferenceType(reference_type))
+            }
             (Alt9::Alt0 { .. }, _) => None,
-            (Alt9::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt9::Alt1 { pattern, .. }, 0) => Some(ParseTree::Pattern(pattern)),
             (Alt9::Alt1 { .. }, _) => None,
-            (Alt9::Alt2 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt9::Alt2 { .. }, _) => None,
-            (Alt9::Alt3 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt9::Alt3 { .. }, _) => None,
             (Alt9::Amb(alts), _) => alts.get(index).copied(),
         }
     }
@@ -27806,8 +27962,6 @@ impl<'a> Alt9<'a> {
         match self {
             Alt9::Alt0 { .. } => 1usize,
             Alt9::Alt1 { .. } => 1usize,
-            Alt9::Alt2 { .. } => 1usize,
-            Alt9::Alt3 { .. } => 1usize,
             Alt9::Amb(alts) => alts.len(),
         }
     }
@@ -27815,15 +27969,13 @@ impl<'a> Alt9<'a> {
         match self {
             Alt9::Alt0 { span, .. } => *span,
             Alt9::Alt1 { span, .. } => *span,
-            Alt9::Alt2 { span, .. } => *span,
-            Alt9::Alt3 { span, .. } => *span,
             Alt9::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
             Alt9::Amb(_) => "Amb",
-            _ => "(\"<\" | \">\" | \"<=\" | \">=\")",
+            _ => "(ReferenceType | Pattern)",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -27839,11 +27991,9 @@ impl<'a> Alt10<'a> {
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (Alt10::Alt0 { reference_type, .. }, 0) => {
-                Some(ParseTree::ReferenceType(reference_type))
-            }
+            (Alt10::Alt0 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
             (Alt10::Alt0 { .. }, _) => None,
-            (Alt10::Alt1 { pattern, .. }, 0) => Some(ParseTree::Pattern(pattern)),
+            (Alt10::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
             (Alt10::Alt1 { .. }, _) => None,
             (Alt10::Amb(alts), _) => alts.get(index).copied(),
         }
@@ -27865,52 +28015,12 @@ impl<'a> Alt10<'a> {
     pub fn display_name(&self) -> &'static str {
         match self {
             Alt10::Amb(_) => "Amb",
-            _ => "(ReferenceType | Pattern)",
-        }
-    }
-    pub fn origin(&self) -> Option<Origin> {
-        match self {
-            Alt10::Amb(_) => None,
-            _ => Some(Origin::Alt),
-        }
-    }
-}
-impl<'a> Alt11<'a> {
-    pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
-        ParseTree::Alt11(self)
-    }
-    pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
-        match (self, index) {
-            (Alt11::Alt0 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt11::Alt0 { .. }, _) => None,
-            (Alt11::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt11::Alt1 { .. }, _) => None,
-            (Alt11::Amb(alts), _) => alts.get(index).copied(),
-        }
-    }
-    pub(crate) fn child_count(&self) -> usize {
-        match self {
-            Alt11::Alt0 { .. } => 1usize,
-            Alt11::Alt1 { .. } => 1usize,
-            Alt11::Amb(alts) => alts.len(),
-        }
-    }
-    pub fn span(&self) -> Span {
-        match self {
-            Alt11::Alt0 { span, .. } => *span,
-            Alt11::Alt1 { span, .. } => *span,
-            Alt11::Amb(alts) => alts[0].span(),
-        }
-    }
-    pub fn display_name(&self) -> &'static str {
-        match self {
-            Alt11::Amb(_) => "Amb",
             _ => "(\"==\" | \"!=\")",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
         match self {
-            Alt11::Amb(_) => None,
+            Alt10::Amb(_) => None,
             _ => Some(Origin::Alt),
         }
     }
@@ -28101,42 +28211,42 @@ impl<'a> Opt36<'a> {
         }
     }
 }
-impl<'a> Alt12<'a> {
+impl<'a> Alt11<'a> {
     pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
-        ParseTree::Alt12(self)
+        ParseTree::Alt11(self)
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (Alt12::Alt0 { r#type, .. }, 0) => Some(ParseTree::Type(r#type)),
-            (Alt12::Alt0 { .. }, _) => None,
-            (Alt12::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt12::Alt1 { .. }, _) => None,
-            (Alt12::Amb(alts), _) => alts.get(index).copied(),
+            (Alt11::Alt0 { r#type, .. }, 0) => Some(ParseTree::Type(r#type)),
+            (Alt11::Alt0 { .. }, _) => None,
+            (Alt11::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt11::Alt1 { .. }, _) => None,
+            (Alt11::Amb(alts), _) => alts.get(index).copied(),
         }
     }
     pub(crate) fn child_count(&self) -> usize {
         match self {
-            Alt12::Alt0 { .. } => 1usize,
-            Alt12::Alt1 { .. } => 1usize,
-            Alt12::Amb(alts) => alts.len(),
+            Alt11::Alt0 { .. } => 1usize,
+            Alt11::Alt1 { .. } => 1usize,
+            Alt11::Amb(alts) => alts.len(),
         }
     }
     pub fn span(&self) -> Span {
         match self {
-            Alt12::Alt0 { span, .. } => *span,
-            Alt12::Alt1 { span, .. } => *span,
-            Alt12::Amb(alts) => alts[0].span(),
+            Alt11::Alt0 { span, .. } => *span,
+            Alt11::Alt1 { span, .. } => *span,
+            Alt11::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
-            Alt12::Amb(_) => "Amb",
+            Alt11::Amb(_) => "Amb",
             _ => "(Type | \"void\")",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
         match self {
-            Alt12::Amb(_) => None,
+            Alt11::Amb(_) => None,
             _ => Some(Origin::Alt),
         }
     }
@@ -28241,60 +28351,60 @@ impl<'a> Star31<'a> {
         plus.into_iter().flat_map(|plus| plus.identifiers())
     }
 }
-impl<'a> Alt13<'a> {
+impl<'a> Alt12<'a> {
     pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
-        ParseTree::Alt13(self)
+        ParseTree::Alt12(self)
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (Alt13::Alt0 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt13::Alt0 { .. }, _) => None,
-            (Alt13::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt13::Alt1 { .. }, _) => None,
-            (Alt13::Alt2 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt13::Alt2 { .. }, _) => None,
-            (Alt13::Alt3 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt13::Alt3 { .. }, _) => None,
-            (Alt13::Alt4 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt13::Alt4 { .. }, _) => None,
-            (Alt13::Alt5 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt13::Alt5 { .. }, _) => None,
-            (Alt13::Alt6 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt13::Alt6 { .. }, _) => None,
-            (Alt13::Alt7 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt13::Alt7 { .. }, _) => None,
-            (Alt13::Amb(alts), _) => alts.get(index).copied(),
+            (Alt12::Alt0 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt12::Alt0 { .. }, _) => None,
+            (Alt12::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt12::Alt1 { .. }, _) => None,
+            (Alt12::Alt2 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt12::Alt2 { .. }, _) => None,
+            (Alt12::Alt3 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt12::Alt3 { .. }, _) => None,
+            (Alt12::Alt4 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt12::Alt4 { .. }, _) => None,
+            (Alt12::Alt5 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt12::Alt5 { .. }, _) => None,
+            (Alt12::Alt6 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt12::Alt6 { .. }, _) => None,
+            (Alt12::Alt7 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt12::Alt7 { .. }, _) => None,
+            (Alt12::Amb(alts), _) => alts.get(index).copied(),
         }
     }
     pub(crate) fn child_count(&self) -> usize {
         match self {
-            Alt13::Alt0 { .. } => 1usize,
-            Alt13::Alt1 { .. } => 1usize,
-            Alt13::Alt2 { .. } => 1usize,
-            Alt13::Alt3 { .. } => 1usize,
-            Alt13::Alt4 { .. } => 1usize,
-            Alt13::Alt5 { .. } => 1usize,
-            Alt13::Alt6 { .. } => 1usize,
-            Alt13::Alt7 { .. } => 1usize,
-            Alt13::Amb(alts) => alts.len(),
+            Alt12::Alt0 { .. } => 1usize,
+            Alt12::Alt1 { .. } => 1usize,
+            Alt12::Alt2 { .. } => 1usize,
+            Alt12::Alt3 { .. } => 1usize,
+            Alt12::Alt4 { .. } => 1usize,
+            Alt12::Alt5 { .. } => 1usize,
+            Alt12::Alt6 { .. } => 1usize,
+            Alt12::Alt7 { .. } => 1usize,
+            Alt12::Amb(alts) => alts.len(),
         }
     }
     pub fn span(&self) -> Span {
         match self {
-            Alt13::Alt0 { span, .. } => *span,
-            Alt13::Alt1 { span, .. } => *span,
-            Alt13::Alt2 { span, .. } => *span,
-            Alt13::Alt3 { span, .. } => *span,
-            Alt13::Alt4 { span, .. } => *span,
-            Alt13::Alt5 { span, .. } => *span,
-            Alt13::Alt6 { span, .. } => *span,
-            Alt13::Alt7 { span, .. } => *span,
-            Alt13::Amb(alts) => alts[0].span(),
+            Alt12::Alt0 { span, .. } => *span,
+            Alt12::Alt1 { span, .. } => *span,
+            Alt12::Alt2 { span, .. } => *span,
+            Alt12::Alt3 { span, .. } => *span,
+            Alt12::Alt4 { span, .. } => *span,
+            Alt12::Alt5 { span, .. } => *span,
+            Alt12::Alt6 { span, .. } => *span,
+            Alt12::Alt7 { span, .. } => *span,
+            Alt12::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
-            Alt13::Amb(_) => "Amb",
+            Alt12::Amb(_) => "Amb",
             _ => {
                 "(\"byte\" | \"short\" | \"char\" | \"int\" | \"long\" | \"float\" | \"double\" | \"boolean\")"
             }
@@ -28302,7 +28412,7 @@ impl<'a> Alt13<'a> {
     }
     pub fn origin(&self) -> Option<Origin> {
         match self {
-            Alt13::Amb(_) => None,
+            Alt12::Amb(_) => None,
             _ => Some(Origin::Alt),
         }
     }
@@ -28607,42 +28717,42 @@ impl<'a> Plus50<'a> {
             })
     }
 }
-impl<'a> Alt14<'a> {
+impl<'a> Alt13<'a> {
     pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
-        ParseTree::Alt14(self)
+        ParseTree::Alt13(self)
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (Alt14::Alt0 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt14::Alt0 { .. }, _) => None,
-            (Alt14::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
-            (Alt14::Alt1 { .. }, _) => None,
-            (Alt14::Amb(alts), _) => alts.get(index).copied(),
+            (Alt13::Alt0 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt13::Alt0 { .. }, _) => None,
+            (Alt13::Alt1 { lit_0, .. }, 0) => Some(ParseTree::Token(*lit_0)),
+            (Alt13::Alt1 { .. }, _) => None,
+            (Alt13::Amb(alts), _) => alts.get(index).copied(),
         }
     }
     pub(crate) fn child_count(&self) -> usize {
         match self {
-            Alt14::Alt0 { .. } => 1usize,
-            Alt14::Alt1 { .. } => 1usize,
-            Alt14::Amb(alts) => alts.len(),
+            Alt13::Alt0 { .. } => 1usize,
+            Alt13::Alt1 { .. } => 1usize,
+            Alt13::Amb(alts) => alts.len(),
         }
     }
     pub fn span(&self) -> Span {
         match self {
-            Alt14::Alt0 { span, .. } => *span,
-            Alt14::Alt1 { span, .. } => *span,
-            Alt14::Amb(alts) => alts[0].span(),
+            Alt13::Alt0 { span, .. } => *span,
+            Alt13::Alt1 { span, .. } => *span,
+            Alt13::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
-            Alt14::Amb(_) => "Amb",
+            Alt13::Amb(_) => "Amb",
             _ => "(\"extends\" | \"super\")",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
         match self {
-            Alt14::Amb(_) => None,
+            Alt13::Amb(_) => None,
             _ => Some(Origin::Alt),
         }
     }
@@ -28653,7 +28763,7 @@ impl<'a> Opt38<'a> {
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (Opt38::Alt0 { alt_14, .. }, 0) => Some(ParseTree::Alt14(alt_14)),
+            (Opt38::Alt0 { alt_13, .. }, 0) => Some(ParseTree::Alt13(alt_13)),
             (Opt38::Alt0 { layout, .. }, 1) => Some(ParseTree::Layout(layout)),
             (Opt38::Alt0 { reference_type, .. }, 2) => {
                 Some(ParseTree::ReferenceType(reference_type))
@@ -28689,9 +28799,9 @@ impl<'a> Opt38<'a> {
             _ => Some(Origin::Opt),
         }
     }
-    pub fn alt_14(&self) -> Option<&'a Alt14<'a>> {
+    pub fn alt_13(&self) -> Option<&'a Alt13<'a>> {
         match self {
-            Opt38::Alt0 { alt_14, .. } => Some(*alt_14),
+            Opt38::Alt0 { alt_13, .. } => Some(*alt_13),
             Opt38::Alt1 { .. } => None,
             Opt38::Amb(_) => panic!("Opt_38 is ambiguous"),
         }
@@ -28711,17 +28821,68 @@ impl<'a> Opt38<'a> {
         }
     }
 }
+impl<'a> Alt14<'a> {
+    pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
+        ParseTree::Alt14(self)
+    }
+    pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
+        match (self, index) {
+            (Alt14::Alt0 { class_type, .. }, 0) => Some(ParseTree::ClassType(class_type)),
+            (Alt14::Alt0 { .. }, _) => None,
+            (Alt14::Alt1 { primitive_type, .. }, 0) => {
+                Some(ParseTree::PrimitiveType(primitive_type))
+            }
+            (Alt14::Alt1 { .. }, _) => None,
+            (Alt14::Amb(alts), _) => alts.get(index).copied(),
+        }
+    }
+    pub(crate) fn child_count(&self) -> usize {
+        match self {
+            Alt14::Alt0 { .. } => 1usize,
+            Alt14::Alt1 { .. } => 1usize,
+            Alt14::Amb(alts) => alts.len(),
+        }
+    }
+    pub fn span(&self) -> Span {
+        match self {
+            Alt14::Alt0 { span, .. } => *span,
+            Alt14::Alt1 { span, .. } => *span,
+            Alt14::Amb(alts) => alts[0].span(),
+        }
+    }
+    pub fn display_name(&self) -> &'static str {
+        match self {
+            Alt14::Amb(_) => "Amb",
+            _ => "(ClassType | PrimitiveType)",
+        }
+    }
+    pub fn origin(&self) -> Option<Origin> {
+        match self {
+            Alt14::Amb(_) => None,
+            _ => Some(Origin::Alt),
+        }
+    }
+}
 impl<'a> Alt15<'a> {
     pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
         ParseTree::Alt15(self)
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (Alt15::Alt0 { class_type, .. }, 0) => Some(ParseTree::ClassType(class_type)),
+            (
+                Alt15::Alt0 {
+                    unann_class_type, ..
+                },
+                0,
+            ) => Some(ParseTree::UnannClassType(unann_class_type)),
             (Alt15::Alt0 { .. }, _) => None,
-            (Alt15::Alt1 { primitive_type, .. }, 0) => {
-                Some(ParseTree::PrimitiveType(primitive_type))
-            }
+            (
+                Alt15::Alt1 {
+                    unann_primitive_type,
+                    ..
+                },
+                0,
+            ) => Some(ParseTree::UnannPrimitiveType(unann_primitive_type)),
             (Alt15::Alt1 { .. }, _) => None,
             (Alt15::Amb(alts), _) => alts.get(index).copied(),
         }
@@ -28743,7 +28904,7 @@ impl<'a> Alt15<'a> {
     pub fn display_name(&self) -> &'static str {
         match self {
             Alt15::Amb(_) => "Amb",
-            _ => "(ClassType | PrimitiveType)",
+            _ => "(UnannClassType | UnannPrimitiveType)",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
@@ -28759,20 +28920,13 @@ impl<'a> Alt16<'a> {
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (
-                Alt16::Alt0 {
-                    unann_class_type, ..
-                },
-                0,
-            ) => Some(ParseTree::UnannClassType(unann_class_type)),
+            (Alt16::Alt0 { primitive_type, .. }, 0) => {
+                Some(ParseTree::PrimitiveType(primitive_type))
+            }
             (Alt16::Alt0 { .. }, _) => None,
-            (
-                Alt16::Alt1 {
-                    unann_primitive_type,
-                    ..
-                },
-                0,
-            ) => Some(ParseTree::UnannPrimitiveType(unann_primitive_type)),
+            (Alt16::Alt1 { reference_type, .. }, 0) => {
+                Some(ParseTree::ReferenceType(reference_type))
+            }
             (Alt16::Alt1 { .. }, _) => None,
             (Alt16::Amb(alts), _) => alts.get(index).copied(),
         }
@@ -28794,56 +28948,12 @@ impl<'a> Alt16<'a> {
     pub fn display_name(&self) -> &'static str {
         match self {
             Alt16::Amb(_) => "Amb",
-            _ => "(UnannClassType | UnannPrimitiveType)",
-        }
-    }
-    pub fn origin(&self) -> Option<Origin> {
-        match self {
-            Alt16::Amb(_) => None,
-            _ => Some(Origin::Alt),
-        }
-    }
-}
-impl<'a> Alt17<'a> {
-    pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
-        ParseTree::Alt17(self)
-    }
-    pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
-        match (self, index) {
-            (Alt17::Alt0 { primitive_type, .. }, 0) => {
-                Some(ParseTree::PrimitiveType(primitive_type))
-            }
-            (Alt17::Alt0 { .. }, _) => None,
-            (Alt17::Alt1 { reference_type, .. }, 0) => {
-                Some(ParseTree::ReferenceType(reference_type))
-            }
-            (Alt17::Alt1 { .. }, _) => None,
-            (Alt17::Amb(alts), _) => alts.get(index).copied(),
-        }
-    }
-    pub(crate) fn child_count(&self) -> usize {
-        match self {
-            Alt17::Alt0 { .. } => 1usize,
-            Alt17::Alt1 { .. } => 1usize,
-            Alt17::Amb(alts) => alts.len(),
-        }
-    }
-    pub fn span(&self) -> Span {
-        match self {
-            Alt17::Alt0 { span, .. } => *span,
-            Alt17::Alt1 { span, .. } => *span,
-            Alt17::Amb(alts) => alts[0].span(),
-        }
-    }
-    pub fn display_name(&self) -> &'static str {
-        match self {
-            Alt17::Amb(_) => "Amb",
             _ => "(PrimitiveType | ReferenceType)",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
         match self {
-            Alt17::Amb(_) => None,
+            Alt16::Amb(_) => None,
             _ => Some(Origin::Alt),
         }
     }
@@ -28902,44 +29012,44 @@ impl<'a> Plus51<'a> {
         }
     }
 }
-impl<'a> Alt18<'a> {
+impl<'a> Alt17<'a> {
     pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
-        ParseTree::Alt18(self)
+        ParseTree::Alt17(self)
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (Alt18::Alt0 { primitive_type, .. }, 0) => {
+            (Alt17::Alt0 { primitive_type, .. }, 0) => {
                 Some(ParseTree::PrimitiveType(primitive_type))
             }
-            (Alt18::Alt0 { .. }, _) => None,
-            (Alt18::Alt1 { class_type, .. }, 0) => Some(ParseTree::ClassType(class_type)),
-            (Alt18::Alt1 { .. }, _) => None,
-            (Alt18::Amb(alts), _) => alts.get(index).copied(),
+            (Alt17::Alt0 { .. }, _) => None,
+            (Alt17::Alt1 { class_type, .. }, 0) => Some(ParseTree::ClassType(class_type)),
+            (Alt17::Alt1 { .. }, _) => None,
+            (Alt17::Amb(alts), _) => alts.get(index).copied(),
         }
     }
     pub(crate) fn child_count(&self) -> usize {
         match self {
-            Alt18::Alt0 { .. } => 1usize,
-            Alt18::Alt1 { .. } => 1usize,
-            Alt18::Amb(alts) => alts.len(),
+            Alt17::Alt0 { .. } => 1usize,
+            Alt17::Alt1 { .. } => 1usize,
+            Alt17::Amb(alts) => alts.len(),
         }
     }
     pub fn span(&self) -> Span {
         match self {
-            Alt18::Alt0 { span, .. } => *span,
-            Alt18::Alt1 { span, .. } => *span,
-            Alt18::Amb(alts) => alts[0].span(),
+            Alt17::Alt0 { span, .. } => *span,
+            Alt17::Alt1 { span, .. } => *span,
+            Alt17::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
-            Alt18::Amb(_) => "Amb",
+            Alt17::Amb(_) => "Amb",
             _ => "(PrimitiveType | ClassType)",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
         match self {
-            Alt18::Amb(_) => None,
+            Alt17::Amb(_) => None,
             _ => Some(Origin::Alt),
         }
     }
@@ -29137,42 +29247,42 @@ impl<'a> Plus53<'a> {
             })
     }
 }
-impl<'a> Alt19<'a> {
+impl<'a> Alt18<'a> {
     pub fn as_parse_tree(&'a self) -> ParseTree<'a> {
-        ParseTree::Alt19(self)
+        ParseTree::Alt18(self)
     }
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
-            (Alt19::Alt0 { white_space, .. }, 0) => Some(ParseTree::Token(*white_space)),
-            (Alt19::Alt0 { .. }, _) => None,
-            (Alt19::Alt1 { comment, .. }, 0) => Some(ParseTree::Token(*comment)),
-            (Alt19::Alt1 { .. }, _) => None,
-            (Alt19::Amb(alts), _) => alts.get(index).copied(),
+            (Alt18::Alt0 { white_space, .. }, 0) => Some(ParseTree::Token(*white_space)),
+            (Alt18::Alt0 { .. }, _) => None,
+            (Alt18::Alt1 { comment, .. }, 0) => Some(ParseTree::Token(*comment)),
+            (Alt18::Alt1 { .. }, _) => None,
+            (Alt18::Amb(alts), _) => alts.get(index).copied(),
         }
     }
     pub(crate) fn child_count(&self) -> usize {
         match self {
-            Alt19::Alt0 { .. } => 1usize,
-            Alt19::Alt1 { .. } => 1usize,
-            Alt19::Amb(alts) => alts.len(),
+            Alt18::Alt0 { .. } => 1usize,
+            Alt18::Alt1 { .. } => 1usize,
+            Alt18::Amb(alts) => alts.len(),
         }
     }
     pub fn span(&self) -> Span {
         match self {
-            Alt19::Alt0 { span, .. } => *span,
-            Alt19::Alt1 { span, .. } => *span,
-            Alt19::Amb(alts) => alts[0].span(),
+            Alt18::Alt0 { span, .. } => *span,
+            Alt18::Alt1 { span, .. } => *span,
+            Alt18::Amb(alts) => alts[0].span(),
         }
     }
     pub fn display_name(&self) -> &'static str {
         match self {
-            Alt19::Amb(_) => "Amb",
+            Alt18::Amb(_) => "Amb",
             _ => "(WhiteSpace | Comment)",
         }
     }
     pub fn origin(&self) -> Option<Origin> {
         match self {
-            Alt19::Amb(_) => None,
+            Alt18::Amb(_) => None,
             _ => Some(Origin::Alt),
         }
     }
@@ -29184,9 +29294,9 @@ impl<'a> Plus54<'a> {
     pub(crate) fn child(&self, index: usize) -> Option<ParseTree<'a>> {
         match (self, index) {
             (Plus54::Alt0 { plus_54, .. }, 0) => Some(ParseTree::Plus54(plus_54)),
-            (Plus54::Alt0 { alt_19, .. }, 1) => Some(ParseTree::Alt19(alt_19)),
+            (Plus54::Alt0 { alt_18, .. }, 1) => Some(ParseTree::Alt18(alt_18)),
             (Plus54::Alt0 { .. }, _) => None,
-            (Plus54::Alt1 { alt_19, .. }, 0) => Some(ParseTree::Alt19(alt_19)),
+            (Plus54::Alt1 { alt_18, .. }, 0) => Some(ParseTree::Alt18(alt_18)),
             (Plus54::Alt1 { .. }, _) => None,
             (Plus54::Amb(alts), _) => alts.get(index).copied(),
         }
@@ -29221,7 +29331,7 @@ impl<'a> Plus54<'a> {
         list_children(self.as_parse_tree())
             .into_iter()
             .filter_map(|node| match node {
-                ParseTree::Alt19(Alt19::Alt0 { white_space, .. }) => Some(*white_space),
+                ParseTree::Alt18(Alt18::Alt0 { white_space, .. }) => Some(*white_space),
                 other if other.is_amb() => panic!("Plus_54 is ambiguous"),
                 _ => None,
             })
@@ -29230,7 +29340,7 @@ impl<'a> Plus54<'a> {
         list_children(self.as_parse_tree())
             .into_iter()
             .filter_map(|node| match node {
-                ParseTree::Alt19(Alt19::Alt1 { comment, .. }) => Some(*comment),
+                ParseTree::Alt18(Alt18::Alt1 { comment, .. }) => Some(*comment),
                 other if other.is_amb() => panic!("Plus_54 is ambiguous"),
                 _ => None,
             })
@@ -29940,138 +30050,116 @@ impl<'a> Alt1<'a> {
         }
     }
 }
-impl<'a> Alt2<'a> {
-    pub fn as_class_instance_creation_expression(
-        &self,
-    ) -> Option<&ClassInstanceCreationExpression<'a>> {
-        match self {
-            Alt2::Alt0 {
-                class_instance_creation_expression,
-                ..
-            } => Some(class_instance_creation_expression),
-            _ => None,
-        }
-    }
-    pub fn as_array_creation_expression(&self) -> Option<&ArrayCreationExpression<'a>> {
-        match self {
-            Alt2::Alt1 {
-                array_creation_expression,
-                ..
-            } => Some(array_creation_expression),
-            _ => None,
-        }
-    }
-}
-impl<'a> Alt10<'a> {
+impl<'a> Alt9<'a> {
     pub fn as_reference_type(&self) -> Option<&ReferenceType<'a>> {
         match self {
-            Alt10::Alt0 { reference_type, .. } => Some(reference_type),
+            Alt9::Alt0 { reference_type, .. } => Some(reference_type),
             _ => None,
         }
     }
     pub fn as_pattern(&self) -> Option<&Pattern<'a>> {
         match self {
-            Alt10::Alt1 { pattern, .. } => Some(pattern),
+            Alt9::Alt1 { pattern, .. } => Some(pattern),
             _ => None,
         }
     }
 }
-impl<'a> Alt12<'a> {
+impl<'a> Alt11<'a> {
     pub fn as_type(&self) -> Option<&Type<'a>> {
         match self {
-            Alt12::Alt0 { r#type, .. } => Some(r#type),
+            Alt11::Alt0 { r#type, .. } => Some(r#type),
             _ => None,
         }
     }
     pub fn as_void(&self) -> Option<&Token> {
         match self {
-            Alt12::Alt1 { lit_0, .. } => Some(lit_0),
+            Alt11::Alt1 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
 }
-impl<'a> Alt13<'a> {
+impl<'a> Alt12<'a> {
     pub fn as_byte(&self) -> Option<&Token> {
         match self {
-            Alt13::Alt0 { lit_0, .. } => Some(lit_0),
+            Alt12::Alt0 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
     pub fn as_short(&self) -> Option<&Token> {
         match self {
-            Alt13::Alt1 { lit_0, .. } => Some(lit_0),
+            Alt12::Alt1 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
     pub fn as_char(&self) -> Option<&Token> {
         match self {
-            Alt13::Alt2 { lit_0, .. } => Some(lit_0),
+            Alt12::Alt2 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
     pub fn as_int(&self) -> Option<&Token> {
         match self {
-            Alt13::Alt3 { lit_0, .. } => Some(lit_0),
+            Alt12::Alt3 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
     pub fn as_long(&self) -> Option<&Token> {
         match self {
-            Alt13::Alt4 { lit_0, .. } => Some(lit_0),
+            Alt12::Alt4 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
     pub fn as_float(&self) -> Option<&Token> {
         match self {
-            Alt13::Alt5 { lit_0, .. } => Some(lit_0),
+            Alt12::Alt5 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
     pub fn as_double(&self) -> Option<&Token> {
         match self {
-            Alt13::Alt6 { lit_0, .. } => Some(lit_0),
+            Alt12::Alt6 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
     pub fn as_boolean(&self) -> Option<&Token> {
         match self {
-            Alt13::Alt7 { lit_0, .. } => Some(lit_0),
+            Alt12::Alt7 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
 }
-impl<'a> Alt14<'a> {
+impl<'a> Alt13<'a> {
     pub fn as_extends(&self) -> Option<&Token> {
         match self {
-            Alt14::Alt0 { lit_0, .. } => Some(lit_0),
+            Alt13::Alt0 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
     pub fn as_super(&self) -> Option<&Token> {
         match self {
-            Alt14::Alt1 { lit_0, .. } => Some(lit_0),
+            Alt13::Alt1 { lit_0, .. } => Some(lit_0),
             _ => None,
         }
     }
 }
-impl<'a> Alt15<'a> {
+impl<'a> Alt14<'a> {
     pub fn as_class_type(&self) -> Option<&ClassType<'a>> {
         match self {
-            Alt15::Alt0 { class_type, .. } => Some(class_type),
+            Alt14::Alt0 { class_type, .. } => Some(class_type),
             _ => None,
         }
     }
     pub fn as_primitive_type(&self) -> Option<&PrimitiveType<'a>> {
         match self {
-            Alt15::Alt1 { primitive_type, .. } => Some(primitive_type),
+            Alt14::Alt1 { primitive_type, .. } => Some(primitive_type),
             _ => None,
         }
     }
 }
-impl<'a> Alt16<'a> {
+impl<'a> Alt15<'a> {
     pub fn as_unann_class_type(&self) -> Option<&UnannClassType<'a>> {
         match self {
-            Alt16::Alt0 {
+            Alt15::Alt0 {
                 unann_class_type, ..
             } => Some(unann_class_type),
             _ => None,
@@ -30079,10 +30167,24 @@ impl<'a> Alt16<'a> {
     }
     pub fn as_unann_primitive_type(&self) -> Option<&UnannPrimitiveType<'a>> {
         match self {
-            Alt16::Alt1 {
+            Alt15::Alt1 {
                 unann_primitive_type,
                 ..
             } => Some(unann_primitive_type),
+            _ => None,
+        }
+    }
+}
+impl<'a> Alt16<'a> {
+    pub fn as_primitive_type(&self) -> Option<&PrimitiveType<'a>> {
+        match self {
+            Alt16::Alt0 { primitive_type, .. } => Some(primitive_type),
+            _ => None,
+        }
+    }
+    pub fn as_reference_type(&self) -> Option<&ReferenceType<'a>> {
+        match self {
+            Alt16::Alt1 { reference_type, .. } => Some(reference_type),
             _ => None,
         }
     }
@@ -30094,37 +30196,23 @@ impl<'a> Alt17<'a> {
             _ => None,
         }
     }
-    pub fn as_reference_type(&self) -> Option<&ReferenceType<'a>> {
+    pub fn as_class_type(&self) -> Option<&ClassType<'a>> {
         match self {
-            Alt17::Alt1 { reference_type, .. } => Some(reference_type),
+            Alt17::Alt1 { class_type, .. } => Some(class_type),
             _ => None,
         }
     }
 }
 impl<'a> Alt18<'a> {
-    pub fn as_primitive_type(&self) -> Option<&PrimitiveType<'a>> {
-        match self {
-            Alt18::Alt0 { primitive_type, .. } => Some(primitive_type),
-            _ => None,
-        }
-    }
-    pub fn as_class_type(&self) -> Option<&ClassType<'a>> {
-        match self {
-            Alt18::Alt1 { class_type, .. } => Some(class_type),
-            _ => None,
-        }
-    }
-}
-impl<'a> Alt19<'a> {
     pub fn as_white_space(&self) -> Option<&Token> {
         match self {
-            Alt19::Alt0 { white_space, .. } => Some(white_space),
+            Alt18::Alt0 { white_space, .. } => Some(white_space),
             _ => None,
         }
     }
     pub fn as_comment(&self) -> Option<&Token> {
         match self {
-            Alt19::Alt1 { comment, .. } => Some(comment),
+            Alt18::Alt1 { comment, .. } => Some(comment),
             _ => None,
         }
     }
@@ -31003,38 +31091,37 @@ impl<'a> JavaParseTreeBuilder<'a> {
             grammar::ALT_2 => ParseTree::Alt2(self.arena.alloc(Alt2::Amb(alternatives))),
             grammar::ALT_3 => ParseTree::Alt3(self.arena.alloc(Alt3::Amb(alternatives))),
             grammar::ALT_4 => ParseTree::Alt4(self.arena.alloc(Alt4::Amb(alternatives))),
-            grammar::ALT_5 => ParseTree::Alt5(self.arena.alloc(Alt5::Amb(alternatives))),
             grammar::PLUS_45 => ParseTree::Plus45(self.arena.alloc(Plus45::Amb(alternatives))),
+            grammar::ALT_5 => ParseTree::Alt5(self.arena.alloc(Alt5::Amb(alternatives))),
             grammar::ALT_6 => ParseTree::Alt6(self.arena.alloc(Alt6::Amb(alternatives))),
             grammar::ALT_7 => ParseTree::Alt7(self.arena.alloc(Alt7::Amb(alternatives))),
             grammar::ALT_8 => ParseTree::Alt8(self.arena.alloc(Alt8::Amb(alternatives))),
             grammar::ALT_9 => ParseTree::Alt9(self.arena.alloc(Alt9::Amb(alternatives))),
             grammar::ALT_10 => ParseTree::Alt10(self.arena.alloc(Alt10::Amb(alternatives))),
-            grammar::ALT_11 => ParseTree::Alt11(self.arena.alloc(Alt11::Amb(alternatives))),
             grammar::PLUS_46 => ParseTree::Plus46(self.arena.alloc(Plus46::Amb(alternatives))),
             grammar::STAR_30 => ParseTree::Star30(self.arena.alloc(Star30::Amb(alternatives))),
             grammar::OPT_36 => ParseTree::Opt36(self.arena.alloc(Opt36::Amb(alternatives))),
-            grammar::ALT_12 => ParseTree::Alt12(self.arena.alloc(Alt12::Amb(alternatives))),
+            grammar::ALT_11 => ParseTree::Alt11(self.arena.alloc(Alt11::Amb(alternatives))),
             grammar::PLUS_47 => ParseTree::Plus47(self.arena.alloc(Plus47::Amb(alternatives))),
             grammar::STAR_31 => ParseTree::Star31(self.arena.alloc(Star31::Amb(alternatives))),
-            grammar::ALT_13 => ParseTree::Alt13(self.arena.alloc(Alt13::Amb(alternatives))),
+            grammar::ALT_12 => ParseTree::Alt12(self.arena.alloc(Alt12::Amb(alternatives))),
             grammar::PLUS_48 => ParseTree::Plus48(self.arena.alloc(Plus48::Amb(alternatives))),
             grammar::STAR_32 => ParseTree::Star32(self.arena.alloc(Star32::Amb(alternatives))),
             grammar::PLUS_49 => ParseTree::Plus49(self.arena.alloc(Plus49::Amb(alternatives))),
             grammar::STAR_33 => ParseTree::Star33(self.arena.alloc(Star33::Amb(alternatives))),
             grammar::OPT_37 => ParseTree::Opt37(self.arena.alloc(Opt37::Amb(alternatives))),
             grammar::PLUS_50 => ParseTree::Plus50(self.arena.alloc(Plus50::Amb(alternatives))),
-            grammar::ALT_14 => ParseTree::Alt14(self.arena.alloc(Alt14::Amb(alternatives))),
+            grammar::ALT_13 => ParseTree::Alt13(self.arena.alloc(Alt13::Amb(alternatives))),
             grammar::OPT_38 => ParseTree::Opt38(self.arena.alloc(Opt38::Amb(alternatives))),
+            grammar::ALT_14 => ParseTree::Alt14(self.arena.alloc(Alt14::Amb(alternatives))),
             grammar::ALT_15 => ParseTree::Alt15(self.arena.alloc(Alt15::Amb(alternatives))),
             grammar::ALT_16 => ParseTree::Alt16(self.arena.alloc(Alt16::Amb(alternatives))),
-            grammar::ALT_17 => ParseTree::Alt17(self.arena.alloc(Alt17::Amb(alternatives))),
             grammar::PLUS_51 => ParseTree::Plus51(self.arena.alloc(Plus51::Amb(alternatives))),
-            grammar::ALT_18 => ParseTree::Alt18(self.arena.alloc(Alt18::Amb(alternatives))),
+            grammar::ALT_17 => ParseTree::Alt17(self.arena.alloc(Alt17::Amb(alternatives))),
             grammar::OPT_39 => ParseTree::Opt39(self.arena.alloc(Opt39::Amb(alternatives))),
             grammar::PLUS_52 => ParseTree::Plus52(self.arena.alloc(Plus52::Amb(alternatives))),
             grammar::PLUS_53 => ParseTree::Plus53(self.arena.alloc(Plus53::Amb(alternatives))),
-            grammar::ALT_19 => ParseTree::Alt19(self.arena.alloc(Alt19::Amb(alternatives))),
+            grammar::ALT_18 => ParseTree::Alt18(self.arena.alloc(Alt18::Amb(alternatives))),
             grammar::PLUS_54 => ParseTree::Plus54(self.arena.alloc(Plus54::Amb(alternatives))),
             grammar::STAR_34 => ParseTree::Star34(self.arena.alloc(Star34::Amb(alternatives))),
             grammar::START_COMPILATION_UNIT => {
@@ -35148,11 +35235,11 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
             }
             // Primary = (Type | "void") Layout "." Layout "class" #Type
             SlotId(1074) => {
-                let &[lit_4, layout_3, lit_2, layout_1, alt_12] = children else {
+                let &[lit_4, layout_3, lit_2, layout_1, alt_11] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Primary(self.arena.alloc(Primary::Type {
-                    alt_12: alt_12.unwrap_alt_12(),
+                    alt_11: alt_11.unwrap_alt_11(),
                     layout_1: layout_1.unwrap_layout(),
                     lit_2: lit_2.unwrap_token(),
                     layout_3: layout_3.unwrap_layout(),
@@ -35258,13 +35345,13 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
             // PrimitiveType = Annotation* Layout ("byte" | "short" | "char" | "int" | "long" | "float" |
             // "double" | "boolean")
             SlotId(1108) => {
-                let &[alt_13, layout, annotations] = children else {
+                let &[alt_12, layout, annotations] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::PrimitiveType(self.arena.alloc(PrimitiveType::Alt0 {
                     annotations: annotations.unwrap_star_4(),
                     layout: layout.unwrap_layout(),
-                    alt_13: alt_13.unwrap_alt_13(),
+                    alt_12: alt_12.unwrap_alt_12(),
                     span,
                 }))
             }
@@ -35426,11 +35513,11 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
             }
             // ArrayType = (ClassType | PrimitiveType) Layout (Annotation* "[" "]")+
             SlotId(1160) => {
-                let &[plus_16, layout, alt_15] = children else {
+                let &[plus_16, layout, alt_14] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::ArrayType(self.arena.alloc(ArrayType::Alt0 {
-                    alt_15: alt_15.unwrap_alt_15(),
+                    alt_14: alt_14.unwrap_alt_14(),
                     layout: layout.unwrap_layout(),
                     plus_16: plus_16.unwrap_plus_16(),
                     span,
@@ -35602,11 +35689,11 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
             }
             // UnannArrayType = (UnannClassType | UnannPrimitiveType) Layout (Annotation* "[" "]")+
             SlotId(1204) => {
-                let &[plus_16, layout, alt_16] = children else {
+                let &[plus_16, layout, alt_15] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::UnannArrayType(self.arena.alloc(UnannArrayType::Alt0 {
-                    alt_16: alt_16.unwrap_alt_16(),
+                    alt_15: alt_15.unwrap_alt_15(),
                     layout: layout.unwrap_layout(),
                     plus_16: plus_16.unwrap_plus_16(),
                     span,
@@ -35825,12 +35912,12 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
             // ArrayCreationExpression = (PrimitiveType | ReferenceType) Layout (Annotation* "["
             // Expression "]")+ Layout (Annotation* "[" "]")*
             SlotId(1266) => {
-                let &[star_13, layout_3, plus_51, layout_1, alt_17] = children else {
+                let &[star_13, layout_3, plus_51, layout_1, alt_16] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::ArrayCreationExpression(self.arena.alloc(
                     ArrayCreationExpression::Alt0 {
-                        alt_17: alt_17.unwrap_alt_17(),
+                        alt_16: alt_16.unwrap_alt_16(),
                         layout_1: layout_1.unwrap_layout(),
                         plus_51: plus_51.unwrap_plus_51(),
                         layout_3: layout_3.unwrap_layout(),
@@ -35842,12 +35929,12 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
             // ArrayCreationExpression = (PrimitiveType | ClassType) Layout (Annotation* "[" "]")+ Layout
             // ArrayInitializer
             SlotId(1272) => {
-                let &[array_initializer, layout_3, plus_16, layout_1, alt_18] = children else {
+                let &[array_initializer, layout_3, plus_16, layout_1, alt_17] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::ArrayCreationExpression(self.arena.alloc(
                     ArrayCreationExpression::Alt1 {
-                        alt_18: alt_18.unwrap_alt_18(),
+                        alt_17: alt_17.unwrap_alt_17(),
                         layout_1: layout_1.unwrap_layout(),
                         plus_16: plus_16.unwrap_plus_16(),
                         layout_3: layout_3.unwrap_layout(),
@@ -38372,31 +38459,27 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 };
                 ParseTree::Opt35(self.arena.alloc(Opt35::Alt1 { span }))
             }
-            // Alt_2 = ClassInstanceCreationExpression
+            // Alt_2 = "++"
             SlotId(1870) => {
-                let &[class_instance_creation_expression] = children else {
+                let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt2(
-                    self.arena.alloc(Alt2::Alt0 {
-                        class_instance_creation_expression: class_instance_creation_expression
-                            .unwrap_class_instance_creation_expression(),
-                        span,
-                    }),
-                )
-            }
-            // Alt_2 = ArrayCreationExpression
-            SlotId(1872) => {
-                let &[array_creation_expression] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt2(self.arena.alloc(Alt2::Alt1 {
-                    array_creation_expression:
-                        array_creation_expression.unwrap_array_creation_expression(),
+                ParseTree::Alt2(self.arena.alloc(Alt2::Alt0 {
+                    lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
-            // Alt_3 = "++"
+            // Alt_2 = "--"
+            SlotId(1872) => {
+                let &[lit_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Alt2(self.arena.alloc(Alt2::Alt1 {
+                    lit_0: lit_0.unwrap_token(),
+                    span,
+                }))
+            }
+            // Alt_3 = "+"
             SlotId(1874) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
@@ -38406,7 +38489,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_3 = "--"
+            // Alt_3 = "-"
             SlotId(1876) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
@@ -38416,8 +38499,28 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_4 = "+"
+            // Alt_3 = "++"
             SlotId(1878) => {
+                let &[lit_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Alt3(self.arena.alloc(Alt3::Alt2 {
+                    lit_0: lit_0.unwrap_token(),
+                    span,
+                }))
+            }
+            // Alt_3 = "--"
+            SlotId(1880) => {
+                let &[lit_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Alt3(self.arena.alloc(Alt3::Alt3 {
+                    lit_0: lit_0.unwrap_token(),
+                    span,
+                }))
+            }
+            // Alt_4 = "!"
+            SlotId(1882) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38426,8 +38529,8 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_4 = "-"
-            SlotId(1880) => {
+            // Alt_4 = "~"
+            SlotId(1884) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38436,48 +38539,8 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_4 = "++"
-            SlotId(1882) => {
-                let &[lit_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt4(self.arena.alloc(Alt4::Alt2 {
-                    lit_0: lit_0.unwrap_token(),
-                    span,
-                }))
-            }
-            // Alt_4 = "--"
-            SlotId(1884) => {
-                let &[lit_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt4(self.arena.alloc(Alt4::Alt3 {
-                    lit_0: lit_0.unwrap_token(),
-                    span,
-                }))
-            }
-            // Alt_5 = "!"
-            SlotId(1886) => {
-                let &[lit_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt5(self.arena.alloc(Alt5::Alt0 {
-                    lit_0: lit_0.unwrap_token(),
-                    span,
-                }))
-            }
-            // Alt_5 = "~"
-            SlotId(1888) => {
-                let &[lit_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt5(self.arena.alloc(Alt5::Alt1 {
-                    lit_0: lit_0.unwrap_token(),
-                    span,
-                }))
-            }
             // Plus_45 = {ReferenceType "&"}+ Layout "&" Layout ReferenceType
-            SlotId(1894) => {
+            SlotId(1890) => {
                 let &[
                     reference_type_4,
                     layout_3,
@@ -38498,7 +38561,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Plus_45 = ReferenceType
-            SlotId(1896) => {
+            SlotId(1892) => {
                 let &[reference_type] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38507,8 +38570,38 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_6 = "*"
+            // Alt_5 = "*"
+            SlotId(1894) => {
+                let &[lit_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Alt5(self.arena.alloc(Alt5::Alt0 {
+                    lit_0: lit_0.unwrap_token(),
+                    span,
+                }))
+            }
+            // Alt_5 = "/"
+            SlotId(1896) => {
+                let &[lit_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Alt5(self.arena.alloc(Alt5::Alt1 {
+                    lit_0: lit_0.unwrap_token(),
+                    span,
+                }))
+            }
+            // Alt_5 = "%"
             SlotId(1898) => {
+                let &[lit_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Alt5(self.arena.alloc(Alt5::Alt2 {
+                    lit_0: lit_0.unwrap_token(),
+                    span,
+                }))
+            }
+            // Alt_6 = "+"
+            SlotId(1900) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38517,8 +38610,8 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_6 = "/"
-            SlotId(1900) => {
+            // Alt_6 = "-"
+            SlotId(1902) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38527,17 +38620,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_6 = "%"
-            SlotId(1902) => {
-                let &[lit_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt6(self.arena.alloc(Alt6::Alt2 {
-                    lit_0: lit_0.unwrap_token(),
-                    span,
-                }))
-            }
-            // Alt_7 = "+"
+            // Alt_7 = "<<"
             SlotId(1904) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
@@ -38547,7 +38630,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_7 = "-"
+            // Alt_7 = ">>"
             SlotId(1906) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
@@ -38557,8 +38640,18 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_8 = "<<"
+            // Alt_7 = ">>>"
             SlotId(1908) => {
+                let &[lit_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Alt7(self.arena.alloc(Alt7::Alt2 {
+                    lit_0: lit_0.unwrap_token(),
+                    span,
+                }))
+            }
+            // Alt_8 = "<"
+            SlotId(1910) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38567,8 +38660,8 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_8 = ">>"
-            SlotId(1910) => {
+            // Alt_8 = ">"
+            SlotId(1912) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38577,8 +38670,8 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_8 = ">>>"
-            SlotId(1912) => {
+            // Alt_8 = "<="
+            SlotId(1914) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38587,88 +38680,58 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_9 = "<"
-            SlotId(1914) => {
-                let &[lit_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt9(self.arena.alloc(Alt9::Alt0 {
-                    lit_0: lit_0.unwrap_token(),
-                    span,
-                }))
-            }
-            // Alt_9 = ">"
+            // Alt_8 = ">="
             SlotId(1916) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt9(self.arena.alloc(Alt9::Alt1 {
+                ParseTree::Alt8(self.arena.alloc(Alt8::Alt3 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
-            // Alt_9 = "<="
+            // Alt_9 = ReferenceType
             SlotId(1918) => {
-                let &[lit_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt9(self.arena.alloc(Alt9::Alt2 {
-                    lit_0: lit_0.unwrap_token(),
-                    span,
-                }))
-            }
-            // Alt_9 = ">="
-            SlotId(1920) => {
-                let &[lit_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt9(self.arena.alloc(Alt9::Alt3 {
-                    lit_0: lit_0.unwrap_token(),
-                    span,
-                }))
-            }
-            // Alt_10 = ReferenceType
-            SlotId(1922) => {
                 let &[reference_type] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt10(self.arena.alloc(Alt10::Alt0 {
+                ParseTree::Alt9(self.arena.alloc(Alt9::Alt0 {
                     reference_type: reference_type.unwrap_reference_type(),
                     span,
                 }))
             }
-            // Alt_10 = Pattern
-            SlotId(1924) => {
+            // Alt_9 = Pattern
+            SlotId(1920) => {
                 let &[pattern] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt10(self.arena.alloc(Alt10::Alt1 {
+                ParseTree::Alt9(self.arena.alloc(Alt9::Alt1 {
                     pattern: pattern.unwrap_pattern(),
                     span,
                 }))
             }
-            // Alt_11 = "=="
-            SlotId(1926) => {
+            // Alt_10 = "=="
+            SlotId(1922) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt11(self.arena.alloc(Alt11::Alt0 {
+                ParseTree::Alt10(self.arena.alloc(Alt10::Alt0 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
-            // Alt_11 = "!="
-            SlotId(1928) => {
+            // Alt_10 = "!="
+            SlotId(1924) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt11(self.arena.alloc(Alt11::Alt1 {
+                ParseTree::Alt10(self.arena.alloc(Alt10::Alt1 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
             // Plus_46 = {ComponentPattern ","}+ Layout "," Layout ComponentPattern
-            SlotId(1934) => {
+            SlotId(1930) => {
                 let &[
                     component_pattern_4,
                     layout_3,
@@ -38689,7 +38752,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Plus_46 = ComponentPattern
-            SlotId(1936) => {
+            SlotId(1932) => {
                 let &[component_pattern] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38699,7 +38762,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Star_30 = {ComponentPattern ","}+
-            SlotId(1938) => {
+            SlotId(1934) => {
                 let &[component_patterns] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38709,14 +38772,14 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Star_30 =
-            SlotId(1939) => {
+            SlotId(1935) => {
                 let &[] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Star30(self.arena.alloc(Star30::Alt1 { span }))
             }
             // Opt_36 = TypeName Layout "."
-            SlotId(1943) => {
+            SlotId(1939) => {
                 let &[lit_2, layout, type_name] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38728,34 +38791,34 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Opt_36 =
-            SlotId(1944) => {
+            SlotId(1940) => {
                 let &[] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Opt36(self.arena.alloc(Opt36::Alt1 { span }))
             }
-            // Alt_12 = Type
-            SlotId(1946) => {
+            // Alt_11 = Type
+            SlotId(1942) => {
                 let &[r#type] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt12(self.arena.alloc(Alt12::Alt0 {
+                ParseTree::Alt11(self.arena.alloc(Alt11::Alt0 {
                     r#type: r#type.unwrap_type(),
                     span,
                 }))
             }
-            // Alt_12 = "void"
-            SlotId(1948) => {
+            // Alt_11 = "void"
+            SlotId(1944) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt12(self.arena.alloc(Alt12::Alt1 {
+                ParseTree::Alt11(self.arena.alloc(Alt11::Alt1 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
             // Plus_47 = {Identifier "."}+ Layout "." Layout Identifier
-            SlotId(1954) => {
+            SlotId(1950) => {
                 let &[identifier_4, layout_3, lit_2, layout_1, identifiers_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38769,7 +38832,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Plus_47 = Identifier
-            SlotId(1956) => {
+            SlotId(1952) => {
                 let &[identifier] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38779,7 +38842,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Star_31 = (Identifier ".")+
-            SlotId(1958) => {
+            SlotId(1954) => {
                 let &[plus_41] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38789,95 +38852,95 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Star_31 =
-            SlotId(1959) => {
+            SlotId(1955) => {
                 let &[] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Star31(self.arena.alloc(Star31::Alt1 { span }))
             }
-            // Alt_13 = "byte"
+            // Alt_12 = "byte"
+            SlotId(1957) => {
+                let &[lit_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Alt12(self.arena.alloc(Alt12::Alt0 {
+                    lit_0: lit_0.unwrap_token(),
+                    span,
+                }))
+            }
+            // Alt_12 = "short"
+            SlotId(1959) => {
+                let &[lit_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Alt12(self.arena.alloc(Alt12::Alt1 {
+                    lit_0: lit_0.unwrap_token(),
+                    span,
+                }))
+            }
+            // Alt_12 = "char"
             SlotId(1961) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt13(self.arena.alloc(Alt13::Alt0 {
+                ParseTree::Alt12(self.arena.alloc(Alt12::Alt2 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
-            // Alt_13 = "short"
+            // Alt_12 = "int"
             SlotId(1963) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt13(self.arena.alloc(Alt13::Alt1 {
+                ParseTree::Alt12(self.arena.alloc(Alt12::Alt3 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
-            // Alt_13 = "char"
+            // Alt_12 = "long"
             SlotId(1965) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt13(self.arena.alloc(Alt13::Alt2 {
+                ParseTree::Alt12(self.arena.alloc(Alt12::Alt4 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
-            // Alt_13 = "int"
+            // Alt_12 = "float"
             SlotId(1967) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt13(self.arena.alloc(Alt13::Alt3 {
+                ParseTree::Alt12(self.arena.alloc(Alt12::Alt5 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
-            // Alt_13 = "long"
+            // Alt_12 = "double"
             SlotId(1969) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt13(self.arena.alloc(Alt13::Alt4 {
+                ParseTree::Alt12(self.arena.alloc(Alt12::Alt6 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
-            // Alt_13 = "float"
+            // Alt_12 = "boolean"
             SlotId(1971) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt13(self.arena.alloc(Alt13::Alt5 {
-                    lit_0: lit_0.unwrap_token(),
-                    span,
-                }))
-            }
-            // Alt_13 = "double"
-            SlotId(1973) => {
-                let &[lit_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt13(self.arena.alloc(Alt13::Alt6 {
-                    lit_0: lit_0.unwrap_token(),
-                    span,
-                }))
-            }
-            // Alt_13 = "boolean"
-            SlotId(1975) => {
-                let &[lit_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Alt13(self.arena.alloc(Alt13::Alt7 {
+                ParseTree::Alt12(self.arena.alloc(Alt12::Alt7 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
             // Plus_48 = ("." Annotation* TypeIdentifier TypeArguments?)+ Layout "." Layout Annotation*
             // Layout TypeIdentifier Layout TypeArguments?
-            SlotId(1985) => {
+            SlotId(1981) => {
                 let &[
                     type_arguments,
                     layout_7,
@@ -38906,7 +38969,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Plus_48 = "." Layout Annotation* Layout TypeIdentifier Layout TypeArguments?
-            SlotId(1993) => {
+            SlotId(1989) => {
                 let &[
                     type_arguments,
                     layout_5,
@@ -38931,7 +38994,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Star_32 = ("." Annotation* TypeIdentifier TypeArguments?)+
-            SlotId(1995) => {
+            SlotId(1991) => {
                 let &[plus_48] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38941,14 +39004,14 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Star_32 =
-            SlotId(1996) => {
+            SlotId(1992) => {
                 let &[] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Star32(self.arena.alloc(Star32::Alt1 { span }))
             }
             // Plus_49 = ("." Annotation* Identifier)+ Layout "." Layout Annotation* Layout Identifier
-            SlotId(2004) => {
+            SlotId(2000) => {
                 let &[
                     identifier,
                     layout_5,
@@ -38973,7 +39036,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Plus_49 = "." Layout Annotation* Layout Identifier
-            SlotId(2010) => {
+            SlotId(2006) => {
                 let &[identifier, layout_3, annotations, layout_1, lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38987,7 +39050,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Star_33 = ("." Annotation* Identifier)+
-            SlotId(2012) => {
+            SlotId(2008) => {
                 let &[plus_49] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -38997,14 +39060,14 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Star_33 =
-            SlotId(2013) => {
+            SlotId(2009) => {
                 let &[] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Star33(self.arena.alloc(Star33::Alt1 { span }))
             }
             // Opt_37 = TypeArgumentsOrDiamond
-            SlotId(2015) => {
+            SlotId(2011) => {
                 let &[type_arguments_or_diamond] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39015,14 +39078,14 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Opt_37 =
-            SlotId(2016) => {
+            SlotId(2012) => {
                 let &[] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Opt37(self.arena.alloc(Opt37::Alt1 { span }))
             }
             // Plus_50 = {TypeArgument ","}+ Layout "," Layout TypeArgument
-            SlotId(2022) => {
+            SlotId(2018) => {
                 let &[type_argument_4, layout_3, lit_2, layout_1, type_arguments_0] = children
                 else {
                     ParseTree::unexpected_node()
@@ -39037,7 +39100,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Plus_50 = TypeArgument
-            SlotId(2024) => {
+            SlotId(2020) => {
                 let &[type_argument] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39046,108 +39109,108 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_14 = "extends"
-            SlotId(2026) => {
+            // Alt_13 = "extends"
+            SlotId(2022) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt14(self.arena.alloc(Alt14::Alt0 {
+                ParseTree::Alt13(self.arena.alloc(Alt13::Alt0 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
-            // Alt_14 = "super"
-            SlotId(2028) => {
+            // Alt_13 = "super"
+            SlotId(2024) => {
                 let &[lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt14(self.arena.alloc(Alt14::Alt1 {
+                ParseTree::Alt13(self.arena.alloc(Alt13::Alt1 {
                     lit_0: lit_0.unwrap_token(),
                     span,
                 }))
             }
             // Opt_38 = ("extends" | "super") Layout ReferenceType
-            SlotId(2032) => {
-                let &[reference_type, layout, alt_14] = children else {
+            SlotId(2028) => {
+                let &[reference_type, layout, alt_13] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Opt38(self.arena.alloc(Opt38::Alt0 {
-                    alt_14: alt_14.unwrap_alt_14(),
+                    alt_13: alt_13.unwrap_alt_13(),
                     layout: layout.unwrap_layout(),
                     reference_type: reference_type.unwrap_reference_type(),
                     span,
                 }))
             }
             // Opt_38 =
-            SlotId(2033) => {
+            SlotId(2029) => {
                 let &[] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Opt38(self.arena.alloc(Opt38::Alt1 { span }))
             }
-            // Alt_15 = ClassType
-            SlotId(2035) => {
+            // Alt_14 = ClassType
+            SlotId(2031) => {
                 let &[class_type] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt15(self.arena.alloc(Alt15::Alt0 {
+                ParseTree::Alt14(self.arena.alloc(Alt14::Alt0 {
                     class_type: class_type.unwrap_class_type(),
                     span,
                 }))
             }
-            // Alt_15 = PrimitiveType
-            SlotId(2037) => {
+            // Alt_14 = PrimitiveType
+            SlotId(2033) => {
                 let &[primitive_type] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt15(self.arena.alloc(Alt15::Alt1 {
+                ParseTree::Alt14(self.arena.alloc(Alt14::Alt1 {
                     primitive_type: primitive_type.unwrap_primitive_type(),
                     span,
                 }))
             }
-            // Alt_16 = UnannClassType
-            SlotId(2039) => {
+            // Alt_15 = UnannClassType
+            SlotId(2035) => {
                 let &[unann_class_type] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt16(self.arena.alloc(Alt16::Alt0 {
+                ParseTree::Alt15(self.arena.alloc(Alt15::Alt0 {
                     unann_class_type: unann_class_type.unwrap_unann_class_type(),
                     span,
                 }))
             }
-            // Alt_16 = UnannPrimitiveType
-            SlotId(2041) => {
+            // Alt_15 = UnannPrimitiveType
+            SlotId(2037) => {
                 let &[unann_primitive_type] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt16(self.arena.alloc(Alt16::Alt1 {
+                ParseTree::Alt15(self.arena.alloc(Alt15::Alt1 {
                     unann_primitive_type: unann_primitive_type.unwrap_unann_primitive_type(),
                     span,
                 }))
             }
-            // Alt_17 = PrimitiveType
-            SlotId(2043) => {
+            // Alt_16 = PrimitiveType
+            SlotId(2039) => {
                 let &[primitive_type] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt17(self.arena.alloc(Alt17::Alt0 {
+                ParseTree::Alt16(self.arena.alloc(Alt16::Alt0 {
                     primitive_type: primitive_type.unwrap_primitive_type(),
                     span,
                 }))
             }
-            // Alt_17 = ReferenceType
-            SlotId(2045) => {
+            // Alt_16 = ReferenceType
+            SlotId(2041) => {
                 let &[reference_type] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt17(self.arena.alloc(Alt17::Alt1 {
+                ParseTree::Alt16(self.arena.alloc(Alt16::Alt1 {
                     reference_type: reference_type.unwrap_reference_type(),
                     span,
                 }))
             }
             // Plus_51 = (Annotation* "[" Expression "]")+ Layout Annotation* Layout "[" Layout
             // Expression Layout "]"
-            SlotId(2055) => {
+            SlotId(2051) => {
                 let &[
                     lit_8,
                     layout_7,
@@ -39176,7 +39239,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Plus_51 = Annotation* Layout "[" Layout Expression Layout "]"
-            SlotId(2063) => {
+            SlotId(2059) => {
                 let &[
                     lit_6,
                     layout_5,
@@ -39200,28 +39263,28 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_18 = PrimitiveType
-            SlotId(2065) => {
+            // Alt_17 = PrimitiveType
+            SlotId(2061) => {
                 let &[primitive_type] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt18(self.arena.alloc(Alt18::Alt0 {
+                ParseTree::Alt17(self.arena.alloc(Alt17::Alt0 {
                     primitive_type: primitive_type.unwrap_primitive_type(),
                     span,
                 }))
             }
-            // Alt_18 = ClassType
-            SlotId(2067) => {
+            // Alt_17 = ClassType
+            SlotId(2063) => {
                 let &[class_type] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt18(self.arena.alloc(Alt18::Alt1 {
+                ParseTree::Alt17(self.arena.alloc(Alt17::Alt1 {
                     class_type: class_type.unwrap_class_type(),
                     span,
                 }))
             }
             // Opt_39 = LambdaParameterList
-            SlotId(2069) => {
+            SlotId(2065) => {
                 let &[lambda_parameter_list] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39231,14 +39294,14 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Opt_39 =
-            SlotId(2070) => {
+            SlotId(2066) => {
                 let &[] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Opt39(self.arena.alloc(Opt39::Alt1 { span }))
             }
             // Plus_52 = {NormalLambdaParameter ","}+ Layout "," Layout NormalLambdaParameter
-            SlotId(2076) => {
+            SlotId(2072) => {
                 let &[
                     normal_lambda_parameter_4,
                     layout_3,
@@ -39260,7 +39323,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Plus_52 = NormalLambdaParameter
-            SlotId(2078) => {
+            SlotId(2074) => {
                 let &[normal_lambda_parameter] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39271,7 +39334,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Plus_53 = {ConciseLambdaParameter ","}+ Layout "," Layout ConciseLambdaParameter
-            SlotId(2084) => {
+            SlotId(2080) => {
                 let &[
                     concise_lambda_parameter_4,
                     layout_3,
@@ -39293,7 +39356,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Plus_53 = ConciseLambdaParameter
-            SlotId(2086) => {
+            SlotId(2082) => {
                 let &[concise_lambda_parameter] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39303,49 +39366,49 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Alt_19 = WhiteSpace
-            SlotId(2088) => {
+            // Alt_18 = WhiteSpace
+            SlotId(2084) => {
                 let &[white_space] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt19(self.arena.alloc(Alt19::Alt0 {
+                ParseTree::Alt18(self.arena.alloc(Alt18::Alt0 {
                     white_space: white_space.unwrap_token(),
                     span,
                 }))
             }
-            // Alt_19 = Comment
-            SlotId(2090) => {
+            // Alt_18 = Comment
+            SlotId(2086) => {
                 let &[comment] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Alt19(self.arena.alloc(Alt19::Alt1 {
+                ParseTree::Alt18(self.arena.alloc(Alt18::Alt1 {
                     comment: comment.unwrap_token(),
                     span,
                 }))
             }
             // Plus_54 = (WhiteSpace | Comment)+ (WhiteSpace | Comment)
-            SlotId(2093) => {
-                let &[alt_19, plus_54] = children else {
+            SlotId(2089) => {
+                let &[alt_18, plus_54] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Plus54(self.arena.alloc(Plus54::Alt0 {
                     plus_54: plus_54.unwrap_plus_54(),
-                    alt_19: alt_19.unwrap_alt_19(),
+                    alt_18: alt_18.unwrap_alt_18(),
                     span,
                 }))
             }
             // Plus_54 = (WhiteSpace | Comment)
-            SlotId(2095) => {
-                let &[alt_19] = children else {
+            SlotId(2091) => {
+                let &[alt_18] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Plus54(self.arena.alloc(Plus54::Alt1 {
-                    alt_19: alt_19.unwrap_alt_19(),
+                    alt_18: alt_18.unwrap_alt_18(),
                     span,
                 }))
             }
             // Star_34 = (WhiteSpace | Comment)+
-            SlotId(2097) => {
+            SlotId(2093) => {
                 let &[plus_54] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39355,14 +39418,14 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Star_34 =
-            SlotId(2098) => {
+            SlotId(2094) => {
                 let &[] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Star34(self.arena.alloc(Star34::Alt1 { span }))
             }
             // Expression = Primary #Primary
-            SlotId(2643) => {
+            SlotId(2639) => {
                 let &[primary] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39371,9 +39434,8 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Expression = "switch" Layout "(" Layout Expression Layout ")" Layout SwitchBlock
-            // #SwitchExpression
-            SlotId(2654) => {
+            // Expression = "switch" Layout "(" Layout Expression Layout ")" Layout SwitchBlock #Switch
+            SlotId(2650) => {
                 let &[
                     switch_block,
                     layout_7,
@@ -39388,7 +39450,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Expression(self.arena.alloc(Expression::SwitchExpression {
+                ParseTree::Expression(self.arena.alloc(Expression::Switch {
                     lit_0: lit_0.unwrap_token(),
                     layout_1: layout_1.unwrap_layout(),
                     lit_2: lit_2.unwrap_token(),
@@ -39402,7 +39464,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = MethodInvocation #MethodInvocation
-            SlotId(2657) => {
+            SlotId(2653) => {
                 let &[method_invocation] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39413,7 +39475,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
             }
             // Expression = MarkedClassType Layout "::" Layout TypeArguments? Layout Identifier
             // #TypeMethodRef
-            SlotId(2666) => {
+            SlotId(2662) => {
                 let &[
                     identifier,
                     layout_5,
@@ -39438,7 +39500,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = ClassType Layout "::" Layout TypeArguments? Layout "new" #ConstructorRef
-            SlotId(2675) => {
+            SlotId(2671) => {
                 let &[
                     lit_6,
                     layout_5,
@@ -39463,7 +39525,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = ArrayType Layout "::" Layout "new" #ArrayConstructorRef
-            SlotId(2682) => {
+            SlotId(2678) => {
                 let &[lit_4, layout_3, lit_2, layout_1, array_type] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39477,7 +39539,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = ArrayType Layout "::" Layout TypeArguments? Layout Identifier #ArrayMethodRef
-            SlotId(2691) => {
+            SlotId(2687) => {
                 let &[
                     identifier,
                     layout_5,
@@ -39502,7 +39564,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = "super" Layout "::" Layout TypeArguments? Layout Identifier #SuperMethodRef
-            SlotId(2700) => {
+            SlotId(2696) => {
                 let &[
                     identifier,
                     layout_5,
@@ -39528,7 +39590,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
             }
             // Expression = TypeName Layout "." Layout "super" Layout "::" Layout TypeArguments? Layout
             // Identifier #QualifiedSuperMethodRef
-            SlotId(2713) => {
+            SlotId(2709) => {
                 let &[
                     identifier,
                     layout_9,
@@ -39560,20 +39622,36 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Expression = "new" Layout (ClassInstanceCreationExpression | ArrayCreationExpression) #New
-            SlotId(2718) => {
-                let &[alt_2, layout, lit_0] = children else {
+            // Expression = "new" Layout ClassInstanceCreationExpression #ClassInstanceCreation
+            SlotId(2714) => {
+                let &[class_instance_creation_expression, layout, lit_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Expression(self.arena.alloc(Expression::New {
+                ParseTree::Expression(
+                    self.arena.alloc(Expression::ClassInstanceCreation {
+                        lit_0: lit_0.unwrap_token(),
+                        layout: layout.unwrap_layout(),
+                        class_instance_creation_expression: class_instance_creation_expression
+                            .unwrap_class_instance_creation_expression(),
+                        span,
+                    }),
+                )
+            }
+            // Expression = "new" Layout ArrayCreationExpression #ArrayCreation
+            SlotId(2719) => {
+                let &[array_creation_expression, layout, lit_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Expression(self.arena.alloc(Expression::ArrayCreation {
                     lit_0: lit_0.unwrap_token(),
                     layout: layout.unwrap_layout(),
-                    alt_2: alt_2.unwrap_alt_2(),
+                    array_creation_expression:
+                        array_creation_expression.unwrap_array_creation_expression(),
                     span,
                 }))
             }
             // Expression = Expression Layout "." Layout Selector #FieldAccess
-            SlotId(2728) => {
+            SlotId(2729) => {
                 let &[selector, layout_3, lit_2, layout_1, expression] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39587,7 +39665,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = Expression Layout "[" Layout Expression Layout "]" #ArrayAccess
-            SlotId(2740) => {
+            SlotId(2741) => {
                 let &[
                     lit_6,
                     layout_5,
@@ -39612,19 +39690,19 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = Expression Layout ("++" | "--") #Postfix
-            SlotId(2748) => {
-                let &[alt_3, layout, expression] = children else {
+            SlotId(2749) => {
+                let &[alt_2, layout, expression] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Expression(self.arena.alloc(Expression::Postfix {
                     expression: expression.unwrap_expression(),
                     layout: layout.unwrap_layout(),
-                    alt_3: alt_3.unwrap_alt_3(),
+                    alt_2: alt_2.unwrap_alt_2(),
                     span,
                 }))
             }
             // Expression = Expression Layout "::" Layout TypeArguments? Layout Identifier #MethodRef
-            SlotId(2760) => {
+            SlotId(2761) => {
                 let &[
                     identifier,
                     layout_5,
@@ -39649,31 +39727,31 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = ("+" | "-" | "++" | "--") Layout Expression #Prefix
-            SlotId(2766) => {
-                let &[expression, layout, alt_4] = children else {
+            SlotId(2767) => {
+                let &[expression, layout, alt_3] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Expression(self.arena.alloc(Expression::Prefix {
-                    alt_4: alt_4.unwrap_alt_4(),
+                    alt_3: alt_3.unwrap_alt_3(),
                     layout: layout.unwrap_layout(),
                     expression: expression.unwrap_expression(),
                     span,
                 }))
             }
             // Expression = ("!" | "~") Layout Expression #Complement
-            SlotId(2772) => {
-                let &[expression, layout, alt_5] = children else {
+            SlotId(2773) => {
+                let &[expression, layout, alt_4] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Expression(self.arena.alloc(Expression::Complement {
-                    alt_5: alt_5.unwrap_alt_5(),
+                    alt_4: alt_4.unwrap_alt_4(),
                     layout: layout.unwrap_layout(),
                     expression: expression.unwrap_expression(),
                     span,
                 }))
             }
             // Expression = "(" Layout PrimitiveType Layout ")" Layout Expression #PrimitiveCast
-            SlotId(2782) => {
+            SlotId(2783) => {
                 let &[
                     expression,
                     layout_5,
@@ -39698,7 +39776,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = "(" Layout {ReferenceType "&"}+ Layout ")" Layout Expression #RefCast
-            SlotId(2792) => {
+            SlotId(2793) => {
                 let &[
                     expression,
                     layout_5,
@@ -39723,11 +39801,25 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = Expression Layout ("*" | "/" | "%") Layout Expression
-            SlotId(2802) => {
+            SlotId(2803) => {
+                let &[expression_4, layout_3, alt_5, layout_1, expression_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Expression(self.arena.alloc(Expression::Alt19 {
+                    expression_0: expression_0.unwrap_expression(),
+                    layout_1: layout_1.unwrap_layout(),
+                    alt_5: alt_5.unwrap_alt_5(),
+                    layout_3: layout_3.unwrap_layout(),
+                    expression_4: expression_4.unwrap_expression(),
+                    span,
+                }))
+            }
+            // Expression = Expression Layout ("+" | "-") Layout Expression #Additive
+            SlotId(2813) => {
                 let &[expression_4, layout_3, alt_6, layout_1, expression_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Expression(self.arena.alloc(Expression::Alt18 {
+                ParseTree::Expression(self.arena.alloc(Expression::Additive {
                     expression_0: expression_0.unwrap_expression(),
                     layout_1: layout_1.unwrap_layout(),
                     alt_6: alt_6.unwrap_alt_6(),
@@ -39736,12 +39828,12 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Expression = Expression Layout ("+" | "-") Layout Expression #Additive
-            SlotId(2812) => {
+            // Expression = Expression Layout ("<<" | ">>" | ">>>") Layout Expression
+            SlotId(2823) => {
                 let &[expression_4, layout_3, alt_7, layout_1, expression_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Expression(self.arena.alloc(Expression::Additive {
+                ParseTree::Expression(self.arena.alloc(Expression::Alt21 {
                     expression_0: expression_0.unwrap_expression(),
                     layout_1: layout_1.unwrap_layout(),
                     alt_7: alt_7.unwrap_alt_7(),
@@ -39750,12 +39842,12 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Expression = Expression Layout ("<<" | ">>" | ">>>") Layout Expression
-            SlotId(2822) => {
+            // Expression = Expression Layout ("<" | ">" | "<=" | ">=") Layout Expression #Comparison
+            SlotId(2834) => {
                 let &[expression_4, layout_3, alt_8, layout_1, expression_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Expression(self.arena.alloc(Expression::Alt20 {
+                ParseTree::Expression(self.arena.alloc(Expression::Comparison {
                     expression_0: expression_0.unwrap_expression(),
                     layout_1: layout_1.unwrap_layout(),
                     alt_8: alt_8.unwrap_alt_8(),
@@ -39764,23 +39856,9 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Expression = Expression Layout ("<" | ">" | "<=" | ">=") Layout Expression #Comparison
-            SlotId(2833) => {
-                let &[expression_4, layout_3, alt_9, layout_1, expression_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Expression(self.arena.alloc(Expression::Comparison {
-                    expression_0: expression_0.unwrap_expression(),
-                    layout_1: layout_1.unwrap_layout(),
-                    alt_9: alt_9.unwrap_alt_9(),
-                    layout_3: layout_3.unwrap_layout(),
-                    expression_4: expression_4.unwrap_expression(),
-                    span,
-                }))
-            }
             // Expression = Expression Layout "instanceof" Layout (ReferenceType | Pattern) #InstanceOf
-            SlotId(2842) => {
-                let &[alt_10, layout_3, lit_2, layout_1, expression] = children else {
+            SlotId(2843) => {
+                let &[alt_9, layout_3, lit_2, layout_1, expression] = children else {
                     ParseTree::unexpected_node()
                 };
                 ParseTree::Expression(self.arena.alloc(Expression::InstanceOf {
@@ -39788,40 +39866,26 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     layout_1: layout_1.unwrap_layout(),
                     lit_2: lit_2.unwrap_token(),
                     layout_3: layout_3.unwrap_layout(),
-                    alt_10: alt_10.unwrap_alt_10(),
+                    alt_9: alt_9.unwrap_alt_9(),
                     span,
                 }))
             }
             // Expression = Expression Layout ("==" | "!=") Layout Expression
-            SlotId(2852) => {
-                let &[expression_4, layout_3, alt_11, layout_1, expression_0] = children else {
+            SlotId(2853) => {
+                let &[expression_4, layout_3, alt_10, layout_1, expression_0] = children else {
                     ParseTree::unexpected_node()
                 };
-                ParseTree::Expression(self.arena.alloc(Expression::Alt23 {
+                ParseTree::Expression(self.arena.alloc(Expression::Alt24 {
                     expression_0: expression_0.unwrap_expression(),
                     layout_1: layout_1.unwrap_layout(),
-                    alt_11: alt_11.unwrap_alt_11(),
+                    alt_10: alt_10.unwrap_alt_10(),
                     layout_3: layout_3.unwrap_layout(),
                     expression_4: expression_4.unwrap_expression(),
                     span,
                 }))
             }
             // Expression = Expression Layout "&" Layout Expression
-            SlotId(2862) => {
-                let &[expression_4, layout_3, lit_2, layout_1, expression_0] = children else {
-                    ParseTree::unexpected_node()
-                };
-                ParseTree::Expression(self.arena.alloc(Expression::Alt24 {
-                    expression_0: expression_0.unwrap_expression(),
-                    layout_1: layout_1.unwrap_layout(),
-                    lit_2: lit_2.unwrap_token(),
-                    layout_3: layout_3.unwrap_layout(),
-                    expression_4: expression_4.unwrap_expression(),
-                    span,
-                }))
-            }
-            // Expression = Expression Layout "^" Layout Expression
-            SlotId(2872) => {
+            SlotId(2863) => {
                 let &[expression_4, layout_3, lit_2, layout_1, expression_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39834,8 +39898,8 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Expression = Expression Layout "|" Layout Expression
-            SlotId(2882) => {
+            // Expression = Expression Layout "^" Layout Expression
+            SlotId(2873) => {
                 let &[expression_4, layout_3, lit_2, layout_1, expression_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39848,8 +39912,8 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Expression = Expression Layout "&&" Layout Expression
-            SlotId(2892) => {
+            // Expression = Expression Layout "|" Layout Expression
+            SlotId(2883) => {
                 let &[expression_4, layout_3, lit_2, layout_1, expression_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39862,8 +39926,8 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
-            // Expression = Expression Layout "||" Layout Expression
-            SlotId(2902) => {
+            // Expression = Expression Layout "&&" Layout Expression
+            SlotId(2893) => {
                 let &[expression_4, layout_3, lit_2, layout_1, expression_0] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39876,9 +39940,23 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                     span,
                 }))
             }
+            // Expression = Expression Layout "||" Layout Expression
+            SlotId(2903) => {
+                let &[expression_4, layout_3, lit_2, layout_1, expression_0] = children else {
+                    ParseTree::unexpected_node()
+                };
+                ParseTree::Expression(self.arena.alloc(Expression::Alt29 {
+                    expression_0: expression_0.unwrap_expression(),
+                    layout_1: layout_1.unwrap_layout(),
+                    lit_2: lit_2.unwrap_token(),
+                    layout_3: layout_3.unwrap_layout(),
+                    expression_4: expression_4.unwrap_expression(),
+                    span,
+                }))
+            }
             // Expression = Expression Layout "?" Layout Expression Layout ":" Layout Expression
             // #Conditional
-            SlotId(2915) => {
+            SlotId(2916) => {
                 let &[
                     expression_8,
                     layout_7,
@@ -39907,7 +39985,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = Expression Layout AssignmentOperator Layout Expression #Assignment
-            SlotId(2925) => {
+            SlotId(2926) => {
                 let &[
                     expression_4,
                     layout_3,
@@ -39928,7 +40006,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Expression = Lambda #Lambda
-            SlotId(2928) => {
+            SlotId(2929) => {
                 let &[lambda] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39938,7 +40016,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // Lambda = LambdaParameters Layout "->" Layout LambdaBody
-            SlotId(2935) => {
+            SlotId(2936) => {
                 let &[lambda_body, layout_3, lit_2, layout_1, lambda_parameters] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39952,7 +40030,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // LambdaBody = Expression
-            SlotId(2938) => {
+            SlotId(2939) => {
                 let &[expression] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39962,7 +40040,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // LambdaBody = Block
-            SlotId(2941) => {
+            SlotId(2942) => {
                 let &[block] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -39972,33 +40050,33 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // The start nonterminals with layout
-            SlotId(2102) | SlotId(2106) | SlotId(2110) | SlotId(2114) | SlotId(2118)
-            | SlotId(2122) | SlotId(2126) | SlotId(2130) | SlotId(2134) | SlotId(2138)
-            | SlotId(2142) | SlotId(2146) | SlotId(2150) | SlotId(2154) | SlotId(2158)
-            | SlotId(2162) | SlotId(2166) | SlotId(2170) | SlotId(2174) | SlotId(2178)
-            | SlotId(2182) | SlotId(2186) | SlotId(2190) | SlotId(2194) | SlotId(2198)
-            | SlotId(2202) | SlotId(2206) | SlotId(2210) | SlotId(2214) | SlotId(2218)
-            | SlotId(2222) | SlotId(2226) | SlotId(2230) | SlotId(2234) | SlotId(2238)
-            | SlotId(2242) | SlotId(2246) | SlotId(2250) | SlotId(2254) | SlotId(2258)
-            | SlotId(2262) | SlotId(2266) | SlotId(2270) | SlotId(2274) | SlotId(2278)
-            | SlotId(2282) | SlotId(2286) | SlotId(2290) | SlotId(2294) | SlotId(2298)
-            | SlotId(2302) | SlotId(2306) | SlotId(2310) | SlotId(2314) | SlotId(2318)
-            | SlotId(2322) | SlotId(2326) | SlotId(2330) | SlotId(2334) | SlotId(2338)
-            | SlotId(2342) | SlotId(2346) | SlotId(2350) | SlotId(2354) | SlotId(2358)
-            | SlotId(2362) | SlotId(2366) | SlotId(2370) | SlotId(2374) | SlotId(2378)
-            | SlotId(2382) | SlotId(2386) | SlotId(2390) | SlotId(2394) | SlotId(2398)
-            | SlotId(2402) | SlotId(2406) | SlotId(2410) | SlotId(2414) | SlotId(2418)
-            | SlotId(2422) | SlotId(2426) | SlotId(2430) | SlotId(2434) | SlotId(2438)
-            | SlotId(2442) | SlotId(2446) | SlotId(2450) | SlotId(2454) | SlotId(2458)
-            | SlotId(2462) | SlotId(2466) | SlotId(2470) | SlotId(2474) | SlotId(2478)
-            | SlotId(2482) | SlotId(2486) | SlotId(2490) | SlotId(2494) | SlotId(2498)
-            | SlotId(2502) | SlotId(2506) | SlotId(2510) | SlotId(2514) | SlotId(2518)
-            | SlotId(2522) | SlotId(2526) | SlotId(2530) | SlotId(2534) | SlotId(2538)
-            | SlotId(2542) | SlotId(2546) | SlotId(2550) | SlotId(2554) | SlotId(2558)
-            | SlotId(2562) | SlotId(2566) | SlotId(2570) | SlotId(2574) | SlotId(2578)
-            | SlotId(2582) | SlotId(2586) | SlotId(2590) | SlotId(2594) | SlotId(2598)
-            | SlotId(2602) | SlotId(2606) | SlotId(2610) | SlotId(2614) | SlotId(2618)
-            | SlotId(2622) | SlotId(2626) | SlotId(2630) | SlotId(2634) | SlotId(2638) => {
+            SlotId(2098) | SlotId(2102) | SlotId(2106) | SlotId(2110) | SlotId(2114)
+            | SlotId(2118) | SlotId(2122) | SlotId(2126) | SlotId(2130) | SlotId(2134)
+            | SlotId(2138) | SlotId(2142) | SlotId(2146) | SlotId(2150) | SlotId(2154)
+            | SlotId(2158) | SlotId(2162) | SlotId(2166) | SlotId(2170) | SlotId(2174)
+            | SlotId(2178) | SlotId(2182) | SlotId(2186) | SlotId(2190) | SlotId(2194)
+            | SlotId(2198) | SlotId(2202) | SlotId(2206) | SlotId(2210) | SlotId(2214)
+            | SlotId(2218) | SlotId(2222) | SlotId(2226) | SlotId(2230) | SlotId(2234)
+            | SlotId(2238) | SlotId(2242) | SlotId(2246) | SlotId(2250) | SlotId(2254)
+            | SlotId(2258) | SlotId(2262) | SlotId(2266) | SlotId(2270) | SlotId(2274)
+            | SlotId(2278) | SlotId(2282) | SlotId(2286) | SlotId(2290) | SlotId(2294)
+            | SlotId(2298) | SlotId(2302) | SlotId(2306) | SlotId(2310) | SlotId(2314)
+            | SlotId(2318) | SlotId(2322) | SlotId(2326) | SlotId(2330) | SlotId(2334)
+            | SlotId(2338) | SlotId(2342) | SlotId(2346) | SlotId(2350) | SlotId(2354)
+            | SlotId(2358) | SlotId(2362) | SlotId(2366) | SlotId(2370) | SlotId(2374)
+            | SlotId(2378) | SlotId(2382) | SlotId(2386) | SlotId(2390) | SlotId(2394)
+            | SlotId(2398) | SlotId(2402) | SlotId(2406) | SlotId(2410) | SlotId(2414)
+            | SlotId(2418) | SlotId(2422) | SlotId(2426) | SlotId(2430) | SlotId(2434)
+            | SlotId(2438) | SlotId(2442) | SlotId(2446) | SlotId(2450) | SlotId(2454)
+            | SlotId(2458) | SlotId(2462) | SlotId(2466) | SlotId(2470) | SlotId(2474)
+            | SlotId(2478) | SlotId(2482) | SlotId(2486) | SlotId(2490) | SlotId(2494)
+            | SlotId(2498) | SlotId(2502) | SlotId(2506) | SlotId(2510) | SlotId(2514)
+            | SlotId(2518) | SlotId(2522) | SlotId(2526) | SlotId(2530) | SlotId(2534)
+            | SlotId(2538) | SlotId(2542) | SlotId(2546) | SlotId(2550) | SlotId(2554)
+            | SlotId(2558) | SlotId(2562) | SlotId(2566) | SlotId(2570) | SlotId(2574)
+            | SlotId(2578) | SlotId(2582) | SlotId(2586) | SlotId(2590) | SlotId(2594)
+            | SlotId(2598) | SlotId(2602) | SlotId(2606) | SlotId(2610) | SlotId(2614)
+            | SlotId(2618) | SlotId(2622) | SlotId(2626) | SlotId(2630) | SlotId(2634) => {
                 let &[after, node, before] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -40010,7 +40088,7 @@ impl<'a> parse_tree::ParseTreeBuilder<ParseTree<'a>> for JavaParseTreeBuilder<'a
                 }))
             }
             // The start nonterminals without layout
-            SlotId(2640) => {
+            SlotId(2636) => {
                 let &[node] = children else {
                     ParseTree::unexpected_node()
                 };
@@ -40669,16 +40747,15 @@ pub fn create_parse_tree<'a>(
         grammar::ALT_2 => ParseTree::Alt2(visit_sppf(root_id, parser, builder).unwrap_alt_2()),
         grammar::ALT_3 => ParseTree::Alt3(visit_sppf(root_id, parser, builder).unwrap_alt_3()),
         grammar::ALT_4 => ParseTree::Alt4(visit_sppf(root_id, parser, builder).unwrap_alt_4()),
-        grammar::ALT_5 => ParseTree::Alt5(visit_sppf(root_id, parser, builder).unwrap_alt_5()),
         grammar::PLUS_45 => {
             ParseTree::Plus45(visit_sppf(root_id, parser, builder).unwrap_plus_45())
         }
+        grammar::ALT_5 => ParseTree::Alt5(visit_sppf(root_id, parser, builder).unwrap_alt_5()),
         grammar::ALT_6 => ParseTree::Alt6(visit_sppf(root_id, parser, builder).unwrap_alt_6()),
         grammar::ALT_7 => ParseTree::Alt7(visit_sppf(root_id, parser, builder).unwrap_alt_7()),
         grammar::ALT_8 => ParseTree::Alt8(visit_sppf(root_id, parser, builder).unwrap_alt_8()),
         grammar::ALT_9 => ParseTree::Alt9(visit_sppf(root_id, parser, builder).unwrap_alt_9()),
         grammar::ALT_10 => ParseTree::Alt10(visit_sppf(root_id, parser, builder).unwrap_alt_10()),
-        grammar::ALT_11 => ParseTree::Alt11(visit_sppf(root_id, parser, builder).unwrap_alt_11()),
         grammar::PLUS_46 => {
             ParseTree::Plus46(visit_sppf(root_id, parser, builder).unwrap_plus_46())
         }
@@ -40686,14 +40763,14 @@ pub fn create_parse_tree<'a>(
             ParseTree::Star30(visit_sppf(root_id, parser, builder).unwrap_star_30())
         }
         grammar::OPT_36 => ParseTree::Opt36(visit_sppf(root_id, parser, builder).unwrap_opt_36()),
-        grammar::ALT_12 => ParseTree::Alt12(visit_sppf(root_id, parser, builder).unwrap_alt_12()),
+        grammar::ALT_11 => ParseTree::Alt11(visit_sppf(root_id, parser, builder).unwrap_alt_11()),
         grammar::PLUS_47 => {
             ParseTree::Plus47(visit_sppf(root_id, parser, builder).unwrap_plus_47())
         }
         grammar::STAR_31 => {
             ParseTree::Star31(visit_sppf(root_id, parser, builder).unwrap_star_31())
         }
-        grammar::ALT_13 => ParseTree::Alt13(visit_sppf(root_id, parser, builder).unwrap_alt_13()),
+        grammar::ALT_12 => ParseTree::Alt12(visit_sppf(root_id, parser, builder).unwrap_alt_12()),
         grammar::PLUS_48 => {
             ParseTree::Plus48(visit_sppf(root_id, parser, builder).unwrap_plus_48())
         }
@@ -40710,15 +40787,15 @@ pub fn create_parse_tree<'a>(
         grammar::PLUS_50 => {
             ParseTree::Plus50(visit_sppf(root_id, parser, builder).unwrap_plus_50())
         }
-        grammar::ALT_14 => ParseTree::Alt14(visit_sppf(root_id, parser, builder).unwrap_alt_14()),
+        grammar::ALT_13 => ParseTree::Alt13(visit_sppf(root_id, parser, builder).unwrap_alt_13()),
         grammar::OPT_38 => ParseTree::Opt38(visit_sppf(root_id, parser, builder).unwrap_opt_38()),
+        grammar::ALT_14 => ParseTree::Alt14(visit_sppf(root_id, parser, builder).unwrap_alt_14()),
         grammar::ALT_15 => ParseTree::Alt15(visit_sppf(root_id, parser, builder).unwrap_alt_15()),
         grammar::ALT_16 => ParseTree::Alt16(visit_sppf(root_id, parser, builder).unwrap_alt_16()),
-        grammar::ALT_17 => ParseTree::Alt17(visit_sppf(root_id, parser, builder).unwrap_alt_17()),
         grammar::PLUS_51 => {
             ParseTree::Plus51(visit_sppf(root_id, parser, builder).unwrap_plus_51())
         }
-        grammar::ALT_18 => ParseTree::Alt18(visit_sppf(root_id, parser, builder).unwrap_alt_18()),
+        grammar::ALT_17 => ParseTree::Alt17(visit_sppf(root_id, parser, builder).unwrap_alt_17()),
         grammar::OPT_39 => ParseTree::Opt39(visit_sppf(root_id, parser, builder).unwrap_opt_39()),
         grammar::PLUS_52 => {
             ParseTree::Plus52(visit_sppf(root_id, parser, builder).unwrap_plus_52())
@@ -40726,7 +40803,7 @@ pub fn create_parse_tree<'a>(
         grammar::PLUS_53 => {
             ParseTree::Plus53(visit_sppf(root_id, parser, builder).unwrap_plus_53())
         }
-        grammar::ALT_19 => ParseTree::Alt19(visit_sppf(root_id, parser, builder).unwrap_alt_19()),
+        grammar::ALT_18 => ParseTree::Alt18(visit_sppf(root_id, parser, builder).unwrap_alt_18()),
         grammar::PLUS_54 => {
             ParseTree::Plus54(visit_sppf(root_id, parser, builder).unwrap_plus_54())
         }
@@ -40883,6 +40960,9 @@ impl<'a> parse_tree::ParseTreeNode for ParseTree<'a> {
     }
     fn display_name(&self) -> &'static str {
         ParseTree::display_name(self)
+    }
+    fn alternative_label(&self) -> Option<&'static str> {
+        ParseTree::alternative_label(self)
     }
     fn span(&self) -> Span {
         ParseTree::span(self)
