@@ -1,5 +1,5 @@
 # corpus: hibernate-orm
-# files=15550 ok=15543 amb=0 error=7 ioerror=0
+# files=15550 ok=15544 amb=0 error=6 ioerror=0
 documentation/src/main/asciidoc/integrationguide/chapters/services/extras/BootstrapServiceRegistryBuilder-example.java	error	Parse error at line 10, column 10: Expected one of "super", "<", "new", Identifier
 documentation/src/main/asciidoc/integrationguide/chapters/services/extras/extend/DisabledEventPublishingServiceImpl.java	ok
 documentation/src/main/asciidoc/integrationguide/chapters/services/extras/extend/EventPublishingService.java	ok
@@ -6750,7 +6750,7 @@ hibernate-core/src/test/java/org/hibernate/orm/test/annotations/namingstrategy/L
 hibernate-core/src/test/java/org/hibernate/orm/test/annotations/namingstrategy/LongKeyNamingStrategyTest.java	ok
 hibernate-core/src/test/java/org/hibernate/orm/test/annotations/namingstrategy/NamingStrategyTest.java	ok
 hibernate-core/src/test/java/org/hibernate/orm/test/annotations/namingstrategy/Person.java	ok
-hibernate-core/src/test/java/org/hibernate/orm/test/annotations/namingstrategy/charset/AbstractCharsetNamingStrategyTest.java	error	Parse error at line 96, column 23: Expected one of ";", "{", "}", ",", ".", "*", "(", ")", "@", "[", "]", "throws", "<", ">", "&", "=", "default", ":", "->", "when", "|", "::", "++", "--", "+", "-", "/", "%", "<<", ">>", ">>>", "<=", ">=", "instanceof", "==", "!=", "^", "&&", "||", "?", AssignmentOperator, EOF
+hibernate-core/src/test/java/org/hibernate/orm/test/annotations/namingstrategy/charset/AbstractCharsetNamingStrategyTest.java	ok
 hibernate-core/src/test/java/org/hibernate/orm/test/annotations/namingstrategy/charset/Iso88591CharsetNamingStrategyTest.java	ok
 hibernate-core/src/test/java/org/hibernate/orm/test/annotations/namingstrategy/charset/Utf8CharsetNamingStrategyTest.java	ok
 hibernate-core/src/test/java/org/hibernate/orm/test/annotations/naturalid/A.java	ok

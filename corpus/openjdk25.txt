@@ -1,5 +1,5 @@
 # corpus: openjdk25
-# files=51350 ok=51085 amb=0 error=264 ioerror=1
+# files=51350 ok=51087 amb=0 error=262 ioerror=1
 make/ide/idea/jdk/template/src/idea/IdeaLoggerWrapper.java	ok
 make/ide/idea/jdk/template/src/idea/JdkIdeaAntLogger.java	ok
 make/ide/idea/langtools/template/src/idea/IdeaLoggerWrapper.java	ok
@@ -32620,7 +32620,7 @@ test/jdk/java/lang/invoke/lambda/T8032697.java	ok
 test/jdk/java/lang/invoke/lambda/T8032697_anotherpkg/T8032697_A.java	ok
 test/jdk/java/lang/invoke/lambda/T8032704.java	ok
 test/jdk/java/lang/invoke/lambda/T8032711.java	ok
-test/jdk/java/lang/invoke/lambda/TestLambdaFileEncodingSerialization.java	error	Parse error at line 38, column 32: Expected one of "{", "extends", "implements", "permits", "(", "<", TypeIdentifier, EOF
+test/jdk/java/lang/invoke/lambda/TestLambdaFileEncodingSerialization.java	ok
 test/jdk/java/lang/invoke/lambda/invokeSpecial/InvokeSpecialMethodTest.java	ok
 test/jdk/java/lang/invoke/lambda/superProtectedMethod/InheritedProtectedMethod.java	ok
 test/jdk/java/lang/invoke/lambda/superProtectedMethod/ProtectedMethodInOtherPackage.java	ok
@@ -43940,7 +43940,7 @@ test/langtools/jdk/javadoc/doclet/testSearch/pkgfx/C.java	ok
 test/langtools/jdk/javadoc/doclet/testSearchScript/TestSearchScript.java	ok
 test/langtools/jdk/javadoc/doclet/testSearchScript/channels/FileChannel.java	ok
 test/langtools/jdk/javadoc/doclet/testSearchScript/listpkg/List.java	ok
-test/langtools/jdk/javadoc/doclet/testSearchScript/listpkg/ListProvider.java	error	Parse error at line 45, column 17: Expected one of ".", "(", "@", "[", "<", "_", Identifier
+test/langtools/jdk/javadoc/doclet/testSearchScript/listpkg/ListProvider.java	ok
 test/langtools/jdk/javadoc/doclet/testSearchScript/listpkg/MyList.java	ok
 test/langtools/jdk/javadoc/doclet/testSearchScript/listpkg/MyListFactory.java	ok
 test/langtools/jdk/javadoc/doclet/testSearchScript/listpkg/Nolist.java	ok
@@ -46651,7 +46651,7 @@ test/langtools/tools/javac/diags/examples/FileShouldBeOnSourcePathOrPatchPath/Fi
 test/langtools/tools/javac/diags/examples/FileShouldBeOnSourcePathOrPatchPath/sourcepath/module-info.java	ok
 test/langtools/tools/javac/diags/examples/FinalParamCantBeAssigned.java	ok
 test/langtools/tools/javac/diags/examples/FinallyCannotComplete.java	ok
-test/langtools/tools/javac/diags/examples/FinallyWithoutTry.java	error	Parse error at line 28, column 14: Forbidden follow: [$ 0-9 A-Z _ a-z]
+test/langtools/tools/javac/diags/examples/FinallyWithoutTry.java	error	Parse error at line 28, column 14: Forbidden follow: [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}]
 test/langtools/tools/javac/diags/examples/FirstInvocationMustBeAnotherConstructor.java	ok
 test/langtools/tools/javac/diags/examples/FloatNumberTooLarge.java	ok
 test/langtools/tools/javac/diags/examples/FloatNumberTooSmall.java	ok
@@ -46842,7 +46842,7 @@ test/langtools/tools/javac/diags/examples/MissingReturnValue.java	ok
 test/langtools/tools/javac/diags/examples/MissingReturnValueFragment.java	ok
 test/langtools/tools/javac/diags/examples/MissingSVUID.java	ok
 test/langtools/tools/javac/diags/examples/MissingSemicolon.java	ok
-test/langtools/tools/javac/diags/examples/ModifierNotAllowed.java	error	Parse error at line 26, column 17: Forbidden follow: [$ 0-9 A-Z _ a-z]
+test/langtools/tools/javac/diags/examples/ModifierNotAllowed.java	error	Parse error at line 26, column 17: Forbidden follow: [$ 0-9 A-Z _ a-z \u{80}-\u{10ffff}]
 test/langtools/tools/javac/diags/examples/ModifierNotAllowed/module-info.java	ok
 test/langtools/tools/javac/diags/examples/ModuleDeclSbInModuleInfoJava.java	ok
 test/langtools/tools/javac/diags/examples/ModuleForOptionNotFound.java	ok

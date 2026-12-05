@@ -1,5 +1,5 @@
 # corpus: elasticsearch
-# files=30961 ok=30960 amb=0 error=1 ioerror=0
+# files=30961 ok=30961 amb=0 error=0 ioerror=0
 benchmarks/processor/src/main/java/org/elasticsearch/benchmark/ExtraParamProcessor.java	ok
 benchmarks/src/main/java/org/elasticsearch/benchmark/ExtraParam.java	ok
 benchmarks/src/main/java/org/elasticsearch/benchmark/Utils.java	ok
@@ -23117,7 +23117,7 @@ x-pack/plugin/identity-provider/src/test/java/org/elasticsearch/xpack/idp/privil
 x-pack/plugin/identity-provider/src/test/java/org/elasticsearch/xpack/idp/saml/authn/FailedAuthenticationResponseBuilderTests.java	ok
 x-pack/plugin/identity-provider/src/test/java/org/elasticsearch/xpack/idp/saml/authn/SamlAuthnRequestValidatorTests.java	ok
 x-pack/plugin/identity-provider/src/test/java/org/elasticsearch/xpack/idp/saml/authn/SuccessfulAuthenticationResponseMessageBuilderTests.java	ok
-x-pack/plugin/identity-provider/src/test/java/org/elasticsearch/xpack/idp/saml/idp/SamlIdentityProviderBuilderTests.java	error	Parse error at line 322, column 48: Expected "("
+x-pack/plugin/identity-provider/src/test/java/org/elasticsearch/xpack/idp/saml/idp/SamlIdentityProviderBuilderTests.java	ok
 x-pack/plugin/identity-provider/src/test/java/org/elasticsearch/xpack/idp/saml/idp/SamlIdpMetadataBuilderTests.java	ok
 x-pack/plugin/identity-provider/src/test/java/org/elasticsearch/xpack/idp/saml/idp/SamlMetadataGeneratorTests.java	ok
 x-pack/plugin/identity-provider/src/test/java/org/elasticsearch/xpack/idp/saml/rest/action/IdpBaseRestHandlerTests.java	ok
