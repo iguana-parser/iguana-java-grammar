@@ -3,10 +3,9 @@
 
 use iguana_runtime::{
     grammar::Grammar,
-    highlight::Highlight,
+    highlight::{Highlight, HighlightGroup},
     input::{Input, Span},
     parse_tree::{NodeKind, ParseTreeNode},
-    serde::Serialize,
 };
 
 use crate::{
@@ -15,20 +14,35 @@ use crate::{
 };
 
 /// The highlight groups of Java.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
-#[serde(crate = "iguana_runtime::serde", rename_all = "lowercase")]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Group {
     Keyword,
     Operator,
     Comment,
     Number,
     String,
-    #[serde(rename = "string.escape")]
     StringEscape,
     Type,
     Function,
     Variable,
     Decorator,
+}
+
+impl HighlightGroup for Group {
+    fn name(self) -> &'static str {
+        match self {
+            Group::Keyword => "keyword",
+            Group::Operator => "operator",
+            Group::Comment => "comment",
+            Group::Number => "number",
+            Group::String => "string",
+            Group::StringEscape => "string.escape",
+            Group::Type => "type",
+            Group::Function => "function",
+            Group::Variable => "variable",
+            Group::Decorator => "decorator",
+        }
+    }
 }
 
 /// Pushes the highlights of `token` from its terminal alone, for

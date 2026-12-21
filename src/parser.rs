@@ -24,7 +24,7 @@ use iguana_runtime::{
     parser::{
         DD_GSS_INDEX_CAPACITY_DIVISOR, DESCRIPTORS_CAPACITY_DIVISOR, DESCRIPTORS_CAPACITY_FLOOR,
         ENVS_CAPACITY_MULTIPLIER, GLLFailure, GLLFailureKind, GSS_CAPACITY_MULTIPLIER, Parser,
-        SPPF_CAPACITY_MULTIPLIER, init_logger,
+        SPPF_CAPACITY_MULTIPLIER,
     },
     prediction::Prediction,
     record,
@@ -12467,7 +12467,7 @@ impl<'i, 'arena> Parser<'i, 'arena> for JavaParser<'i, 'arena> {
         stats.terminal_nodes_count = self.count_terminal_nodes();
         stats.ambiguous_nodes_count = self.count_ambiguous_nodes();
         for (_, node) in self.gss_nodes() {
-            stats.record("GssNode::edges: InlineVec", node.edges().len());
+            stats.record("GssNode::edges: Edges", node.edges().len());
             stats.record(
                 "GssNode::popped_elements: InlineMap",
                 node.popped_elements().len(),
@@ -15820,7 +15820,6 @@ impl<'i, 'arena> JavaParser<'i, 'arena> {
     /// `parser_arena` is where the parser's internal objects (GSS, SPPF nodes,
     /// etc.) are allocated.
     pub fn new(input: &'i Input, parser_arena: &'arena Arena) -> Self {
-        init_logger();
         let vec_arena = parser_arena;
         Self {
             vec_arena,
